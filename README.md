@@ -9,6 +9,7 @@
 | `demo/` | 課堂示範用 |
 | `jason/` | 我自己帳號的落地頁 |
 | `kma/` | K媽的 |
+| `cn91135/` | 之之（財商學姊 @cn91135）的 |
 
 ## 檔名對照表
 
@@ -28,6 +29,8 @@
 | `claude-code-company.html` | Claude 必裝的 42 個東西｜一間公司 5 個部門（留言「設定」） | jason |
 | `claude-code-plugin-map.html` | GitHub 最多星的 30 個 Claude Code 外掛｜安裝指令全收錄（留言「外掛」） | jason |
 | `ai-video-team-5.html` | 一人內容團隊｜5 個免費 Claude 技能（留言「團隊」） | jason |
+| `cash-handout-2027.html` | 普發3萬 最新進度與領取時間（留言「普發」） | cn91135 |
+| `salary-day-quiz.html` | 發薪日心理測驗解析（留言 A／B／C／D） | cn91135 |
 | `claude-code-starter-pack.html` | 用 Claude 前先裝的 5 個 GitHub repo（留言「repo」） | jason |
 | `claude-code-hidden-uses.html` | 9 個值得為 Claude 裝的 GitHub repo（留言「repo」） | jason |
 | `chatgpt-7-prompts.html` | 高手都會用的7個ChatGPT提示詞 | jason |
