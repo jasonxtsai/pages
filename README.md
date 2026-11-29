@@ -19,6 +19,7 @@
 | `fund-income.html` | 海外基金配息懶人包（課堂示範） | demo |
 | `install.html` | 輪播貼文工具安裝說明（密碼 D11，內容加密） | course |
 | `index.html` | 所有資源總覽（jason 資料夾首頁） | jason |
+| `github-free-alternatives.html` | 9 個付費 App 的免費替代品（留言「repo」） | jason |
 | `chatgpt-7-prompts.html` | 高手都會用的7個ChatGPT提示詞 | jason |
 | `chatgpt-photo-6-prompts.html` | ChatGPT修圖6大提示詞 | jason |
 | `ai-learning-5-prompts.html` | 5組AI學習加速指令 | jason |
