@@ -20,6 +20,16 @@
 | `install.html` | 輪播貼文工具安裝說明（密碼 D11，內容加密） | course |
 | `index.html` | 所有資源總覽（jason 資料夾首頁） | jason |
 | `github-free-alternatives.html` | 9 個付費 App 的免費替代品（留言「repo」） | jason |
+| `claude-code-animated-reels-6-steps.html` | 用 Claude Code 做動畫 reels 的 6 步（留言「技能」） | jason |
+| `claude-code-reel-kit.html` | 只要一句話，Claude 幫你做出動畫 Reels（留言「工具包」） | jason |
+| `claude-trial-reels.html` | Claude 幫你發試用 Reels：免費做法（留言「試用」） | jason |
+| `cheat-on-content.html` | 發片前先打分數：cheat-on-content 安裝與用法（留言「評分」） | jason |
+| `claude-100-prompts.html` | 100 個 Claude 提示詞｜複製就能用（留言「提示詞」） | jason |
+| `claude-code-company.html` | Claude 必裝的 42 個東西｜一間公司 5 個部門（留言「設定」） | jason |
+| `claude-code-plugin-map.html` | GitHub 最多星的 30 個 Claude Code 外掛｜安裝指令全收錄（留言「外掛」） | jason |
+| `ai-video-team-5.html` | 一人內容團隊｜5 個免費 Claude 技能（留言「團隊」） | jason |
+| `claude-code-starter-pack.html` | 用 Claude 前先裝的 5 個 GitHub repo（留言「repo」） | jason |
+| `claude-code-hidden-uses.html` | 9 個值得為 Claude 裝的 GitHub repo（留言「repo」） | jason |
 | `chatgpt-7-prompts.html` | 高手都會用的7個ChatGPT提示詞 | jason |
 | `chatgpt-photo-6-prompts.html` | ChatGPT修圖6大提示詞 | jason |
 | `ai-learning-5-prompts.html` | 5組AI學習加速指令 | jason |
