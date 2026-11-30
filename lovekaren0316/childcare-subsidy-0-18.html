@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>0到18歲育兒補助對照表（2026-11-30 整理）｜美麗K媽</title>
+<meta name="description" content="154萬怎麼加出來的、哪些已經在發、哪些還在等，0到18歲每個階段能領什麼一次看清楚。資料整理至2026-11-30，以政府公告為準。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="0到18歲育兒補助對照表（2026-11-30 整理）｜美麗K媽">
+<meta property="og:description" content="154萬怎麼加出來的、哪些已經在發、哪些還在等，0到18歲每個階段能領什麼一次看清楚。資料整理至2026-11-30，以政府公告為準。">
+<meta property="og:url" content="https://jasonxtsai.github.io/pages/lovekaren0316/childcare-subsidy-0-18.html">
+<meta property="og:image" content="https://jasonxtsai.github.io/pages/lovekaren0316/og/childcare-subsidy-0-18-8826ecdc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── 版型：沿用 2026-08-06-chatgpt-setup／2026-10-01-7-habits 的米色＋金橘 ── */
+:root{
+  --gold:#D4902A; --gold-bright:#E8A94A; --gold-dim:rgba(212,144,42,0.30);
+  /* 金色當「字」用時太淡（米色底上對比只有2.4）：小字用 gold-tx、大標用 gold-hd（2026-10-15） */
+  --gold-tx:#9A5F14; --gold-hd:#A8691A;
+  --bg:#F4F1EA; --bg2:#FBF8F2; --card:#FFFFFF; --card2:#FAF6EE;
+  --code:#12161f; --code-tx:#e6eaf2;
+  --text:#2c2a26; --dim:#6d6a62; --faint:#a8a39a; --ink:#2a2620;
+  --line:rgba(0,0,0,0.12);
+  --ok:#4a7c3f; --ok-bg:rgba(74,124,63,0.07); --ok-line:rgba(74,124,63,0.25);
+  --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
+  --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
+  --r-md:16px; --r-lg:22px; --pill:50px;
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);line-height:1.85;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(118% 54% at 50% 0%, rgba(212,144,42,0.16) 0%, rgba(212,144,42,0.05) 34%, rgba(244,241,234,0) 62%);
+  background-attachment:fixed;}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.g1{position:absolute;width:min(60vw,680px);height:min(60vw,680px);border-radius:50%;background:radial-gradient(circle, rgba(212,144,42,0.13), rgba(212,144,42,0));top:-18%;right:-14%;filter:blur(20px);}
+.g2{position:absolute;width:min(50vw,560px);height:min(50vw,560px);border-radius:50%;background:radial-gradient(circle, rgba(212,178,120,0.12), rgba(212,178,120,0));bottom:-14%;left:-12%;filter:blur(22px);}
+.wrap{max-width:720px;margin:0 auto;position:relative;}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+a{color:var(--gold-tx);text-decoration:none;}
+.g{color:var(--gold-tx);}
+
+/* ═════ ① 懸浮按鈕：電腦版掛右側、手機版浮在底部；滑到研究所介紹時自動收起 ═════ */
+.float-cta{position:fixed;z-index:40;transition:opacity .3s ease,transform .3s ease;}
+.float-cta.hide{opacity:0;pointer-events:none;}
+.fc-card{display:none;}
+.fc-pill{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1406;font-weight:900;font-size:15px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 10px 28px rgba(120,80,20,0.32);white-space:nowrap;}
+.fc-pill .ar{transition:transform .2s;}
+.fc-pill:hover .ar{transform:translateX(3px);}
+/* 手機／平板：底部置中 */
+@media(max-width:1119px){
+  .float-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);}
+  .float-cta.hide{transform:translate(-50%,20px);}
+  body{padding-bottom:84px;}
+}
+/* 電腦：右側卡片 */
+@media(min-width:1120px){
+  .float-cta{top:120px;right:max(24px,calc((100vw - 720px)/2 - 272px));width:240px;}
+  .float-cta.hide{transform:translateX(16px);}
+  .fc-pill{display:none;}
+  .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
+  .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
+  .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
+  .fc-card a:hover{transform:translateY(-2px);}
+}
+
+/* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
+.hero{position:relative;z-index:1;padding:60px 30px 36px;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
+.hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
+/* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
+.nw{display:inline-block;}
+.hero-sub,.sec>p,.ch-body p,.tipline{text-wrap:pretty;}
+.hero .h-sub{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-tx);margin-bottom:14px;}
+.hero-sub{font-size:15px;color:var(--dim);line-height:1.85;margin-bottom:24px;}
+/* 這頁有什麼：數字跟單位寫在一起，點了直接跳到那一段 */
+.toc{margin-bottom:24px;}
+.toc .tt{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0.05em;margin-bottom:8px;}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+.toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
+.toc a:hover{border-color:var(--gold);}
+.toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
+/* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
+.mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
+.mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
+
+.mid-intro .who{display:flex;align-items:center;gap:14px;}
+.mid-intro .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.mid-intro .nm{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);}
+.mid-intro .tt2{font-size:12px;color:var(--dim);line-height:1.4;}
+.mid-intro .proof{display:flex;align-items:flex-end;gap:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:11px;}
+.mid-intro .num{flex-shrink:0;line-height:1.2;}
+.mid-intro .num .d{font-size:11px;color:var(--dim);}
+.mid-intro .num .v{font-family:"Inter";font-weight:800;font-size:18px;color:var(--gold-hd);white-space:nowrap;}
+.mid-intro .txt{font-size:14.5px;line-height:1.6;color:var(--text);padding-left:14px;border-left:1px solid var(--line);}
+.mid-intro .txt b{color:var(--ink);}
+.m-br{display:none;}
+
+/* ═════ ② 乾貨區 ═════ */
+.sec{position:relative;z-index:1;padding:38px 30px;border-top:1px solid var(--line);}
+.sec-tag{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:14px;color:var(--ink);}
+.sec>p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:14px;}
+.tipline{font-size:13.5px;color:var(--dim);line-height:1.75;border-left:2px solid var(--gold-dim);padding-left:14px;margin:13px 0 2px;}
+.tipline b{color:var(--gold-tx);}
+
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{background:rgba(212,144,42,0.12);color:var(--gold-tx);font-weight:700;text-align:left;padding:10px 13px;border-bottom:2px solid var(--gold-dim);white-space:nowrap;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;}
+.tbl td:first-child{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.tbl td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+.tbl tr:last-child td{border-bottom:none;}
+
+.acc{display:flex;flex-direction:column;gap:10px;}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
+details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
+details.ch summary::-webkit-details-marker{display:none;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
+.ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
+.ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
+.ch-mk::before,.ch-mk::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s ease,opacity .25s;}
+.ch-mk::before{top:10px;left:4px;width:14px;height:2px;}
+.ch-mk::after{top:4px;left:10px;width:2px;height:14px;}
+details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
+.ch-body{padding:6px 18px 18px;border-top:1px solid var(--line);}
+.ch-body p{font-size:14px;line-height:1.82;margin:10px 0;}
+.pos{background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin:10px 0 2px;font-size:13.6px;line-height:1.72;}
+.pos b{color:var(--gold-tx);}
+.judge{border-radius:12px;padding:11px 14px;margin:7px 0;font-size:13.6px;line-height:1.72;}
+.judge.no{background:var(--no-bg);border:1px solid var(--no-line);color:#7a3320;}
+.judge.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.judge .jl{font-weight:700;font-size:12.5px;letter-spacing:0.05em;display:block;margin-bottom:2px;}
+.judge.no .jl{color:var(--no);}
+.judge.ok .jl{color:var(--ok);}
+
+.cp{background:var(--code);border:2px solid var(--gold);border-radius:var(--r-md);padding:16px;margin:12px 0 2px;position:relative;box-shadow:0 10px 34px rgba(120,90,30,0.16);}
+.cp .pl{min-height:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.08em;color:var(--gold-bright);margin-bottom:11px;max-width:calc(100% - 96px);}
+.cp pre{font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--code-tx);white-space:pre-wrap;word-break:break-word;}
+.cp .ph{color:var(--gold-bright);}
+.copy-btn{position:absolute;top:8px;right:8px;min-height:44px;background:var(--gold);border:1px solid var(--gold);color:#1a1406;font-family:var(--sans);font-size:13.5px;font-weight:700;padding:0 18px;border-radius:50px;cursor:pointer;}
+
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dashed var(--line);}
+.ck:last-of-type{border-bottom:none;}
+.ck input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:19px;height:19px;margin-top:4px;border:2px solid var(--gold-dim);border-radius:5px;background:var(--bg2);cursor:pointer;position:relative;transition:all .18s;}
+.ck input:checked{background:var(--gold);border-color:var(--gold);}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #1a1406;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ck span{font-size:14.5px;line-height:1.7;}
+.ck input:checked + span{color:var(--faint);text-decoration:line-through;}
+.cklist{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:8px 18px;}
+
+/* ═════ ③ 研究所介紹：跟上面同一套米色＋白卡，不另外換成深色 ═════ */
+.inst{position:relative;z-index:1;padding:44px 30px 40px;border-top:1px solid var(--line);}
+.inst .kk{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.inst h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:16px;color:var(--ink);}
+.inst h2 .g{color:var(--gold-hd);}
+.inst .lead{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.7;color:var(--ink);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--gold);}
+.founder{margin-bottom:24px;}
+.founder p{font-size:14.5px;line-height:1.9;color:var(--text);margin-bottom:10px;}
+.founder p b{color:var(--gold-tx);}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px;}
+.big .b{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 10px;text-align:center;}
+.big .bn{font-family:"Inter";font-weight:800;font-size:24px;color:var(--gold-hd);line-height:1.1;}
+.big .bl{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.inst h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:6px 0 14px;color:var(--ink);}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;}
+.tool.main{grid-column:1 / -1;border-color:var(--gold-dim);border-left:3px solid var(--gold);background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);}
+.tool .tn{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.tool .tn em{font-style:normal;font-size:11px;font-weight:700;color:#1a1406;background:var(--gold);border-radius:50px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+.tool .tn em.soon{background:rgba(0,0,0,0.08);color:var(--dim);}
+.tool .td{font-size:13px;color:var(--dim);line-height:1.7;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:30px;}
+.qa .q{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:14px 0 4px;}
+.qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
+.qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
+.fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
+.btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
+.skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
+.skbtn:hover{transform:translateY(-3px);}
+.btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
+
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
+.footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
+
+/* ── 手機版 ── */
+@media(max-width:600px){
+  .hero{padding:40px 20px 28px;}
+  .hero h1{font-size:28px;}
+  .sec{padding:32px 20px;}
+  .sec h2{font-size:21px;}
+  .mid-intro .proof{flex-direction:column;align-items:flex-start;gap:6px;}
+  .mid-intro .num{display:flex;align-items:baseline;gap:8px;}
+  .mid-intro .num .d{font-size:13px;}
+  .mid-intro .txt{padding-left:0;border-left:none;}
+  .m-br{display:inline;}
+  .tbl{font-size:13px;}
+  .tbl th,.tbl td{padding:10px 10px;}
+  details.ch summary{padding:15px 16px;align-items:flex-start;}
+  .ch-t .en{display:block;margin-top:3px;}
+  .ch-mk{margin-top:4px;}
+  .inst{padding:34px 20px 32px;}
+  .inst h2{font-size:21px;}
+  .founder p{font-size:min(14.5px,calc((100vw - 40px) / 26.5));}
+  .big .bn{font-size:20px;}
+  .tools{grid-template-columns:1fr;}
+  .skbtn{font-size:16px;padding:15px 26px;white-space:nowrap;}
+  .footer{padding:20px 20px 36px;}
+}
+
+/* 手機開了「減少動態效果」：不淡入、不閃光、不平滑捲動（2026-10-15） */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .fade{opacity:1;transform:none;transition:none;}
+}
+/* ── 產生器補充：Notion 內容常見的格式 ── */
+.sec p{font-size:15px;line-height:1.9;margin:0 0 12px;}
+.sec .sub-h{font-size:16.5px;}
+.sub-h{font-family:var(--serif);font-weight:700;color:var(--gold-tx);margin:22px 0 8px;line-height:1.5;}
+.h4{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:18px 0 6px;}
+.sec ul.bul,.ch-body ul.bul{margin:6px 0 12px;}
+.bul li ul.bul,.steps li ul.bul{margin:6px 0 2px;}
+ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
+ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
+.pos p{margin:0 0 6px;font-size:13.8px;}
+.pos p:last-child{margin-bottom:0;}
+.tipline p{margin:0;}
+code{font-family:var(--mono);font-size:.9em;background:rgba(212,144,42,0.12);border-radius:4px;padding:1px 5px;}
+.cp{padding-top:58px;}
+.cp{margin:10px 0 14px;box-shadow:none;border-width:1px;}
+.tbl.gen td:first-child{font-family:inherit;font-weight:700;color:var(--ink);}
+.tbl.gen td:nth-child(2){white-space:normal;font-weight:400;color:var(--text);}
+.tbl.gen th{white-space:normal;}
+details.mini{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;}
+details.mini summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;}
+.mini-body{padding:0 14px 12px;}
+.cklist{margin:8px 0 12px;}
+a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:11px 20px;border-radius:var(--pill);margin:4px 0 14px;box-shadow:0 6px 18px rgba(212,144,42,0.26);}
+@media(max-width:600px){
+  .sec p{font-size:14.5px;}
+  .tblwrap{overflow:visible;border:none;background:none;}
+  .tbl.gen thead{display:none;}
+  .tbl.gen,.tbl.gen tbody,.tbl.gen tr,.tbl.gen td{display:block;width:100%;}
+  .tbl.gen tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+  .tbl.gen td{border:none;padding:2px 0;font-size:13.5px;}
+  .tbl.gen td:first-child{font-size:14.5px;margin-bottom:2px;}
+  .tbl.gen td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);color:var(--dim);font-size:12px;}
+}
+
+/* ── K媽 這頁加的：狀態標籤（照輪播圖例：實心＝已經在發、虛線＝預計）、154萬長條、時間軸 ── */
+.hero-sub b{color:var(--ink);}
+.toc ul{gap:8px;}
+.legend{display:flex;gap:8px;margin:0 0 10px;}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1.5;padding:2px 10px;border-radius:var(--pill);white-space:nowrap;}
+.st::before{content:"";width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.st.on{background:rgba(212,144,42,0.14);color:var(--gold-tx);border:1px solid var(--gold-dim);}
+.st.on::before{background:radial-gradient(circle at 35% 30%,#FFE7A3,#E2AE45 55%,#B9812A);}
+.st.wait{background:var(--card);color:var(--dim);border:1px dashed var(--gold);}
+.st.wait::before{border:1.5px dashed var(--gold);}
+.tbl.gen td .st{font-size:12px;}
+.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--gold-dim);background:var(--card);}
+.bar span{display:block;height:100%;}
+.bar .b1{flex:10;background:#B9812A;}
+.bar .b2{flex:36;background:var(--gold);border-left:2px solid var(--card);}
+.bar .b3{flex:108;border-left:2px solid var(--card);background:repeating-linear-gradient(135deg,rgba(212,144,42,0.16) 0 8px,rgba(212,144,42,0.04) 8px 16px);outline:2px dashed var(--gold);outline-offset:-3px;border-radius:0 9px 9px 0;}
+.bar-key{list-style:none;margin:0 0 6px;}
+.bar-key li{font-size:14px;line-height:1.7;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;}
+.bar-key b{color:var(--ink);}
+.tl{list-style:none;margin:6px 0 14px;position:relative;}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--gold-dim);}
+.tl li{position:relative;padding:0 0 14px 30px;font-size:14px;line-height:1.7;}
+.tl li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;box-sizing:border-box;}
+.tl li.done::before{background:var(--gold);border:3px solid var(--bg2);box-shadow:0 0 0 1px var(--gold);}
+.tl li.wait::before{background:var(--bg);border:2px dashed var(--gold);}
+.tl .d{display:block;font-family:"Inter",var(--sans);font-weight:700;font-size:13px;color:var(--gold-tx);}
+.tl li.wait .d{color:var(--no);}
+.src li{font-size:13.5px;}
+.inst .founder p{margin-bottom:8px;}
+@media(max-width:600px){
+  .tbl.gen td .st{margin-left:2px;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<div class="glow"><div class="g1"></div><div class="g2"></div></div>
+
+<!-- ═════ ① 懸浮按鈕：照模板位置，換成 K媽 的追蹤（不放研究所） ═════ -->
+<div class="float-cta" id="float-cta">
+  <a class="fc-pill" href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener">追蹤 K媽 等新進度 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="fc-card">
+    <div class="k">NEXT STEP</div>
+    <h4>成長津貼還在等<br><span class="g">有新進度我再整理給你</span></h4>
+    <p>總預算三讀、申請辦法公布之後，我會在 IG 更新</p>
+    <a href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener">追蹤 @lovekaren0316</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═════ 開頭：這頁是什麼 ═════ -->
+  <header class="hero">
+    <h1>0到18歲<br><span class="g">育兒補助對照表</span></h1>
+    <div class="h-sub"><span class="nw">已經在發、還在等的，</span><span class="nw">分開看｜2026-11-30 整理</span></div>
+    <p class="hero-sub">154萬＝生育補助10萬＋育兒津貼和就學補助約36萬＋成長津貼108萬<br>前兩筆現在就在發，108萬預計2027年1月起<br><b>領得滿的是</b>：2027年以後出生的第一胎、0到6歲自己帶或讀一般私幼、成長津貼照規劃發滿18年</p>
+
+    <div class="mid-intro">
+      <div class="who">
+        <img alt="美麗K媽" src="data:image/jpeg;base64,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">
+        <div><div class="nm">美麗K媽</div><div class="tt2">家庭育兒｜@lovekaren0316</div></div>
+      </div>
+      <div class="slogan">記錄一個媽媽，<br class="m-br"><span class="g">把賺錢、變美、好好生活同時做到</span></div>
+      <div class="proof">
+        <div class="num"><div class="d">這頁怎麼整理</div><div class="v">三筆拆開算</div></div>
+        <div class="txt"><b>每個數字都附來源，</b><br class="m-br">還沒定案的一律標「預計」</div>
+      </div>
+    </div>
+
+    <nav class="toc">
+      <div class="tt">這頁有</div>
+      <ul>
+        <li><a href="#s-table">0到18歲總表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s-three"><b>3</b>筆錢細看<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s-age">你家領得滿嗎<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s-care">送托、讀公幼差在哪<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s-time">政策走到哪<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s-src">資料來源<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═════ ② 乾貨區 ═════ -->
+
+  <section class="sec fade" id="s-table">
+    <span class="sec-tag">先看總表</span>
+    <h2>0到18歲<br><span class="g">每個階段領什麼</span></h2>
+    <div class="legend"><span class="st on">已經在發</span><span class="st wait">預計</span></div>
+    <div class="tblwrap"><table class="tbl gen"><thead><tr><th>哪一筆</th><th>幾歲</th><th>領多少</th><th>現在狀態</th><th>條件</th></tr></thead><tbody>
+      <tr><td data-label="">生育補助</td><td data-label="幾歲：">出生時</td><td data-label="領多少：">每胎合計10萬</td><td data-label="現在狀態："><span class="st on">已經在發</span></td><td data-label="條件：">2026年1月1日以後生產，有加保的跟生育給付一起發，不用另外申請</td></tr>
+      <tr><td data-label="">育兒津貼</td><td data-label="幾歲：">0到未滿2歲</td><td data-label="領多少：">每月5,000元（第一胎）</td><td data-label="現在狀態："><span class="st on">已經在發</span></td><td data-label="條件：">自己帶，跟托育補助二選一</td></tr>
+      <tr><td data-label="">育兒津貼</td><td data-label="幾歲：">2到未滿5歲</td><td data-label="領多少：">每月5,000元（第一胎）</td><td data-label="現在狀態："><span class="st on">已經在發</span></td><td data-label="條件：">自己帶或讀一般私幼，讀公幼、非營利、準公共的不能領</td></tr>
+      <tr><td data-label="">就學補助</td><td data-label="幾歲：">5歲到上小學前</td><td data-label="領多少：">每月5,000元（第一胎）</td><td data-label="現在狀態："><span class="st on">已經在發</span></td><td data-label="條件：">同上，讀公幼、非營利、準公共的改成學費減免</td></tr>
+      <tr><td data-label="">成長津貼</td><td data-label="幾歲：">0到未滿6歲</td><td data-label="領多少：">每月5,000元，全部給家長</td><td data-label="現在狀態："><span class="st wait">預計2027年1月起</span></td><td data-label="條件：">具中華民國國籍、在台灣設籍</td></tr>
+      <tr><td data-label="">成長津貼＋專戶</td><td data-label="幾歲：">6到未滿18歲</td><td data-label="領多少：">每月2,500元給家長＋2,500元存進孩子的專戶</td><td data-label="現在狀態："><span class="st wait">預計2027年1月起</span></td><td data-label="條件：">專戶12年存到36萬，孩子滿18歲才能領</td></tr>
+    </tbody></table></div>
+    <div class="tipline">第二胎育兒津貼每月6,000元，第三胎以上7,000元，就學補助一樣</div>
+
+    <h3 class="sub-h">154萬怎麼加出來的（第一胎）</h3>
+    <div class="bar" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+    <ul class="bar-key">
+      <li><span class="st on">已經在發</span> 生育補助 <b>10萬</b></li>
+      <li><span class="st on">已經在發</span> 育兒津貼＋就學補助 <b>約36萬</b></li>
+      <li><span class="st wait">預計</span> 成長津貼 <b>108萬</b>，其中36萬進專戶</li>
+    </ul>
+    <div class="pos"><p><b>新的只有108萬</b>，另外46萬現在就有<br>36萬是第一胎每月5,000元乘上約72個月，實際看出生月份，不會剛好72個月</p></div>
+  </section>
+
+  <section class="sec fade" id="s-three">
+    <span class="sec-tag">3筆錢 · 一筆一筆看</span>
+    <h2>三筆錢<br><span class="g">各自的條件不一樣</span></h2>
+    <div class="acc">
+
+      <details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">生育補助 每胎合計10萬<span class="en"> · 已經在發</span></span><span class="ch-mk"></span></summary>
+      <div class="ch-body">
+        <ul class="bul">
+          <li>2026年1月1日以後生產的都算</li>
+          <li>有勞保、國保這些社會保險的：原本的生育給付，加上政府補的差額，<b>合計10萬</b></li>
+          <li>沒有加任何社會保險的本國籍媽媽：一樣補助10萬</li>
+          <li>雙胞胎20萬</li>
+          <li>有加保的，跟生育給付一起發，不用另外申請</li>
+        </ul>
+        <div class="pos"><p><b>不是多10萬 是補到10萬</b><br>有勞保的，勞保生育給付本來就算在這10萬裡面</p></div>
+      </div></details>
+
+      <details class="ch"><summary><span class="ch-n">2</span><span class="ch-t">育兒津貼＋就學補助 約36萬<span class="en"> · 已經在發</span></span><span class="ch-mk"></span></summary>
+      <div class="ch-body">
+        <ul class="bul">
+          <li><b>0到未滿2歲</b>：育兒津貼（衛福部），到戶籍地公所申請</li>
+          <li><b>2到未滿5歲</b>：育兒津貼（教育部）</li>
+          <li><b>5歲到上小學前</b>：就學補助</li>
+          <li>第一胎每月5,000元，第二胎6,000元，第三胎以上7,000元</li>
+          <li>第一胎6年加起來約36萬</li>
+        </ul>
+        <div class="judge no"><span class="jl">這幾種家庭拿不到這筆現金</span>送托育中心、保母（領托育補助），或讀公幼、非營利、準公共幼兒園<br>會換成托育補助或學費減免，不是每月5,000元現金</div>
+        <div class="pos"><p>自己帶或讀一般私幼，才領得到這36萬現金<br>怎麼換算，看下面「送托、讀公幼差在哪」</p></div>
+      </div></details>
+
+      <details class="ch"><summary><span class="ch-n">3</span><span class="ch-t">成長津貼 108萬<span class="en"> · 預計2027年1月起</span></span><span class="ch-mk"></span></summary>
+      <div class="ch-body">
+        <ul class="bul">
+          <li>0到18歲，每人每月5,000元</li>
+          <li>條件：具中華民國國籍、在台灣設籍</li>
+          <li><b>0到未滿6歲</b>：5,000元全部給家長</li>
+          <li><b>6到未滿18歲</b>：2,500元給家長，2,500元存進孩子的「兒少成長津貼專戶」</li>
+          <li>專戶12年存到36萬，<b>孩子滿18歲才能領出來</b>，保底是二年期定存利率</li>
+          <li>照規劃，可以跟育兒津貼、托育補助一起領</li>
+          <li>用作業要點發（行政給付，不是立法），主管機關是衛福部</li>
+        </ul>
+        <div class="pos"><p><b>108萬裡 有36萬要等孩子18歲</b><br>申請方式、錢怎麼撥，衛福部還沒公布</p></div>
+        <div class="judge no"><span class="jl">小心收費代辦</span>成長津貼的申請辦法還沒公布<br>看到收費代辦，或要你先交存摺、密碼的，直接略過</div>
+      </div></details>
+
+    </div>
+  </section>
+
+  <section class="sec fade" id="s-age">
+    <span class="sec-tag">對照出生年份</span>
+    <h2>你家孩子<br><span class="g">領得滿嗎</span></h2>
+    <p>成長津貼從2027年1月起算，已經出生的孩子，<b>剩幾年領幾年</b><br>下面用1月出生的孩子當例子</p>
+    <div class="tblwrap"><table class="tbl gen"><thead><tr><th>出生時間</th><th>2027年1月時</th><th>成長津貼還能領</th><th>大約多少</th><th>其中進專戶</th></tr></thead><tbody>
+      <tr><td data-label="">2027年1月以後出生</td><td data-label="2027年1月時：">還沒出生</td><td data-label="還能領：">18年</td><td data-label="大約多少：">最多108萬</td><td data-label="進專戶：">36萬</td></tr>
+      <tr><td data-label="">2026年1月出生</td><td data-label="2027年1月時：">剛滿1歲</td><td data-label="還能領：">17年</td><td data-label="大約多少：">約102萬</td><td data-label="進專戶：">36萬</td></tr>
+      <tr><td data-label="">2024年1月出生</td><td data-label="2027年1月時：">剛滿3歲</td><td data-label="還能領：">15年</td><td data-label="大約多少：">約90萬</td><td data-label="進專戶：">36萬</td></tr>
+      <tr><td data-label="">2021年1月出生</td><td data-label="2027年1月時：">剛滿6歲</td><td data-label="還能領：">12年</td><td data-label="大約多少：">約72萬</td><td data-label="進專戶：">36萬</td></tr>
+      <tr><td data-label="">2017年1月出生</td><td data-label="2027年1月時：">剛滿10歲</td><td data-label="還能領：">8年</td><td data-label="大約多少：">約48萬</td><td data-label="進專戶：">24萬</td></tr>
+    </tbody></table></div>
+    <div class="pos"><p><b>這張是照規劃自己推算的</b><br>算法：剩下的年數 × 12個月 × 5,000元，6歲以後每月2,500元算進專戶<br>作業要點還沒公布，已經出生的孩子從哪個月開始算，以衛福部公告為準</p></div>
+    <ul class="bul">
+      <li>生育補助10萬，只算2026年1月1日以後生產的</li>
+      <li>育兒津貼、就學補助是現在就在發的，還沒上小學的孩子照現行規定領</li>
+    </ul>
+    <div class="tipline"><b>154萬</b>是2027年以後出生的第一胎，三個條件都成立時的上限</div>
+  </section>
+
+  <section class="sec fade" id="s-care">
+    <span class="sec-tag">雙薪家庭看這段</span>
+    <h2>送托、讀公幼<br><span class="g">拿到的是別的東西</span></h2>
+    <p>0到6歲這段，自己帶和送托拿到的不一樣<br>送托、讀公幼的家庭，那約36萬的現金換成托育補助或學費變便宜</p>
+    <div class="tblwrap"><table class="tbl gen"><thead><tr><th>孩子怎麼帶</th><th>拿到的是</th><th>第一胎</th></tr></thead><tbody>
+      <tr><td data-label="">自己帶</td><td data-label="拿到的是：">育兒津貼、就學補助（現金）</td><td data-label="第一胎：">每月5,000元</td></tr>
+      <tr><td data-label="">讀一般私幼</td><td data-label="拿到的是：">育兒津貼、就學補助（現金）</td><td data-label="第一胎：">每月5,000元</td></tr>
+      <tr><td data-label="">0到2歲送托育中心、保母</td><td data-label="拿到的是：">托育補助，跟育兒津貼二選一</td><td data-label="第一胎：">看托育類型，以衛福部公告為準</td></tr>
+      <tr><td data-label="">讀公幼</td><td data-label="拿到的是：">學費減免</td><td data-label="第一胎：">每月最多繳1,000元</td></tr>
+      <tr><td data-label="">讀非營利幼兒園</td><td data-label="拿到的是：">學費減免</td><td data-label="第一胎：">每月最多繳2,000元</td></tr>
+      <tr><td data-label="">讀準公共幼兒園</td><td data-label="拿到的是：">學費減免</td><td data-label="第一胎：">每月最多繳3,000元</td></tr>
+    </tbody></table></div>
+    <div class="pos"><p><b>成長津貼不分怎麼帶</b><br>照規劃，送托、讀公幼的孩子一樣領，可以跟托育補助一起領</p></div>
+  </section>
+
+  <section class="sec fade" id="s-time">
+    <span class="sec-tag">截至2026-11-30</span>
+    <h2>成長津貼<br><span class="g">現在走到哪</span></h2>
+    <ul class="tl">
+      <li class="done"><span class="d">2026-05-27</span>總統府宣布「人口對策新戰略 家庭支持篇」，裡面有成長津貼</li>
+      <li class="done"><span class="d">2026-07-24</span>立法院另外三讀了一個條例版本</li>
+      <li class="done"><span class="d">2026-08-17</span>行政院沒有副署，那個版本沒有公布施行</li>
+      <li class="done"><span class="d">2026-08-20</span>行政院會通過116年度總預算案，成長津貼的經費編在裡面</li>
+      <li class="done"><span class="d">2026-10-27</span>總預算案進委員會審</li>
+      <li class="done"><span class="d">2026-11-20</span>立法院三讀115年度追加預算，裡面的成長津貼前置作業費3億全數照列</li>
+      <li class="wait"><span class="d">還在等</span>116年度總預算三讀（2026-11-30 還沒查到三讀的消息）</li>
+      <li class="wait"><span class="d">還在等</span>衛福部公布作業要點：要不要申請、怎麼申請、錢怎麼撥</li>
+    </ul>
+    <div class="pos"><p><b>今年的生育補助也是預算卡住</b><br>總預算沒過，先發勞保生育給付，5月才補發差額<br>成長津貼一樣要等總預算過了，才發得出來</p></div>
+
+    <h3 class="sub-h">申請前，這幾件事再確認一次</h3>
+    <div class="cklist">
+      <label class="ck"><input type="checkbox"><span>116年度總預算三讀了沒</span></label>
+      <label class="ck"><input type="checkbox"><span>衛福部的成長津貼作業要點公布了沒</span></label>
+      <label class="ck"><input type="checkbox"><span>已經出生的孩子，從哪個月開始算</span></label>
+      <label class="ck"><input type="checkbox"><span>2到5歲育兒津貼的申請條件，看教育部最新公告</span></label>
+    </div>
+    <div class="tipline">勾選只留在這個畫面，<b>不會上傳到任何地方</b>，關掉就沒了</div>
+  </section>
+
+  <section class="sec fade" id="s-src">
+    <span class="sec-tag">資料來源</span>
+    <h2>每一筆<br><span class="g">都查得到出處</span></h2>
+    <p>查證日期：2026-11-30（台灣時間）</p>
+    <ul class="bul src">
+      <li><b>成長津貼規劃</b>：<a href="https://www.president.gov.tw/News/40077" target="_blank" rel="noopener">總統府新聞稿</a>（2026-05-27）、<a href="https://www.cna.com.tw/news/aipl/202605270326.aspx" target="_blank" rel="noopener">中央社</a>（2026-05-27）、<a href="https://udn.com/news/story/6656/9528492" target="_blank" rel="noopener">聯合報</a>（2026-05-28）、<a href="https://www.businesstoday.com.tw/article/category/183030/post/202605210002/" target="_blank" rel="noopener">今周刊</a>（2026-05-28）</li>
+      <li><b>領取條件（國籍、設籍）</b>：<a href="https://udn.com/news/story/124897/9531467" target="_blank" rel="noopener">聯合報</a>、<a href="https://news.ltn.com.tw/news/life/breakingnews/5452732" target="_blank" rel="noopener">自由時報</a>、<a href="https://health.ettoday.net/news/3173713" target="_blank" rel="noopener">ETtoday</a>（2026-05）</li>
+      <li><b>立法院另一版本、行政院不副署</b>：<a href="https://news.ltn.com.tw/news/politics/breakingnews/5516445" target="_blank" rel="noopener">自由時報</a>（2026-07-24）、<a href="https://money.udn.com/money/story/7307/9648930" target="_blank" rel="noopener">經濟日報</a>（2026-08-17）</li>
+      <li><b>經費編進116年度總預算</b>：<a href="https://www.cna.com.tw/news/aipl/202608060218.aspx" target="_blank" rel="noopener">中央社</a>（2026-08-06）、<a href="https://www.businesstoday.com.tw/article/category/183027/post/202608200012/" target="_blank" rel="noopener">今周刊</a>（2026-08-20）</li>
+      <li><b>總預算付委</b>：<a href="https://ctinews.com/news/items/pRnYgzlPaY" target="_blank" rel="noopener">中天新聞</a>（2026-10-27）</li>
+      <li><b>追加預算三讀、前置作業費3億</b>：<a href="https://www.cna.com.tw/news/aipl/202611200186.aspx" target="_blank" rel="noopener">中央社</a>、<a href="https://udn.com/news/story/6656/9891451" target="_blank" rel="noopener">聯合報</a>、<a href="https://www.ftvnews.com.tw/news/detail/2026B20W0685" target="_blank" rel="noopener">民視</a>（2026-11-20）</li>
+      <li><b>育兒津貼、就學補助、公幼月繳上限</b>：<a href="https://www.ey.gov.tw/Page/5B2FC62D288F4DB7/50529952-771d-44c6-8e4e-d7bdfaf66343" target="_blank" rel="noopener">行政院 0到6歲國家一起養</a>、<a href="https://www.businessweekly.com.tw/focus/blog/3020986" target="_blank" rel="noopener">商業周刊</a>（2026-04-01）、<a href="https://spicemami.com/24506/" target="_blank" rel="noopener">辣媽誌</a>（2026-07-19）</li>
+      <li><b>成長津貼可以跟育兒津貼、托育補助一起領</b>：總統府新聞稿、今周刊、<a href="https://www.mombaby.com.tw/articles/9936927" target="_blank" rel="noopener">媽媽寶寶</a>（2026-05）</li>
+      <li><b>生育補助10萬、補發差額</b>：<a href="https://www.mol.gov.tw/1607/1632/1633/84736/" target="_blank" rel="noopener">勞動部</a>（2025-09-18）、<a href="https://ec.ltn.com.tw/article/paper/1753785" target="_blank" rel="noopener">自由時報</a>（2026-05）、<a href="https://www.storm.mg/lifestyle/11136200" target="_blank" rel="noopener">風傳媒</a>（2026-05）</li>
+      <li><b>申請方式還沒公布、小心代辦</b>：<a href="https://www.twneed.org/article/growth-allowance-how-to-claim.html" target="_blank" rel="noopener">台灣懶人包 怎麼領</a>、<a href="https://www.twneed.org/topic/growth-allowance/claims-check.html" target="_blank" rel="noopener">台灣懶人包 說法查核</a>（2026-09）</li>
+    </ul>
+    <div class="tipline">這頁是資訊整理，不是官方文件<br>金額、日期、申請方式，一律<b>以政府正式公告為準</b></div>
+  </section>
+
+  <!-- ═════ ③ 收尾：照 Vincent 頁的位置，換成 K媽 適用的（不放研究所、不導課程） ═════ -->
+  <section class="inst" id="institute">
+    <div class="kk">寫給正在準備生的你</div>
+    <h2>存下來<br><span class="g">傳給正在準備生的朋友</span></h2>
+    <p class="lead">154萬這個數字加得起來<br>拆開看，才知道你家領得到哪幾筆</p>
+    <div class="founder">
+      <p>成長津貼還有兩件事在等<br>總預算三讀、衛福部公布申請辦法</p>
+      <p>有新進度，我會在 IG 整理給你</p>
+    </div>
+    <div class="btn-wrap">
+      <a class="skbtn" href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener">追蹤 @lovekaren0316 <svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="btn-note">資料整理至2026-11-30，實際規定以政府公告為準</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fa">美麗K媽 @lovekaren0316</div>
+    <div class="fc">Instagram：@lovekaren0316<br>資料整理至2026-11-30（台灣時間），成長津貼實際規定以衛福部公告為準<br>※ 這頁是資訊整理，不是官方文件</div>
+  </footer>
+
+</div>
+
+<script>
+// 複製：每個灰底框右上角的按鈕，複製同一框裡的文字
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var txt = btn.parentElement.querySelector('pre').innerText;
+    function done(){ btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製'; }, 1800); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done, fallback); } else { fallback(); }
+  });
+});
+
+// 頁內跳轉：不靠網址的 #，直接捲過去（預覽視窗、IG 內建瀏覽器裡 # 有時不會動）
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if(!target) return;
+    e.preventDefault();
+    target.classList.add('vis');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// 懸浮按鈕：研究所介紹出現在畫面上時收起，避免兩顆按鈕同時出現
+var fc = document.getElementById('float-cta');
+var inst = document.getElementById('institute');
+if(fc && inst && 'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    fc.classList.toggle('hide', es[0].isIntersecting);
+  }, {threshold:0.05}).observe(inst);
+}
+
+// 捲動淡入
+function reveal(){
+  var vh = window.innerHeight;
+  document.querySelectorAll('.fade:not(.vis)').forEach(function(el){
+    if(el.getBoundingClientRect().top < vh) el.classList.add('vis');
+  });
+}
+window.addEventListener('scroll', reveal, {passive:true});
+window.addEventListener('load', reveal);
+reveal();
+setTimeout(function(){ document.querySelectorAll('.fade').forEach(function(el){ el.classList.add('vis'); }); }, 2500);
+</script>
+
+<!--
+═══════════════════════════════════════════
+落地頁模板備註（不顯示，給做頁面的同仁）
+═══════════════════════════════════════════
+· 模板：乾貨版（2026-10-01 草稿，待 Jason 調整）
+· 三塊結構，順序不動：
+  ① 懸浮按鈕：電腦版右側卡片、手機版底部膠囊。滑到 ③ 自動收起。全站固定，只換卡片上的兩句話
+  ② 乾貨區：開頭（標題＋一行自介）→ 速查 → 展開細節 → 可複製的東西 → 清單。每篇只換這一塊
+  ③ 研究所介紹：自介＋數字＋工具＋卡點＋適合誰＋按鈕。全站固定，不跟著當篇改
+· 一篇只導一個地方：三個按鈕都指向同一個 Skool 連結
+· 標【換】的地方是每次要改的
+· 語氣：數字跟中文不空格、不用驚嘆號、不加語氣詞
+· 自介卡大頭照已直接嵌在檔案裡（來源：同資料夾 傑森大頭照.jpg），上線不用另外上傳照片
+· 示範乾貨（5種封面開頭）是臨時填的內容，不代表要發
+═══════════════════════════════════════════
+-->
+</body>
+</html>
