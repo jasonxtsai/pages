@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>工具會用了<br><span class="g">接著做成固定的工作流</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CLAUDE · 接影片案攻略</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>用Claude接影片案<br><span class="g">5個免費開源工具</span></h1>
     <div class="h-sub"><span class="nw">每個工具附官方連結、</span><span class="nw">硬體門檻、</span><span class="nw">安裝步驟和接案用法</span></div>
     <p class="hero-sub">從 UGC 演員、動態廣告、形象照、剪輯到廣告片，5個開源工具搭配 Claude，最後串成一條接案產線，附報價參考。</p>
@@ -310,21 +308,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s4"><b>5</b>個開源工具<i>↓</i></a></li>
-        <li><a href="#s5">串成接案產線<i>↓</i></a></li>
-        <li><a href="#s6">報價參考<i>↓</i></a></li>
+        <li><a href="#s4"><b>5</b>個開源工具<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">串成接案產線<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">報價參考<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份指南怎麼用</h2><p>輪播貼文裡那 5 個工具，這裡每一個都會講清楚：</p><ol class="steps"><li>它實際能做什麼</li><li>官方連結在哪</li><li>你的電腦跑不跑得動</li><li>怎麼安裝、怎麼搭配 Claude 使用</li><li>拿去接案可以怎麼包裝、怎麼報價</li><li>使用時要注意的地方</li></ol><p>建議順序：先看「總覽表」挑一個你最有興趣的工具，從頭做到出成品，再去碰下一個。五個一起裝，通常五個都不會用。</p><p>工具本身免費；Claude 付費方案、雲端顯卡和部分 API 會花錢。</p></section>
+<section class="sec" id="s1"><h2>這份指南怎麼用</h2><p>輪播貼文裡那 5 個工具，這裡每一個都會講清楚：</p><ol class="steps"><li>它實際能做什麼</li><li>官方連結在哪</li><li>你的電腦跑不跑得動</li><li>怎麼安裝、怎麼搭配 Claude 使用</li><li>拿去接案可以怎麼包裝、怎麼報價</li><li>使用時要注意的地方</li></ol><p>建議順序：先看「總覽表」挑一個你最有興趣的工具，從頭做到出成品，再去碰下一個。五個一起裝，通常五個都不會用。</p><p>工具本身免費；Claude 付費方案、雲端顯卡和部分 API 會花錢。</p></section>
 
-<section class="sec fade" id="s2"><h2>總覽表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>工具</th><th>用途</th><th>開發者</th><th>硬體門檻</th><th>上手難度</th></tr></thead><tbody><tr><td data-label="#：">01</td><td data-label="工具：">InfiniteTalk</td><td data-label="用途：">一張照片＋一段配音 → 真人口播影片</td><td data-label="開發者：">MeiGen-AI</td><td data-label="硬體門檻：">高（需大顯卡或雲端 GPU）</td><td data-label="上手難度：">★★★★</td></tr><tr><td data-label="#：">02</td><td data-label="工具：">HyperFrames</td><td data-label="用途：">用 HTML 寫動態廣告 → 輸出 MP4</td><td data-label="開發者：">HeyGen</td><td data-label="硬體門檻：">低（一般筆電即可）</td><td data-label="上手難度：">★★</td></tr><tr><td data-label="#：">03</td><td data-label="工具：">IC-Light</td><td data-label="用途：">一張照片，用文字換光線</td><td data-label="開發者：">lllyasviel</td><td data-label="硬體門檻：">中（需 NVIDIA 顯卡或雲端）</td><td data-label="上手難度：">★★★</td></tr><tr><td data-label="#：">04</td><td data-label="工具：">OpenEdit</td><td data-label="用途：">素材丟給 AI，自動剪輯上字幕</td><td data-label="開發者：">VEED</td><td data-label="硬體門檻：">低（Mac、Windows、Linux 都能用）</td><td data-label="上手難度：">★★</td></tr><tr><td data-label="#：">05</td><td data-label="工具：">Wan2.2</td><td data-label="用途：">文字或圖片 → 電影級影片鏡頭</td><td data-label="開發者：">阿里巴巴（Wan-Video）</td><td data-label="硬體門檻：">高（24GB 顯存或雲端）</td><td data-label="上手難度：">★★★★</td></tr></tbody></table></div><p><b>最推薦新手先碰的兩個：</b> HyperFrames（02）和 OpenEdit（04）。不用顯卡，裝好就能直接用 Claude 驅動，最快當天就有成品。</p></section>
+<section class="sec" id="s2"><h2>總覽表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>工具</th><th>用途</th><th>開發者</th><th>硬體門檻</th><th>上手難度</th></tr></thead><tbody><tr><td data-label="#：">01</td><td data-label="工具：">InfiniteTalk</td><td data-label="用途：">一張照片＋一段配音 → 真人口播影片</td><td data-label="開發者：">MeiGen-AI</td><td data-label="硬體門檻：">高（需大顯卡或雲端 GPU）</td><td data-label="上手難度：">★★★★</td></tr><tr><td data-label="#：">02</td><td data-label="工具：">HyperFrames</td><td data-label="用途：">用 HTML 寫動態廣告 → 輸出 MP4</td><td data-label="開發者：">HeyGen</td><td data-label="硬體門檻：">低（一般筆電即可）</td><td data-label="上手難度：">★★</td></tr><tr><td data-label="#：">03</td><td data-label="工具：">IC-Light</td><td data-label="用途：">一張照片，用文字換光線</td><td data-label="開發者：">lllyasviel</td><td data-label="硬體門檻：">中（需 NVIDIA 顯卡或雲端）</td><td data-label="上手難度：">★★★</td></tr><tr><td data-label="#：">04</td><td data-label="工具：">OpenEdit</td><td data-label="用途：">素材丟給 AI，自動剪輯上字幕</td><td data-label="開發者：">VEED</td><td data-label="硬體門檻：">低（Mac、Windows、Linux 都能用）</td><td data-label="上手難度：">★★</td></tr><tr><td data-label="#：">05</td><td data-label="工具：">Wan2.2</td><td data-label="用途：">文字或圖片 → 電影級影片鏡頭</td><td data-label="開發者：">阿里巴巴（Wan-Video）</td><td data-label="硬體門檻：">高（24GB 顯存或雲端）</td><td data-label="上手難度：">★★★★</td></tr></tbody></table></div><p><b>最推薦新手先碰的兩個：</b> HyperFrames（02）和 OpenEdit（04）。不用顯卡，裝好就能直接用 Claude 驅動，最快當天就有成品。</p></section>
 
-<section class="sec fade" id="s3"><h2><span class="nw">開始前：</span><span class="nw">準備工作</span></h2><h3 class="sub-h">1. Claude Code</h3><p>這份指南裡的工具，大多是透過 Claude Code 來操作。Claude Code 是 Anthropic 推出的 AI 助手，可以在你的電腦上直接讀檔案、裝套件、跑指令。</p><ul class="bul"><li>官方說明與安裝方式：<a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">https://docs.claude.com/en/docs/claude-code/overview</a></li><li>需要 Claude 付費方案（Pro 以上）或 API 額度</li></ul><p>裝好之後，你可以直接用中文跟它講話，例如：「幫我把這個 GitHub 專案裝起來，裝不起來就自己排錯。」很多原本卡關的安裝步驟，交給它處理就好。</p><h3 class="sub-h">2. 基本環境</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>項目</th><th>用途</th><th>哪些工具需要</th></tr></thead><tbody><tr><td data-label="項目：">Node.js</td><td data-label="用途：">執行 <code>npx</code> 指令</td><td data-label="哪些工具需要：">HyperFrames（22 版以上）、OpenEdit（20.18.1 版以上）</td></tr><tr><td data-label="項目：">FFmpeg</td><td data-label="用途：">輸出、處理影片</td><td data-label="哪些工具需要：">HyperFrames、OpenEdit（OpenEdit 第一次執行會幫你檢查）</td></tr><tr><td data-label="項目：">Python + Conda</td><td data-label="用途：">執行 AI 模型</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2</td></tr><tr><td data-label="項目：">Git</td><td data-label="用途：">下載 GitHub 專案</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2（OpenEdit 選用）</td></tr><tr><td data-label="項目：">NVIDIA 顯卡</td><td data-label="用途：">跑影像／影片模型</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2</td></tr></tbody></table></div><p>不知道自己有沒有裝？直接問 Claude Code：「幫我檢查電腦裡有沒有 Node.js、FFmpeg、Python、Git，沒有的話幫我裝。」</p><h3 class="sub-h">3. 沒有顯卡怎麼辦</h3><p>01、03、05 這三個需要算力。你有三條路：</p><ol class="steps"><li><b>雲端 GPU 租用</b>：例如 RunPod 這類平台，按小時計費，用完就關，適合偶爾接案。</li><li><b>Hugging Face Space</b>：到 <a href="https://huggingface.co/spaces" target="_blank" rel="noopener">https://huggingface.co/spaces</a> 搜尋工具名稱，很多人架了線上試用版，免安裝就能先玩。</li><li><b>先做不需要顯卡的</b>：HyperFrames、OpenEdit 一般電腦就能跑，先用這兩個接到第一筆案子，再考慮升級設備。</li></ol></section>
+<section class="sec" id="s3"><h2><span class="nw">開始前：</span><span class="nw">準備工作</span></h2><h3 class="sub-h">1. Claude Code</h3><p>這份指南裡的工具，大多是透過 Claude Code 來操作。Claude Code 是 Anthropic 推出的 AI 助手，可以在你的電腦上直接讀檔案、裝套件、跑指令。</p><ul class="bul"><li>官方說明與安裝方式：<a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener">https://docs.claude.com/en/docs/claude-code/overview</a></li><li>需要 Claude 付費方案（Pro 以上）或 API 額度</li></ul><p>裝好之後，你可以直接用中文跟它講話，例如：「幫我把這個 GitHub 專案裝起來，裝不起來就自己排錯。」很多原本卡關的安裝步驟，交給它處理就好。</p><h3 class="sub-h">2. 基本環境</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>項目</th><th>用途</th><th>哪些工具需要</th></tr></thead><tbody><tr><td data-label="項目：">Node.js</td><td data-label="用途：">執行 <code>npx</code> 指令</td><td data-label="哪些工具需要：">HyperFrames（22 版以上）、OpenEdit（20.18.1 版以上）</td></tr><tr><td data-label="項目：">FFmpeg</td><td data-label="用途：">輸出、處理影片</td><td data-label="哪些工具需要：">HyperFrames、OpenEdit（OpenEdit 第一次執行會幫你檢查）</td></tr><tr><td data-label="項目：">Python + Conda</td><td data-label="用途：">執行 AI 模型</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2</td></tr><tr><td data-label="項目：">Git</td><td data-label="用途：">下載 GitHub 專案</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2（OpenEdit 選用）</td></tr><tr><td data-label="項目：">NVIDIA 顯卡</td><td data-label="用途：">跑影像／影片模型</td><td data-label="哪些工具需要：">InfiniteTalk、IC-Light、Wan2.2</td></tr></tbody></table></div><p>不知道自己有沒有裝？直接問 Claude Code：「幫我檢查電腦裡有沒有 Node.js、FFmpeg、Python、Git，沒有的話幫我裝。」</p><h3 class="sub-h">3. 沒有顯卡怎麼辦</h3><p>01、03、05 這三個需要算力。你有三條路：</p><ol class="steps"><li><b>雲端 GPU 租用</b>：例如 RunPod 這類平台，按小時計費，用完就關，適合偶爾接案。</li><li><b>Hugging Face Space</b>：到 <a href="https://huggingface.co/spaces" target="_blank" rel="noopener">https://huggingface.co/spaces</a> 搜尋工具名稱，很多人架了線上試用版，免安裝就能先玩。</li><li><b>先做不需要顯卡的</b>：HyperFrames、OpenEdit 一般電腦就能跑，先用這兩個接到第一筆案子，再考慮升級設備。</li></ol></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">5個工具</span><h2>5個工具一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">工具 01</span><span class="ch-t">InfiniteTalk：一張照片變口播影片</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">它在做什麼</h4><p>給它一張人物照片，加上一段配音，它會生成這個人對著鏡頭講話的影片。嘴型、頭部動作、表情、肢體都會跟著聲音走，而且影片長度不設上限，配音多長就講多長。</p><p>除了「照片生影片」，它也能做「影片配音」：拿一支現有影片換上新的音軌，嘴型會重新對齊。</p><h4 class="h4">官方連結</h4><ul class="bul"><li>GitHub：<a href="https://github.com/MeiGen-AI/InfiniteTalk" target="_blank" rel="noopener">https://github.com/MeiGen-AI/InfiniteTalk</a></li><li>授權：Apache-2.0</li></ul><h4 class="h4">硬體門檻</h4><p>底層模型是 Wan2.1 的 14B 圖生影片模型，對顯卡要求高。一般筆電跑不動，建議用雲端 GPU，或先到 Hugging Face Space 搜尋「InfiniteTalk」試用。</p><h4 class="h4">安裝步驟</h4><p><b>第一步：下載專案與模型</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>git clone https://github.com/MeiGen-AI/InfiniteTalk.git
+<section class="sec" id="s4"><span class="sec-tag">5個工具</span><h2>5個工具一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">工具 01</span><span class="ch-t">InfiniteTalk：一張照片變口播影片</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">它在做什麼</h4><p>給它一張人物照片，加上一段配音，它會生成這個人對著鏡頭講話的影片。嘴型、頭部動作、表情、肢體都會跟著聲音走，而且影片長度不設上限，配音多長就講多長。</p><p>除了「照片生影片」，它也能做「影片配音」：拿一支現有影片換上新的音軌，嘴型會重新對齊。</p><h4 class="h4">官方連結</h4><ul class="bul"><li>GitHub：<a href="https://github.com/MeiGen-AI/InfiniteTalk" target="_blank" rel="noopener">https://github.com/MeiGen-AI/InfiniteTalk</a></li><li>授權：Apache-2.0</li></ul><h4 class="h4">硬體門檻</h4><p>底層模型是 Wan2.1 的 14B 圖生影片模型，對顯卡要求高。一般筆電跑不動，建議用雲端 GPU，或先到 Hugging Face Space 搜尋「InfiniteTalk」試用。</p><h4 class="h4">安裝步驟</h4><p><b>第一步：下載專案與模型</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>git clone https://github.com/MeiGen-AI/InfiniteTalk.git
 cd InfiniteTalk
 
 huggingface-cli download Wan-AI/Wan2.1-I2V-14B-480P --local-dir ./weights/Wan2.1-I2V-14B-480P
@@ -369,64 +367,21 @@ cinematic color grading, dramatic orange backlight, shallow depth of field.</pre
 每個鏡頭給我一段 Wan2.2 用的英文提示詞，必須包含：主體、動作、場景、光線、運鏡。
 最後附上剪輯順序和建議配樂風格。</pre></div><p>三個鏡頭生成後，再丟進 OpenEdit 剪輯、上字幕、配樂，就是一支完整廣告。</p><h4 class="h4">接案怎麼用</h4><ul class="bul"><li>品牌形象廣告的空景與氛圍鏡頭</li><li>商品情境影片（圖片生影片，讓商品照動起來）</li><li>社群廣告的開場吸睛畫面</li></ul><h4 class="h4">注意事項</h4><ul class="bul"><li>每次生成結果會不同，同一個提示詞建議跑 3–5 次挑最好的。</li><li>先用低解析度測試構圖，確定再跑高畫質，省時間也省雲端費用。</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s5"><h2><span class="nw">實戰：</span><span class="nw">把 5 個工具串成一條接案產線</span></h2><p>單獨會一個工具，能接小案子。串起來，你能交付一整支廣告。</p><p><b>範例：幫保養品牌做一支 30 秒 UGC 廣告</b></p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>工具</th><th>做什麼</th></tr></thead><tbody><tr><td data-label="步驟：">1</td><td data-label="工具：">Claude</td><td data-label="做什麼：">寫口播稿、拆分鏡、產出所有提示詞</td></tr><tr><td data-label="步驟：">2</td><td data-label="工具：">IC-Light</td><td data-label="做什麼：">把產品照修成 3 種情境光線</td></tr><tr><td data-label="步驟：">3</td><td data-label="工具：">Wan2.2</td><td data-label="做什麼：">用修好的產品照生成 2 段產品動態鏡頭</td></tr><tr><td data-label="步驟：">4</td><td data-label="工具：">InfiniteTalk</td><td data-label="做什麼：">用授權人物照＋配音，生成口播段落</td></tr><tr><td data-label="步驟：">5</td><td data-label="工具：">HyperFrames</td><td data-label="做什麼：">做價格、優惠、Logo 的動態字卡</td></tr><tr><td data-label="步驟：">6</td><td data-label="工具：">OpenEdit</td><td data-label="做什麼：">全部剪在一起、上字幕、輸出 9:16 成品</td></tr></tbody></table></div><p>第一次跑完整流程會花比較久。做過一次，把每一步的提示詞存成模板，下一支就快很多。</p></section>
+<section class="sec" id="s5"><h2><span class="nw">實戰：</span><span class="nw">把 5 個工具串成一條接案產線</span></h2><p>單獨會一個工具，能接小案子。串起來，你能交付一整支廣告。</p><p><b>範例：幫保養品牌做一支 30 秒 UGC 廣告</b></p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>工具</th><th>做什麼</th></tr></thead><tbody><tr><td data-label="步驟：">1</td><td data-label="工具：">Claude</td><td data-label="做什麼：">寫口播稿、拆分鏡、產出所有提示詞</td></tr><tr><td data-label="步驟：">2</td><td data-label="工具：">IC-Light</td><td data-label="做什麼：">把產品照修成 3 種情境光線</td></tr><tr><td data-label="步驟：">3</td><td data-label="工具：">Wan2.2</td><td data-label="做什麼：">用修好的產品照生成 2 段產品動態鏡頭</td></tr><tr><td data-label="步驟：">4</td><td data-label="工具：">InfiniteTalk</td><td data-label="做什麼：">用授權人物照＋配音，生成口播段落</td></tr><tr><td data-label="步驟：">5</td><td data-label="工具：">HyperFrames</td><td data-label="做什麼：">做價格、優惠、Logo 的動態字卡</td></tr><tr><td data-label="步驟：">6</td><td data-label="工具：">OpenEdit</td><td data-label="做什麼：">全部剪在一起、上字幕、輸出 9:16 成品</td></tr></tbody></table></div><p>第一次跑完整流程會花比較久。做過一次，把每一步的提示詞存成模板，下一支就快很多。</p></section>
 
-<section class="sec fade" id="s6"><h2>報價參考</h2><p>下面是接案起步的試報價示例，不代表市場均價或實際成交價。實際報價依交付規格、修改次數、授權範圍和客戶需求調整。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>服務</th><th>計價方式</th><th>接案起步試報價示例</th></tr></thead><tbody><tr><td data-label="服務：">AI 口播 UGC 影片</td><td data-label="計價方式：">每支</td><td data-label="接案起步試報價示例：">NT$3,000–8,000／支，多版本另計</td></tr><tr><td data-label="服務：">動態廣告／動態字卡</td><td data-label="計價方式：">每支（依秒數）</td><td data-label="接案起步試報價示例：">NT$5,000–20,000／支，模板化後可打包</td></tr><tr><td data-label="服務：">AI 形象照修光</td><td data-label="計價方式：">每組</td><td data-label="接案起步試報價示例：">NT$2,000–6,000／組（5–10 張）</td></tr><tr><td data-label="服務：">短影音剪輯</td><td data-label="計價方式：">月費</td><td data-label="接案起步試報價示例：">NT$1.5–4 萬／月（報價時寫清楚每月幾支、每支多長、改幾次）</td></tr><tr><td data-label="服務：">AI 廣告影片</td><td data-label="計價方式：">每支</td><td data-label="接案起步試報價示例：">NT$1–5 萬／支，依鏡頭數與修改次數</td></tr></tbody></table></div><h3 class="sub-h">報價的四個原則</h3><ol class="steps"><li><b>賣成果，不賣工具。</b> 客戶買的是「一支能投放的廣告」，用什麼工具做是你的事。</li><li><b>月費優先。</b> 單支報價每次都要重新談，月費制收入穩定，客戶也省事。</li><li><b>修改次數寫清楚。</b> 合約註明包含幾次修改，超過另計。AI 生成可以一直重來，沒有界線就會一直改。</li><li><b>先做作品集。</b> 前 2–3 個案子可以低價甚至免費換授權使用，拿到能展示的成品，報價才拉得上去。</li></ol></section>
+<section class="sec" id="s6"><h2>報價參考</h2><p>下面是接案起步的試報價示例，不代表市場均價或實際成交價。實際報價依交付規格、修改次數、授權範圍和客戶需求調整。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>服務</th><th>計價方式</th><th>接案起步試報價示例</th></tr></thead><tbody><tr><td data-label="服務：">AI 口播 UGC 影片</td><td data-label="計價方式：">每支</td><td data-label="接案起步試報價示例：">NT$3,000–8,000／支，多版本另計</td></tr><tr><td data-label="服務：">動態廣告／動態字卡</td><td data-label="計價方式：">每支（依秒數）</td><td data-label="接案起步試報價示例：">NT$5,000–20,000／支，模板化後可打包</td></tr><tr><td data-label="服務：">AI 形象照修光</td><td data-label="計價方式：">每組</td><td data-label="接案起步試報價示例：">NT$2,000–6,000／組（5–10 張）</td></tr><tr><td data-label="服務：">短影音剪輯</td><td data-label="計價方式：">月費</td><td data-label="接案起步試報價示例：">NT$1.5–4 萬／月（報價時寫清楚每月幾支、每支多長、改幾次）</td></tr><tr><td data-label="服務：">AI 廣告影片</td><td data-label="計價方式：">每支</td><td data-label="接案起步試報價示例：">NT$1–5 萬／支，依鏡頭數與修改次數</td></tr></tbody></table></div><h3 class="sub-h">報價的四個原則</h3><ol class="steps"><li><b>賣成果，不賣工具。</b> 客戶買的是「一支能投放的廣告」，用什麼工具做是你的事。</li><li><b>月費優先。</b> 單支報價每次都要重新談，月費制收入穩定，客戶也省事。</li><li><b>修改次數寫清楚。</b> 合約註明包含幾次修改，超過另計。AI 生成可以一直重來，沒有界線就會一直改。</li><li><b>先做作品集。</b> 前 2–3 個案子可以低價甚至免費換授權使用，拿到能展示的成品，報價才拉得上去。</li></ol></section>
 
-<section class="sec fade" id="s7"><h2>常見問題</h2><p><b>Q：我完全不會寫程式，可以用嗎？</b><br>HyperFrames 和 OpenEdit 可以。整個過程用中文跟 Claude 講話就好，指令照貼。另外三個需要顯卡和基本環境，建議先從線上試用版開始。</p><p><b>Q：這些工具真的免費嗎？</b><br>工具本身開源免費。實際會花錢的地方有三個：Claude 的付費方案、雲端 GPU 的租用費、部分進階功能串接的第三方 API。</p><p><b>Q：生成出來的內容可以商用嗎？</b><br>每個工具的授權不同，接案前請到各自的 GitHub 頁面確認 License。人物照片一律要有當事人授權。</p><p><b>Q：從哪一個開始最好？</b><br>你想接什麼案子，就從那個工具開始。不確定的話，從 HyperFrames 開始，門檻最低、最快有成品。</p></section>
+<section class="sec" id="s7"><h2>常見問題</h2><p><b>Q：我完全不會寫程式，可以用嗎？</b><br>HyperFrames 和 OpenEdit 可以。整個過程用中文跟 Claude 講話就好，指令照貼。另外三個需要顯卡和基本環境，建議先從線上試用版開始。</p><p><b>Q：這些工具真的免費嗎？</b><br>工具本身開源免費。實際會花錢的地方有三個：Claude 的付費方案、雲端 GPU 的租用費、部分進階功能串接的第三方 API。</p><p><b>Q：生成出來的內容可以商用嗎？</b><br>每個工具的授權不同，接案前請到各自的 GitHub 頁面確認 License。人物照片一律要有當事人授權。</p><p><b>Q：從哪一個開始最好？</b><br>你想接什麼案子，就從那個工具開始。不確定的話，從 HyperFrames 開始，門檻最低、最快有成品。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>App 會自己做了<br><span class="g">接著把工作流程也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CLAUDE 桌面 App · 留言「App」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>講一句話<br><span class="g">它變成你電腦裡的 App</span></h1>
     <div class="h-sub"><span class="nw">Mac、</span><span class="nw">Windows 都能裝，</span><span class="nw">不用寫程式</span></div>
     <p class="hero-sub">Claude 桌面版可以把它做的小工具裝成電腦裡的 App。這頁照官方說明整理：誰能用、怎麼裝、權限怎麼給才安全、怎麼移除。</p>
@@ -310,78 +308,35 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s2"><b>3</b>步裝好<i>↓</i></a></li>
-        <li><a href="#s4">權限怎麼給<i>↓</i></a></li>
-        <li><a href="#s5">改版和移除<i>↓</i></a></li>
+        <li><a href="#s2"><b>3</b>步裝好<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">權限怎麼給<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">改版和移除<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>先確認你能不能用</h2><ul class="bul"><li><b>電腦</b>：Claude for Mac 或 Claude for Windows 桌面版，版本 6.28899.0 以上。網頁版、手機、Linux 目前不能用</li><li><b>方案</b>：Free、Pro、Max、Ultra、Team、Enterprise 都在陸續開放（測試版）</li><li><b>公司帳號</b>：Team 方案預設是開的。Enterprise 要擁有者先到「Organization settings &gt; Artifacts」打開</li><li><b>找不到按鈕</b>：先更新桌面版。Mac 點「Claude &gt; Check for Updates」。Windows 點左上角 ☰ →「Help &gt; Check for Updates」</li></ul></section>
+<section class="sec" id="s1"><h2>先確認你能不能用</h2><ul class="bul"><li><b>電腦</b>：Claude for Mac 或 Claude for Windows 桌面版，版本 6.28899.0 以上。網頁版、手機、Linux 目前不能用</li><li><b>方案</b>：Free、Pro、Max、Ultra、Team、Enterprise 都在陸續開放（測試版）</li><li><b>公司帳號</b>：Team 方案預設是開的。Enterprise 要擁有者先到「Organization settings &gt; Artifacts」打開</li><li><b>找不到按鈕</b>：先更新桌面版。Mac 點「Claude &gt; Check for Updates」。Windows 點左上角 ☰ →「Help &gt; Check for Updates」</li></ul></section>
 
-<section class="sec fade" id="s2"><h2>三步裝成 App</h2><h3 class="sub-h">1｜跟 Claude 描述你要什麼</h3><p>在 Claude 桌面版直接講，例如：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>幫我做一個工具，看我電腦裡什麼東西最占空間</pre></div><p>Claude 會做出一個可以直接操作的成品（artifact），出現在對話旁邊。</p><h3 class="sub-h">2｜先試用</h3><p>在對話裡直接點點看。哪裡不順，就繼續跟 Claude 說要改什麼，改到滿意為止。</p><h3 class="sub-h">3｜按「Install as app」</h3><ol class="steps"><li>在 Claude 桌面版主視窗打開這個成品</li><li>點成品的標題選單，或在成品上按右鍵</li><li>選「Install as app」</li><li>按「Install」確認</li></ol><p>「分享（Share）」選單裡也有同一個選項。不管從哪裡按，Claude 都會先請你確認才安裝。</p></section>
+<section class="sec" id="s2"><h2>三步裝成 App</h2><h3 class="sub-h">1｜跟 Claude 描述你要什麼</h3><p>在 Claude 桌面版直接講，例如：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>幫我做一個工具，看我電腦裡什麼東西最占空間</pre></div><p>Claude 會做出一個可以直接操作的成品（artifact），出現在對話旁邊。</p><h3 class="sub-h">2｜先試用</h3><p>在對話裡直接點點看。哪裡不順，就繼續跟 Claude 說要改什麼，改到滿意為止。</p><h3 class="sub-h">3｜按「Install as app」</h3><ol class="steps"><li>在 Claude 桌面版主視窗打開這個成品</li><li>點成品的標題選單，或在成品上按右鍵</li><li>選「Install as app」</li><li>按「Install」確認</li></ol><p>「分享（Share）」選單裡也有同一個選項。不管從哪裡按，Claude 都會先請你確認才安裝。</p></section>
 
-<section class="sec fade" id="s3"><h2>裝好之後去哪裡打開</h2><ul class="bul"><li><b>Mac</b>：家目錄「應用程式」裡的「Claude Apps」資料夾，或用 Spotlight 搜尋。想放在 Dock：在圖示上按右鍵 →「選項 &gt; 保留在 Dock」</li><li><b>Windows</b>：開始選單的「Claude Apps」資料夾，或桌面上的捷徑</li><li><b>在 Claude 桌面版裡</b>：成品上點「Open installed app」，或從「File &gt; Apps」打開</li></ul><p>打開 App 時電腦要連網，而且 Claude 要是登入狀態。</p></section>
+<section class="sec" id="s3"><h2>裝好之後去哪裡打開</h2><ul class="bul"><li><b>Mac</b>：家目錄「應用程式」裡的「Claude Apps」資料夾，或用 Spotlight 搜尋。想放在 Dock：在圖示上按右鍵 →「選項 &gt; 保留在 Dock」</li><li><b>Windows</b>：開始選單的「Claude Apps」資料夾，或桌面上的捷徑</li><li><b>在 Claude 桌面版裡</b>：成品上點「Open installed app」，或從「File &gt; Apps」打開</li></ul><p>打開 App 時電腦要連網，而且 Claude 要是登入狀態。</p></section>
 
-<section class="sec fade" id="s4"><h2>權限怎麼給才安全</h2><p>App 想用電腦功能時，會跳出視窗問你「Allow（允許）」或「Don&#x27;t allow（不允許）」。可以要的權限有這幾種：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>權限</th><th>給了之後它能做什麼</th></tr></thead><tbody><tr><td data-label="權限：">通知</td><td data-label="給了之後它能做什麼：">跳出系統通知</td></tr><tr><td data-label="權限：">鍵盤快捷鍵</td><td data-label="給了之後它能做什麼：">在其他程式裡按快捷鍵也能叫出它</td></tr><tr><td data-label="權限：">浮在其他視窗上</td><td data-label="給了之後它能做什麼：">一直顯示在最上層，並讀取滑鼠在螢幕上的位置</td></tr><tr><td data-label="權限：">選單列／系統匣圖示</td><td data-label="給了之後它能做什麼：">在 Mac 上方選單列或 Windows 右下角放一個小圖示，關掉視窗也繼續跑</td></tr><tr><td data-label="權限：">完整存取</td><td data-label="給了之後它能做什麼：">執行程式，讀取、修改、刪除你的檔案，而且不會每次都問</td></tr></tbody></table></div><p><b>完整存取要特別小心。</b> Anthropic 不會先審查這些 App，官方也提醒只給你信得過的 App。完整存取只能給你自己做的 App（公司方案是同組織的人做的）。</p><p>另外兩點：</p><ul class="bul"><li><b>每次改版都會重問</b>：你按的「允許」只算這一個版本。成品被修改（包括你自己改）之後，Claude 會再問一次。「不允許」則會一直維持，直到你自己改</li><li><b>事後想收回</b>：Mac 點上方選單列的 App 名稱 →「Permissions」。Windows 在 App 標題列按右鍵（或 Alt＋空白鍵）。也可以在 Claude 桌面版「File &gt; Apps」選這個 App →「Permissions」。收回完整存取不會復原它已經做過的改動</li></ul></section>
+<section class="sec" id="s4"><h2>權限怎麼給才安全</h2><p>App 想用電腦功能時，會跳出視窗問你「Allow（允許）」或「Don&#x27;t allow（不允許）」。可以要的權限有這幾種：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>權限</th><th>給了之後它能做什麼</th></tr></thead><tbody><tr><td data-label="權限：">通知</td><td data-label="給了之後它能做什麼：">跳出系統通知</td></tr><tr><td data-label="權限：">鍵盤快捷鍵</td><td data-label="給了之後它能做什麼：">在其他程式裡按快捷鍵也能叫出它</td></tr><tr><td data-label="權限：">浮在其他視窗上</td><td data-label="給了之後它能做什麼：">一直顯示在最上層，並讀取滑鼠在螢幕上的位置</td></tr><tr><td data-label="權限：">選單列／系統匣圖示</td><td data-label="給了之後它能做什麼：">在 Mac 上方選單列或 Windows 右下角放一個小圖示，關掉視窗也繼續跑</td></tr><tr><td data-label="權限：">完整存取</td><td data-label="給了之後它能做什麼：">執行程式，讀取、修改、刪除你的檔案，而且不會每次都問</td></tr></tbody></table></div><p><b>完整存取要特別小心。</b> Anthropic 不會先審查這些 App，官方也提醒只給你信得過的 App。完整存取只能給你自己做的 App（公司方案是同組織的人做的）。</p><p>另外兩點：</p><ul class="bul"><li><b>每次改版都會重問</b>：你按的「允許」只算這一個版本。成品被修改（包括你自己改）之後，Claude 會再問一次。「不允許」則會一直維持，直到你自己改</li><li><b>事後想收回</b>：Mac 點上方選單列的 App 名稱 →「Permissions」。Windows 在 App 標題列按右鍵（或 Alt＋空白鍵）。也可以在 Claude 桌面版「File &gt; Apps」選這個 App →「Permissions」。收回完整存取不會復原它已經做過的改動</li></ul></section>
 
-<section class="sec fade" id="s5"><h2>改版和移除</h2><ul class="bul"><li><b>改版</b>：回到 Claude 修改原本的成品，裝好的 App 會跟著自動更新</li><li><b>移除</b>：Claude 桌面版「File &gt; Apps」→ 選這個 App →「Uninstall」。Mac 會把它丟進垃圾桶，Windows 會移除捷徑。釘在 Dock 或工作列上的要自己拿掉。移除 App 不會刪掉 Claude 裡的成品</li></ul></section>
+<section class="sec" id="s5"><h2>改版和移除</h2><ul class="bul"><li><b>改版</b>：回到 Claude 修改原本的成品，裝好的 App 會跟著自動更新</li><li><b>移除</b>：Claude 桌面版「File &gt; Apps」→ 選這個 App →「Uninstall」。Mac 會把它丟進垃圾桶，Windows 會移除捷徑。釘在 Dock 或工作列上的要自己拿掉。移除 App 不會刪掉 Claude 裡的成品</li></ul></section>
 
-<section class="sec fade" id="s6"><h2>用之前要知道的限制</h2><ul class="bul"><li>做 App 和 App 裡呼叫 Claude，都算在你方案的用量裡</li><li>從 Claude 文件、簡報、試算表這類模板做的成品，還有舊版的成品，不能裝成 App</li><li>瀏覽器的「加入 Dock」「加到主畫面」只是捷徑，沒有通知、快捷鍵這些桌面功能</li></ul><p>以上照 Anthropic 官方說明整理（2026-11-26 查）。功能還在測試版，之後以官方為準：support.claude.com/en/articles/18516354-install-an-artifact-as-an-app</p></section>
+<section class="sec" id="s6"><h2>用之前要知道的限制</h2><ul class="bul"><li>做 App 和 App 裡呼叫 Claude，都算在你方案的用量裡</li><li>從 Claude 文件、簡報、試算表這類模板做的成品，還有舊版的成品，不能裝成 App</li><li>瀏覽器的「加入 Dock」「加到主畫面」只是捷徑，沒有通知、快捷鍵這些桌面功能</li></ul><p>以上照 Anthropic 官方說明整理（2026-11-26 查）。功能還在測試版，之後以官方為準：support.claude.com/en/articles/18516354-install-an-artifact-as-an-app</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

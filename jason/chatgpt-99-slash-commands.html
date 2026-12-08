@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>指令會下了<br><span class="g">接著做出整篇貼文</span></h4>
-    <p>選題、文案到每張圖講什麼，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHATGPT · 斜線指令手冊</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>99個ChatGPT<br><span class="g">斜線指令完整手冊</span></h1>
     <div class="h-sub"><span class="nw">打一個斜線，</span><span class="nw">直接切換 AI 的回答方式</span></div>
     <p class="hero-sub">9大類99個指令，每一類附實戰用法；後面有指令組合公式、AI 工具對照表，和一份可以直接複製的快速索引。</p>
@@ -310,24 +308,24 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s2"><b>99</b>個指令總表<i>↓</i></a></li>
-        <li><a href="#s3"><b>9</b>大類實戰用法<i>↓</i></a></li>
-        <li><a href="#s8">可複製的快速索引<i>↓</i></a></li>
+        <li><a href="#s2"><b>99</b>個指令總表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s3"><b>9</b>大類實戰用法<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s8">可複製的快速索引<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份手冊怎麼用</h2><h3 class="sub-h">什麼是「斜線指令」</h3><p>斜線指令是一種壓縮輸入的方式。你把一個固定的英文短碼貼在問題前面，AI 就會用對應的模式回答你。</p><p>一般人問 AI：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>可以幫我用最簡單的方式解釋一下什麼是 SEO 嗎？不要講太多專業術語，
+<section class="sec" id="s1"><h2>這份手冊怎麼用</h2><h3 class="sub-h">什麼是「斜線指令」</h3><p>斜線指令是一種壓縮輸入的方式。你把一個固定的英文短碼貼在問題前面，AI 就會用對應的模式回答你。</p><p>一般人問 AI：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>可以幫我用最簡單的方式解釋一下什麼是 SEO 嗎？不要講太多專業術語，
 讓完全沒有接觸過的人也能聽懂，然後盡量簡短一點。</pre></div><p>用斜線指令：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/PLAIN /TIGHT 什麼是 SEO</pre></div><p>兩者輸出品質接近，第二種少打 50 個字。</p><h3 class="sub-h">三個使用重點</h3><p><b>① 指令放在問題前面</b></p><p>格式固定：<code>/指令 + 空格 + 你的問題</code></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/HOOK 幫我寫一篇關於居家健身的貼文開場</pre></div><p><b>② 指令可以疊加</b></p><p>一次放 2 到 3 個，效果最好。超過 3 個 AI 會開始忽略後面的。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/FIVE /TIGHT 解釋什麼是區塊鏈</pre></div><p><b>③ 第一次使用建議加上定義</b></p><p>如果 AI 沒有正確反應，在對話最前面貼一次定義就好，同一個對話串之後都會記得：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>接下來的對話中，我會使用斜線指令。
 /PLAIN 代表用最簡單的白話回答
 /TIGHT 代表給我最短的答案
 /PUSHBACK 代表在我決定前先挑戰我的想法
 請依照這些指令調整你的回答方式。</pre></div><p>更省事的做法：把常用的指令直接寫進「自訂指令」或 Project 設定裡（下面工具章節會講怎麼設）。</p></section>
 
-<section class="sec fade" id="s2"><h2>指令總表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>分類</th><th>中文</th><th>編號</th><th>最常用的一個</th></tr></thead><tbody><tr><td data-label="分類：">RESPONSE STYLE</td><td data-label="中文：">回應風格</td><td data-label="編號：">1–11</td><td data-label="最常用的一個："><code>/TIGHT</code></td></tr><tr><td data-label="分類：">DEEP THINKING &amp; DECISIONS</td><td data-label="中文：">深度思考與決策</td><td data-label="編號：">12–22</td><td data-label="最常用的一個："><code>/FIRSTPRINCIPLES</code></td></tr><tr><td data-label="分類：">CREATIVE &amp; CONTENT</td><td data-label="中文：">創意與內容</td><td data-label="編號：">23–33</td><td data-label="最常用的一個："><code>/HOOK</code></td></tr><tr><td data-label="分類：">BUSINESS &amp; STRATEGY</td><td data-label="中文：">商業與策略</td><td data-label="編號：">34–44</td><td data-label="最常用的一個："><code>/PERSONA</code></td></tr><tr><td data-label="分類：">LEARNING &amp; UNDERSTANDING</td><td data-label="中文：">學習與理解</td><td data-label="編號：">45–55</td><td data-label="最常用的一個："><code>/GAPS</code></td></tr><tr><td data-label="分類：">ORGANIZE &amp; FORMAT</td><td data-label="中文：">整理與格式</td><td data-label="編號：">56–66</td><td data-label="最常用的一個："><code>/TEMPLATE</code></td></tr><tr><td data-label="分類：">CODING</td><td data-label="中文：">程式開發</td><td data-label="編號：">67–77</td><td data-label="最常用的一個："><code>/EXPLAINIT</code></td></tr><tr><td data-label="分類：">ANALYSIS &amp; JUDGMENT</td><td data-label="中文：">分析與判斷</td><td data-label="編號：">78–88</td><td data-label="最常用的一個："><code>/ROOT</code></td></tr><tr><td data-label="分類：">SYSTEMS &amp; EXECUTION</td><td data-label="中文：">系統與執行</td><td data-label="編號：">89–99</td><td data-label="最常用的一個："><code>/REUSABLE</code></td></tr></tbody></table></div></section>
+<section class="sec" id="s2"><h2>指令總表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>分類</th><th>中文</th><th>編號</th><th>最常用的一個</th></tr></thead><tbody><tr><td data-label="分類：">RESPONSE STYLE</td><td data-label="中文：">回應風格</td><td data-label="編號：">1–11</td><td data-label="最常用的一個："><code>/TIGHT</code></td></tr><tr><td data-label="分類：">DEEP THINKING &amp; DECISIONS</td><td data-label="中文：">深度思考與決策</td><td data-label="編號：">12–22</td><td data-label="最常用的一個："><code>/FIRSTPRINCIPLES</code></td></tr><tr><td data-label="分類：">CREATIVE &amp; CONTENT</td><td data-label="中文：">創意與內容</td><td data-label="編號：">23–33</td><td data-label="最常用的一個："><code>/HOOK</code></td></tr><tr><td data-label="分類：">BUSINESS &amp; STRATEGY</td><td data-label="中文：">商業與策略</td><td data-label="編號：">34–44</td><td data-label="最常用的一個："><code>/PERSONA</code></td></tr><tr><td data-label="分類：">LEARNING &amp; UNDERSTANDING</td><td data-label="中文：">學習與理解</td><td data-label="編號：">45–55</td><td data-label="最常用的一個："><code>/GAPS</code></td></tr><tr><td data-label="分類：">ORGANIZE &amp; FORMAT</td><td data-label="中文：">整理與格式</td><td data-label="編號：">56–66</td><td data-label="最常用的一個："><code>/TEMPLATE</code></td></tr><tr><td data-label="分類：">CODING</td><td data-label="中文：">程式開發</td><td data-label="編號：">67–77</td><td data-label="最常用的一個："><code>/EXPLAINIT</code></td></tr><tr><td data-label="分類：">ANALYSIS &amp; JUDGMENT</td><td data-label="中文：">分析與判斷</td><td data-label="編號：">78–88</td><td data-label="最常用的一個："><code>/ROOT</code></td></tr><tr><td data-label="分類：">SYSTEMS &amp; EXECUTION</td><td data-label="中文：">系統與執行</td><td data-label="編號：">89–99</td><td data-label="最常用的一個："><code>/REUSABLE</code></td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">9大類指令</span><h2>9大類指令一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">01</span><span class="ch-t">RESPONSE STYLE 回應風格</span><span class="ch-mk"></span></summary><div class="ch-body"><p>控制 AI 用什麼身分、什麼語氣、什麼長度回答你。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>指令</th><th>中文說明</th></tr></thead><tbody><tr><td data-label="#：">1</td><td data-label="指令："><code>/PLAIN</code></td><td data-label="中文說明：">用最簡單的白話講</td></tr><tr><td data-label="#：">2</td><td data-label="指令："><code>/PRO</code></td><td data-label="中文說明：">用專家的角度回答</td></tr><tr><td data-label="#：">3</td><td data-label="指令："><code>/FOUNDER</code></td><td data-label="中文說明：">用創辦人思維思考</td></tr><tr><td data-label="#：">4</td><td data-label="指令："><code>/COACH</code></td><td data-label="中文說明：">像教練一樣給我支持</td></tr><tr><td data-label="#：">5</td><td data-label="指令："><code>/SKEPTIC</code></td><td data-label="中文說明：">先幫我找出問題再決定</td></tr><tr><td data-label="#：">6</td><td data-label="指令："><code>/TEACHER</code></td><td data-label="中文說明：">有耐心地講清楚</td></tr><tr><td data-label="#：">7</td><td data-label="指令："><code>/FIVE</code></td><td data-label="中文說明：">講到五歲小孩也聽得懂</td></tr><tr><td data-label="#：">8</td><td data-label="指令："><code>/TIGHT</code></td><td data-label="中文說明：">給我最短的答案</td></tr><tr><td data-label="#：">9</td><td data-label="指令："><code>/LONGFORM</code></td><td data-label="中文說明：">給我完整詳細的版本</td></tr><tr><td data-label="#：">10</td><td data-label="指令："><code>/SELL</code></td><td data-label="中文說明：">寫出會轉換的銷售文案</td></tr><tr><td data-label="#：">11</td><td data-label="指令："><code>/CALM</code></td><td data-label="中文說明：">語氣保持冷靜穩定</td></tr></tbody></table></div><h4 class="h4">實戰用法</h4><p><b>寫貼文文案時用 </b><code><b>/PLAIN</b></code></p><p>AI 預設會寫得很「書面」。加上 <code>/PLAIN</code>，句子會變短，術語會被拿掉，讀起來像人在講話。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/PLAIN 幫我解釋什麼是複利效應，用在理財貼文裡</pre></div><p><b>做決策時用 </b><code><b>/SKEPTIC</b></code></p><p>AI 有很強的討好傾向，你說什麼它都說好。<code>/SKEPTIC</code> 會讓它先把風險列出來。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/SKEPTIC 我想把廣告預算從 3 萬加到 10 萬，主打同一支影片</pre></div><p><code><b>/TIGHT</b></code><b> 和 </b><code><b>/LONGFORM</b></code><b> 是一組</b></p><p>先用 <code>/TIGHT</code> 拿到結論，確認方向對了，再用 <code>/LONGFORM</code> 展開。這樣可以省掉大量重寫的時間。</p></div></details><details class="ch"><summary><span class="ch-n">02</span><span class="ch-t">DEEP THINKING &amp; DECISIONS 深度思考與決策</span><span class="ch-mk"></span></summary><div class="ch-body"><p>把 AI 從「回答問題」切換到「幫你想清楚」。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>指令</th><th>中文說明</th></tr></thead><tbody><tr><td data-label="#：">12</td><td data-label="指令："><code>/DIG</code></td><td data-label="中文說明：">深入分析，不要漏掉細節</td></tr><tr><td data-label="#：">13</td><td data-label="指令："><code>/GUT</code></td><td data-label="中文說明：">給我直覺判斷，不只看邏輯</td></tr><tr><td data-label="#：">14</td><td data-label="指令："><code>/DEVIL</code></td><td data-label="中文說明：">站在反方立場辯論</td></tr><tr><td data-label="#：">15</td><td data-label="指令："><code>/FIRSTPRINCIPLES</code></td><td data-label="中文說明：">從頭拆解本質</td></tr><tr><td data-label="#：">16</td><td data-label="指令："><code>/LONGGAME</code></td><td data-label="中文說明：">用五年後的角度思考</td></tr><tr><td data-label="#：">17</td><td data-label="指令："><code>/WORSTCASE</code></td><td data-label="中文說明：">最壞會發生什麼</td></tr><tr><td data-label="#：">18</td><td data-label="指令："><code>/BESTCASE</code></td><td data-label="中文說明：">最好會發生什麼</td></tr><tr><td data-label="#：">19</td><td data-label="指令："><code>/TRADEOFFS</code></td><td data-label="中文說明：">列出兩邊各要放棄什麼</td></tr><tr><td data-label="#：">20</td><td data-label="指令："><code>/REFRAME</code></td><td data-label="中文說明：">換一個角度重新看</td></tr><tr><td data-label="#：">21</td><td data-label="指令："><code>/ZOOMOUT</code></td><td data-label="中文說明：">拉遠看整體格局</td></tr><tr><td data-label="#：">22</td><td data-label="指令："><code>/ZOOMIN</code></td><td data-label="中文說明：">放大看細節</td></tr></tbody></table></div><h4 class="h4">實戰用法</h4><p><b>卡住的時候用 </b><code><b>/FIRSTPRINCIPLES</b></code></p><p>這是整份手冊裡我用最多次的指令。當你發現自己在「照著別人的方法做但做不出來」，就用它。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/FIRSTPRINCIPLES 為什麼 IG 輪播貼文的第一張要放結論</pre></div><p>它會把「大家都這樣做」拆到「因為演算法用停留時間判斷內容品質，<br>而停留時間取決於第一秒有沒有給出資訊價值」這一層。</p><p><b>做重大決定前跑一次三連組合</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/WORSTCASE 我要辭職全職做自媒體
+<section class="sec" id="s3"><span class="sec-tag">9大類指令</span><h2>9大類指令一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">01</span><span class="ch-t">RESPONSE STYLE 回應風格</span><span class="ch-mk"></span></summary><div class="ch-body"><p>控制 AI 用什麼身分、什麼語氣、什麼長度回答你。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>指令</th><th>中文說明</th></tr></thead><tbody><tr><td data-label="#：">1</td><td data-label="指令："><code>/PLAIN</code></td><td data-label="中文說明：">用最簡單的白話講</td></tr><tr><td data-label="#：">2</td><td data-label="指令："><code>/PRO</code></td><td data-label="中文說明：">用專家的角度回答</td></tr><tr><td data-label="#：">3</td><td data-label="指令："><code>/FOUNDER</code></td><td data-label="中文說明：">用創辦人思維思考</td></tr><tr><td data-label="#：">4</td><td data-label="指令："><code>/COACH</code></td><td data-label="中文說明：">像教練一樣給我支持</td></tr><tr><td data-label="#：">5</td><td data-label="指令："><code>/SKEPTIC</code></td><td data-label="中文說明：">先幫我找出問題再決定</td></tr><tr><td data-label="#：">6</td><td data-label="指令："><code>/TEACHER</code></td><td data-label="中文說明：">有耐心地講清楚</td></tr><tr><td data-label="#：">7</td><td data-label="指令："><code>/FIVE</code></td><td data-label="中文說明：">講到五歲小孩也聽得懂</td></tr><tr><td data-label="#：">8</td><td data-label="指令："><code>/TIGHT</code></td><td data-label="中文說明：">給我最短的答案</td></tr><tr><td data-label="#：">9</td><td data-label="指令："><code>/LONGFORM</code></td><td data-label="中文說明：">給我完整詳細的版本</td></tr><tr><td data-label="#：">10</td><td data-label="指令："><code>/SELL</code></td><td data-label="中文說明：">寫出會轉換的銷售文案</td></tr><tr><td data-label="#：">11</td><td data-label="指令："><code>/CALM</code></td><td data-label="中文說明：">語氣保持冷靜穩定</td></tr></tbody></table></div><h4 class="h4">實戰用法</h4><p><b>寫貼文文案時用 </b><code><b>/PLAIN</b></code></p><p>AI 預設會寫得很「書面」。加上 <code>/PLAIN</code>，句子會變短，術語會被拿掉，讀起來像人在講話。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/PLAIN 幫我解釋什麼是複利效應，用在理財貼文裡</pre></div><p><b>做決策時用 </b><code><b>/SKEPTIC</b></code></p><p>AI 有很強的討好傾向，你說什麼它都說好。<code>/SKEPTIC</code> 會讓它先把風險列出來。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/SKEPTIC 我想把廣告預算從 3 萬加到 10 萬，主打同一支影片</pre></div><p><code><b>/TIGHT</b></code><b> 和 </b><code><b>/LONGFORM</b></code><b> 是一組</b></p><p>先用 <code>/TIGHT</code> 拿到結論，確認方向對了，再用 <code>/LONGFORM</code> 展開。這樣可以省掉大量重寫的時間。</p></div></details><details class="ch"><summary><span class="ch-n">02</span><span class="ch-t">DEEP THINKING &amp; DECISIONS 深度思考與決策</span><span class="ch-mk"></span></summary><div class="ch-body"><p>把 AI 從「回答問題」切換到「幫你想清楚」。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>指令</th><th>中文說明</th></tr></thead><tbody><tr><td data-label="#：">12</td><td data-label="指令："><code>/DIG</code></td><td data-label="中文說明：">深入分析，不要漏掉細節</td></tr><tr><td data-label="#：">13</td><td data-label="指令："><code>/GUT</code></td><td data-label="中文說明：">給我直覺判斷，不只看邏輯</td></tr><tr><td data-label="#：">14</td><td data-label="指令："><code>/DEVIL</code></td><td data-label="中文說明：">站在反方立場辯論</td></tr><tr><td data-label="#：">15</td><td data-label="指令："><code>/FIRSTPRINCIPLES</code></td><td data-label="中文說明：">從頭拆解本質</td></tr><tr><td data-label="#：">16</td><td data-label="指令："><code>/LONGGAME</code></td><td data-label="中文說明：">用五年後的角度思考</td></tr><tr><td data-label="#：">17</td><td data-label="指令："><code>/WORSTCASE</code></td><td data-label="中文說明：">最壞會發生什麼</td></tr><tr><td data-label="#：">18</td><td data-label="指令："><code>/BESTCASE</code></td><td data-label="中文說明：">最好會發生什麼</td></tr><tr><td data-label="#：">19</td><td data-label="指令："><code>/TRADEOFFS</code></td><td data-label="中文說明：">列出兩邊各要放棄什麼</td></tr><tr><td data-label="#：">20</td><td data-label="指令："><code>/REFRAME</code></td><td data-label="中文說明：">換一個角度重新看</td></tr><tr><td data-label="#：">21</td><td data-label="指令："><code>/ZOOMOUT</code></td><td data-label="中文說明：">拉遠看整體格局</td></tr><tr><td data-label="#：">22</td><td data-label="指令："><code>/ZOOMIN</code></td><td data-label="中文說明：">放大看細節</td></tr></tbody></table></div><h4 class="h4">實戰用法</h4><p><b>卡住的時候用 </b><code><b>/FIRSTPRINCIPLES</b></code></p><p>這是整份手冊裡我用最多次的指令。當你發現自己在「照著別人的方法做但做不出來」，就用它。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/FIRSTPRINCIPLES 為什麼 IG 輪播貼文的第一張要放結論</pre></div><p>它會把「大家都這樣做」拆到「因為演算法用停留時間判斷內容品質，<br>而停留時間取決於第一秒有沒有給出資訊價值」這一層。</p><p><b>做重大決定前跑一次三連組合</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/WORSTCASE 我要辭職全職做自媒體
 /BESTCASE 我要辭職全職做自媒體
 /TRADEOFFS 全職做自媒體 vs 兼職做自媒體</pre></div><p>三個問題跑完，你會比自己想三天還清楚。</p><p><code><b>/DEVIL</b></code><b> 用來測試你的觀點</b></p><p>你要發一個比較尖銳的觀點之前，先讓 AI 站在反方打你一輪。留言區會出現的反對意見，八成會被它先講出來。</p></div></details><details class="ch"><summary><span class="ch-n">03</span><span class="ch-t">CREATIVE &amp; CONTENT 創意與內容</span><span class="ch-mk"></span></summary><div class="ch-body"><p>做內容的人最常用的一組。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>指令</th><th>中文說明</th></tr></thead><tbody><tr><td data-label="#：">23</td><td data-label="指令："><code>/REMIX</code></td><td data-label="中文說明：">全部打掉重想一次</td></tr><tr><td data-label="#：">24</td><td data-label="指令："><code>/TWIST</code></td><td data-label="中文說明：">加一個意想不到的角度</td></tr><tr><td data-label="#：">25</td><td data-label="指令："><code>/MASHUP</code></td><td data-label="中文說明：">把兩個不相關的想法結合</td></tr><tr><td data-label="#：">26</td><td data-label="指令："><code>/WILD</code></td><td data-label="中文說明：">給我最大膽的版本</td></tr><tr><td data-label="#：">27</td><td data-label="指令："><code>/SAFE</code></td><td data-label="中文說明：">給我最安全的版本</td></tr><tr><td data-label="#：">28</td><td data-label="指令："><code>/NAME</code></td><td data-label="中文說明：">發想名稱或標題</td></tr><tr><td data-label="#：">29</td><td data-label="指令："><code>/OPENERS</code></td><td data-label="中文說明：">寫十種不同的開場句</td></tr><tr><td data-label="#：">30</td><td data-label="指令："><code>/STORY</code></td><td data-label="中文說明：">把這個變成一個故事</td></tr><tr><td data-label="#：">31</td><td data-label="指令："><code>/METAPHOR</code></td><td data-label="中文說明：">用比喻來解釋</td></tr><tr><td data-label="#：">32</td><td data-label="指令："><code>/SERIES</code></td><td data-label="中文說明：">把這個變成系列內容</td></tr><tr><td data-label="#：">33</td><td data-label="指令："><code>/HOOK</code></td><td data-label="中文說明：">寫一句讓人停下來的開場</td></tr></tbody></table></div><h4 class="h4">實戰用法</h4><p><code><b>/OPENERS</b></code><b> 是寫標題的正確用法</b></p><p>不要叫 AI「寫一個標題」，它會給你一個平庸的。用 <code>/OPENERS</code> 一次要十個，你從裡面挑一個改。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/OPENERS 主題是「上班族用 AI 一週省下 10 小時」</pre></div><p><code><b>/SERIES</b></code><b> 解決「不知道下一篇發什麼」</b></p><p>你發了一篇反應好的貼文，直接丟給它：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/SERIES 這篇貼文反應很好，幫我延伸成 8 篇的系列，
 每一篇給我標題跟核心論點</pre></div><p><code><b>/WILD</b></code><b> 和 </b><code><b>/SAFE</b></code><b> 一起用，取中間值</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/WILD 幫我寫一個關於「大部分人根本不需要學 AI」的開場
@@ -352,17 +350,17 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 我要跟你提案導入 AI 客服，請你用懷疑的態度回應我</pre></div><p>賣課、談合作、談業配之前先跑一輪，臨場反應會差很多。</p><p><code><b>/AUTOMATE</b></code><b> 用來找可以外包給機器的事</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/AUTOMATE 我每週要做的事：找選題、寫文案、做圖、
 排程發文、回留言、整理數據。哪些可以自動化，怎麼做</pre></div><p><code><b>/ALLIN</b></code><b> 留給真正重要的問題</b></p><p>它會讓 AI 輸出最長最完整的版本。不要每次都用，會拿到一堆你不需要的內容。</p></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2>指令組合公式</h2><p>單個指令有用，組合起來更有用。以下是我固定在用的組合。</p><h3 class="sub-h">寫一篇貼文</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>步驟 1：/PERSONA + /GAPS     → 確認受眾與他們缺什麼
+<section class="sec" id="s4"><h2>指令組合公式</h2><p>單個指令有用，組合起來更有用。以下是我固定在用的組合。</p><h3 class="sub-h">寫一篇貼文</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>步驟 1：/PERSONA + /GAPS     → 確認受眾與他們缺什麼
 步驟 2：/OPENERS             → 一次要 10 個開場
 步驟 3：/PLAIN /LONGFORM     → 展開正文
 步驟 4：/SIMPLIFY            → 刪掉贅字
 步驟 5：/PUSHBACK            → 檢查有沒有邏輯漏洞</pre></div><h3 class="sub-h">做一個決定</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/FIRSTPRINCIPLES → /WORSTCASE → /TRADEOFFS → /PUSHBACK → /DECIDE</pre></div><h3 class="sub-h">學一個新領域</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/ONELINE → /TEACHME → /GAPS → /QUIZ → /SOURCES</pre></div><h3 class="sub-h">拆解一支爆款影片</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/PATTERN → /REVERSE → /TEMPLATE</pre></div><p>先找出它為什麼紅，再從結果往回推它的製作流程，最後做成你自己的模板。</p><h3 class="sub-h">分析自己的數據</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/DATA → /PATTERN → /ROOT → /PRIORITY</pre></div></section>
 
-<section class="sec fade" id="s5"><h2><span class="nw">AI 工具怎麼選：</span><span class="nw">實戰對照表</span></h2><p>指令是通用的，工具各有強項。以下是我實際使用後的分工方式。</p><h3 class="sub-h">主力對話型工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>我用它做什麼</th><th>最搭的指令</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="我用它做什麼：">日常問答、生圖、資料查找、快速產出</td><td data-label="最搭的指令："><code>/PLAIN</code> <code>/OPENERS</code> <code>/TEMPLATE</code></td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="我用它做什麼：">長文寫作、語氣模仿、大量文件分析</td><td data-label="最搭的指令："><code>/LONGFORM</code> <code>/SIMPLIFY</code> <code>/PUSHBACK</code></td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="我用它做什麼：">接 Google 生態、影音理解、長影片摘要</td><td data-label="最搭的指令："><code>/RECAP</code> <code>/OUTLINE</code> <code>/COMPARE</code></td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="我用它做什麼：">找資料、查來源、市場調查</td><td data-label="最搭的指令："><code>/SOURCES</code> <code>/VERIFY</code> <code>/MARKET</code></td></tr><tr><td data-label="工具："><b>Grok</b></td><td data-label="連結："><a href="https://grok.com/" target="_blank" rel="noopener">grok.com</a></td><td data-label="我用它做什麼：">抓即時社群討論、看風向</td><td data-label="最搭的指令："><code>/PATTERN</code> <code>/DEBATE</code></td></tr></tbody></table></div><h3 class="sub-h">三家主力的實際差別</h3><p><b>ChatGPT</b></p><p>上手最快，生態最完整，生圖直接內建。它的長處是「什麼都能做」，適合當預設工具。</p><p>值得設定的功能：</p><ul class="bul"><li><b>自訂指令（Custom Instructions）</b> — 設定 → 個人化。把你的身分、受眾、語氣偏好寫進去，之後每次對話都會套用。</li><li><b>Projects</b> — 把同一個專案的對話跟檔案集中管理，可以設定專屬指令。做內容的人建議一個帳號開一個 Project。</li><li><b>GPTs</b> — 把固定流程打包成可重複呼叫的工具。</li></ul><p><b>Claude</b></p><p>寫中文的語感是三家裡最自然的，長文本處理能力強。我把它當成寫作與改稿的主力。</p><p>值得設定的功能：</p><ul class="bul"><li><b>Projects</b> — 可以上傳參考資料當作知識庫，之後每次對話都會參考。把你過去表現好的貼文全部丟進去，它模仿你的語氣會非常準。</li><li><b>Artifacts</b> — 產出的文件、程式碼會獨立成一個可編輯區塊，改稿方便。</li></ul><p><b>Gemini</b></p><p>最大優勢是接 Google 的東西。YouTube 影片、Google 文件、Gmail、雲端硬碟都能直接讀。</p><p>值得設定的功能：</p><ul class="bul"><li><b>Gems</b> — 等同 ChatGPT 的 GPTs，把固定角色與流程存起來重複用。</li><li>直接貼 YouTube 連結叫它 <code>/RECAP</code>，可以省下看完整支影片的時間。</li></ul><h3 class="sub-h">補強型工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>用途</th></tr></thead><tbody><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">notebooklm.google.com</a></td><td data-label="用途：">上傳自己的資料當來源，AI 只根據你給的資料回答，不會亂編。整理課程筆記、研究資料非常好用</td></tr><tr><td data-label="工具："><b>ElevenLabs</b></td><td data-label="連結："><a href="https://elevenlabs.io/" target="_blank" rel="noopener">elevenlabs.io</a></td><td data-label="用途：">AI 配音，可以複製自己的聲音做口播</td></tr><tr><td data-label="工具："><b>Gamma</b></td><td data-label="連結："><a href="https://gamma.app/" target="_blank" rel="noopener">gamma.app</a></td><td data-label="用途：">一句話生成簡報</td></tr><tr><td data-label="工具："><b>Canva</b></td><td data-label="連結："><a href="https://www.canva.com/" target="_blank" rel="noopener">canva.com</a></td><td data-label="用途：">圖文排版，內建 AI 生圖與去背</td></tr><tr><td data-label="工具："><b>CapCut / 剪映</b></td><td data-label="連結："><a href="https://www.capcut.com/" target="_blank" rel="noopener">capcut.com</a></td><td data-label="用途：">影片剪輯、自動字幕、AI 去背</td></tr></tbody></table></div><h3 class="sub-h">生圖工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>特性</th></tr></thead><tbody><tr><td data-label="工具："><b>GPT Image</b>（ChatGPT 內建）</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="特性：">文字渲染最強，可以在圖裡放大量中英文字不糊掉。做資訊圖、輪播貼文首選</td></tr><tr><td data-label="工具："><b>Midjourney</b></td><td data-label="連結："><a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a></td><td data-label="特性：">美感最好，適合做封面、氛圍圖。文字渲染弱</td></tr><tr><td data-label="工具："><b>即夢 Dreamina</b></td><td data-label="連結："><a href="https://dreamina.capcut.com/" target="_blank" rel="noopener">dreamina.capcut.com</a></td><td data-label="特性：">中文提示詞支援好，人物一致性功能完整</td></tr><tr><td data-label="工具："><b>Google Whisk / Imagen</b>（Gemini 內建）</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="特性：">免費額度大，修圖與局部重繪方便</td></tr></tbody></table></div><p><b>生圖提示詞的萬用結構：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>[畫面內容] + [風格] + [構圖與視角] + [光線] + [色調] + [尺寸比例] + [禁止項目]</pre></div><p>實際範例：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>一個坐在書桌前使用筆電的年輕上班族，手繪素描風格，
+<section class="sec" id="s5"><h2><span class="nw">AI 工具怎麼選：</span><span class="nw">實戰對照表</span></h2><p>指令是通用的，工具各有強項。以下是我實際使用後的分工方式。</p><h3 class="sub-h">主力對話型工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>我用它做什麼</th><th>最搭的指令</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="我用它做什麼：">日常問答、生圖、資料查找、快速產出</td><td data-label="最搭的指令："><code>/PLAIN</code> <code>/OPENERS</code> <code>/TEMPLATE</code></td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="我用它做什麼：">長文寫作、語氣模仿、大量文件分析</td><td data-label="最搭的指令："><code>/LONGFORM</code> <code>/SIMPLIFY</code> <code>/PUSHBACK</code></td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="我用它做什麼：">接 Google 生態、影音理解、長影片摘要</td><td data-label="最搭的指令："><code>/RECAP</code> <code>/OUTLINE</code> <code>/COMPARE</code></td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="我用它做什麼：">找資料、查來源、市場調查</td><td data-label="最搭的指令："><code>/SOURCES</code> <code>/VERIFY</code> <code>/MARKET</code></td></tr><tr><td data-label="工具："><b>Grok</b></td><td data-label="連結："><a href="https://grok.com/" target="_blank" rel="noopener">grok.com</a></td><td data-label="我用它做什麼：">抓即時社群討論、看風向</td><td data-label="最搭的指令："><code>/PATTERN</code> <code>/DEBATE</code></td></tr></tbody></table></div><h3 class="sub-h">三家主力的實際差別</h3><p><b>ChatGPT</b></p><p>上手最快，生態最完整，生圖直接內建。它的長處是「什麼都能做」，適合當預設工具。</p><p>值得設定的功能：</p><ul class="bul"><li><b>自訂指令（Custom Instructions）</b> — 設定 → 個人化。把你的身分、受眾、語氣偏好寫進去，之後每次對話都會套用。</li><li><b>Projects</b> — 把同一個專案的對話跟檔案集中管理，可以設定專屬指令。做內容的人建議一個帳號開一個 Project。</li><li><b>GPTs</b> — 把固定流程打包成可重複呼叫的工具。</li></ul><p><b>Claude</b></p><p>寫中文的語感是三家裡最自然的，長文本處理能力強。我把它當成寫作與改稿的主力。</p><p>值得設定的功能：</p><ul class="bul"><li><b>Projects</b> — 可以上傳參考資料當作知識庫，之後每次對話都會參考。把你過去表現好的貼文全部丟進去，它模仿你的語氣會非常準。</li><li><b>Artifacts</b> — 產出的文件、程式碼會獨立成一個可編輯區塊，改稿方便。</li></ul><p><b>Gemini</b></p><p>最大優勢是接 Google 的東西。YouTube 影片、Google 文件、Gmail、雲端硬碟都能直接讀。</p><p>值得設定的功能：</p><ul class="bul"><li><b>Gems</b> — 等同 ChatGPT 的 GPTs，把固定角色與流程存起來重複用。</li><li>直接貼 YouTube 連結叫它 <code>/RECAP</code>，可以省下看完整支影片的時間。</li></ul><h3 class="sub-h">補強型工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>用途</th></tr></thead><tbody><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">notebooklm.google.com</a></td><td data-label="用途：">上傳自己的資料當來源，AI 只根據你給的資料回答，不會亂編。整理課程筆記、研究資料非常好用</td></tr><tr><td data-label="工具："><b>ElevenLabs</b></td><td data-label="連結："><a href="https://elevenlabs.io/" target="_blank" rel="noopener">elevenlabs.io</a></td><td data-label="用途：">AI 配音，可以複製自己的聲音做口播</td></tr><tr><td data-label="工具："><b>Gamma</b></td><td data-label="連結："><a href="https://gamma.app/" target="_blank" rel="noopener">gamma.app</a></td><td data-label="用途：">一句話生成簡報</td></tr><tr><td data-label="工具："><b>Canva</b></td><td data-label="連結："><a href="https://www.canva.com/" target="_blank" rel="noopener">canva.com</a></td><td data-label="用途：">圖文排版，內建 AI 生圖與去背</td></tr><tr><td data-label="工具："><b>CapCut / 剪映</b></td><td data-label="連結："><a href="https://www.capcut.com/" target="_blank" rel="noopener">capcut.com</a></td><td data-label="用途：">影片剪輯、自動字幕、AI 去背</td></tr></tbody></table></div><h3 class="sub-h">生圖工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>特性</th></tr></thead><tbody><tr><td data-label="工具："><b>GPT Image</b>（ChatGPT 內建）</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="特性：">文字渲染最強，可以在圖裡放大量中英文字不糊掉。做資訊圖、輪播貼文首選</td></tr><tr><td data-label="工具："><b>Midjourney</b></td><td data-label="連結："><a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a></td><td data-label="特性：">美感最好，適合做封面、氛圍圖。文字渲染弱</td></tr><tr><td data-label="工具："><b>即夢 Dreamina</b></td><td data-label="連結："><a href="https://dreamina.capcut.com/" target="_blank" rel="noopener">dreamina.capcut.com</a></td><td data-label="特性：">中文提示詞支援好，人物一致性功能完整</td></tr><tr><td data-label="工具："><b>Google Whisk / Imagen</b>（Gemini 內建）</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="特性：">免費額度大，修圖與局部重繪方便</td></tr></tbody></table></div><p><b>生圖提示詞的萬用結構：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>[畫面內容] + [風格] + [構圖與視角] + [光線] + [色調] + [尺寸比例] + [禁止項目]</pre></div><p>實際範例：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>一個坐在書桌前使用筆電的年輕上班族，手繪素描風格，
 半身構圖略俯視，暖色檯燈打光，米白與磚橘色調，
 1080x1350 直式，不要照片感，不要漸層</pre></div><h3 class="sub-h">影片工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>特性</th></tr></thead><tbody><tr><td data-label="工具："><b>Sora</b></td><td data-label="連結："><a href="https://sora.com/" target="_blank" rel="noopener">sora.com</a></td><td data-label="特性：">文字生成影片，鏡頭運動自然</td></tr><tr><td data-label="工具："><b>Kling AI</b></td><td data-label="連結："><a href="https://klingai.com/" target="_blank" rel="noopener">klingai.com</a></td><td data-label="特性：">圖生影片，人物動作穩定度高</td></tr><tr><td data-label="工具："><b>Runway</b></td><td data-label="連結："><a href="https://runwayml.com/" target="_blank" rel="noopener">runwayml.com</a></td><td data-label="特性：">影片編輯型 AI，去背、換背景、延展畫面</td></tr><tr><td data-label="工具："><b>HeyGen</b></td><td data-label="連結："><a href="https://www.heygen.com/" target="_blank" rel="noopener">heygen.com</a></td><td data-label="特性：">數位人口播，可做多語系版本</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s6"><h2><span class="nw">自媒體全流程：</span><span class="nw">把指令和工具接起來</span></h2><p>以下是一個完整的內容生產流程，從選題到發文。</p><h3 class="sub-h">第一階段：選題（每週一次，約 30 分鐘）</h3><p><b>工具：</b> Perplexity + ChatGPT</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Perplexity：
+<section class="sec" id="s6"><h2><span class="nw">自媒體全流程：</span><span class="nw">把指令和工具接起來</span></h2><p>以下是一個完整的內容生產流程，從選題到發文。</p><h3 class="sub-h">第一階段：選題（每週一次，約 30 分鐘）</h3><p><b>工具：</b> Perplexity + ChatGPT</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Perplexity：
 /MARKET 幫我找出最近一個月，台灣討論度最高的 AI 工具相關話題
 
 ChatGPT：
@@ -382,9 +380,9 @@ ChatGPT：
 /ROOT 表現最差的那篇，根本問題在哪
 /IMPROVE 下週要調整哪三件事</pre></div></section>
 
-<section class="sec fade" id="s7"><h2>三個常見錯誤</h2><p><b>① 問題太模糊</b></p><p>「幫我寫一篇貼文」這種指令，AI 只能給你平均值。</p><p>改成：「幫我寫一篇給 25-35 歲行銷人員看的貼文，主題是用 AI 縮短提案製作時間，<br>他們最大的痛點是每次提案都要重做一次架構」。</p><p>指令要的是精準的輸入，不是禮貌的措辭。</p><p><b>② 一次只問一句就結束</b></p><p>好的輸出都是三到五輪來回出來的。第一輪拿方向，第二輪展開，第三輪修，第四輪刪。</p><p><b>③ 每次都從零開始</b></p><p>同一個工作做第二次，就該做成模板。<code>/TEMPLATE</code> 和 <code>/REUSABLE</code> 就是為此存在。</p></section>
+<section class="sec" id="s7"><h2>三個常見錯誤</h2><p><b>① 問題太模糊</b></p><p>「幫我寫一篇貼文」這種指令，AI 只能給你平均值。</p><p>改成：「幫我寫一篇給 25-35 歲行銷人員看的貼文，主題是用 AI 縮短提案製作時間，<br>他們最大的痛點是每次提案都要重做一次架構」。</p><p>指令要的是精準的輸入，不是禮貌的措辭。</p><p><b>② 一次只問一句就結束</b></p><p>好的輸出都是三到五輪來回出來的。第一輪拿方向，第二輪展開，第三輪修，第四輪刪。</p><p><b>③ 每次都從零開始</b></p><p>同一個工作做第二次，就該做成模板。<code>/TEMPLATE</code> 和 <code>/REUSABLE</code> 就是為此存在。</p></section>
 
-<section class="sec fade" id="s8"><h2>快速索引（可以直接複製）</h2><div class="cp"><button class="copy-btn" type="button">複製</button><pre>回應風格
+<section class="sec" id="s8"><h2>快速索引（可以直接複製）</h2><div class="cp"><button class="copy-btn" type="button">複製</button><pre>回應風格
 /PLAIN /PRO /FOUNDER /COACH /SKEPTIC /TEACHER /FIVE /TIGHT /LONGFORM /SELL /CALM
 
 深度思考與決策
@@ -411,64 +409,21 @@ ChatGPT：
 系統與執行
 /IMPROVE /AUTOMATE /REUSABLE /HABIT /FRAME /GRIDIT /REVERSE /ROLEPLAY /PUSHBACK /FINALCHECK /ALLIN</pre></div></section>
 
-<section class="sec fade" id="s9"><h2>最後</h2><p>這 99 個指令，你不用全部記住。</p><p>挑 5 個這週開始用。我建議從這五個開始：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/TIGHT          要短答案的時候
+<section class="sec" id="s9"><h2>最後</h2><p>這 99 個指令，你不用全部記住。</p><p>挑 5 個這週開始用。我建議從這五個開始：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/TIGHT          要短答案的時候
 /OPENERS        寫標題的時候
 /GAPS           學東西的時候
 /SIMPLIFY       寫完文案的時候
 /PUSHBACK       做決定的時候</pre></div><p>用順了再往外擴。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>圖會修了<br><span class="g">接著做成整篇輪播</span></h4>
-    <p>從選題到每張圖講什麼，我們把輪播貼文做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">RETOUCH · 留言「修圖」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>AI修圖不變臉<br><span class="g">4個指令完整版</span></h1>
     <div class="h-sub"><span class="nw">鎖臉、</span><span class="nw">只換姿勢、</span><span class="nw">棚拍質感、</span><span class="nw">清掉雜物</span></div>
     <p class="hero-sub">用 ChatGPT 修照片，修完臉變成另一個人，問題出在沒先講清楚臉不能動。4 個指令附 ChatGPT 和 Gemini 的操作步驟，以及設定成快捷鍵的方法。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>4</b>個指令<i>↓</i></a></li>
-        <li><a href="#s4">組合技<i>↓</i></a></li>
-        <li><a href="#s6">設定成快捷鍵<i>↓</i></a></li>
+        <li><a href="#s3"><b>4</b>個指令<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">組合技<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">設定成快捷鍵<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>先講清楚一件事</h2><p>貼文裡的 <code>/identitylock</code>、<code>/poseonly</code>、<code>/studioquality</code>、<code>/cleanup</code>，是傑森所長整理的<b>指令代號</b>。ChatGPT 和 Gemini 本身沒有內建這些斜線指令，只打代號，AI 只會把它當成一般文字。</p><p>真正有作用的是代號後面那段<b>完整提示詞</b>。</p><p>這份文件給你兩種用法：</p><ol class="steps"><li><b>直接複製用</b>：每個指令都附完整提示詞，複製、貼上、改掉括號內容就能用。</li><li><b>設定成快捷鍵</b>：照第五段的方法設定一次，之後只要打 <code>/identitylock</code> 這種代號，AI 就會自動套用整段規則。</li></ol></section>
+<section class="sec" id="s1"><h2>先講清楚一件事</h2><p>貼文裡的 <code>/identitylock</code>、<code>/poseonly</code>、<code>/studioquality</code>、<code>/cleanup</code>，是傑森所長整理的<b>指令代號</b>。ChatGPT 和 Gemini 本身沒有內建這些斜線指令，只打代號，AI 只會把它當成一般文字。</p><p>真正有作用的是代號後面那段<b>完整提示詞</b>。</p><p>這份文件給你兩種用法：</p><ol class="steps"><li><b>直接複製用</b>：每個指令都附完整提示詞，複製、貼上、改掉括號內容就能用。</li><li><b>設定成快捷鍵</b>：照第五段的方法設定一次，之後只要打 <code>/identitylock</code> 這種代號，AI 就會自動套用整段規則。</li></ol></section>
 
-<section class="sec fade" id="s2"><h2>你會用到的 AI 工具</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>免費可用</th><th>適合做什麼</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="免費可用：">可以，有每日生圖次數限制</td><td data-label="適合做什麼：">修圖、改姿勢、改光線，指令理解力強</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="免費可用：">可以，有使用次數限制</td><td data-label="適合做什麼：">修圖、保留人臉相似度，對話式連續修改</td></tr><tr><td data-label="工具：">Google AI Studio</td><td data-label="連結："><a href="https://aistudio.google.com/" target="_blank" rel="noopener">https://aistudio.google.com</a></td><td data-label="免費可用：">可以</td><td data-label="適合做什麼：">想測試不同 Gemini 圖像模型、調整參數時使用</td></tr></tbody></table></div><div class="tipline">💡 兩個都可以用同一套提示詞。同一張照片在 ChatGPT 修不好，換到 Gemini 用同一段再試一次，很常就過了。</div><h3 class="sub-h">ChatGPT 基本操作</h3><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a> 並登入</li><li>點對話框左邊的 <b>＋</b>，上傳你要修的照片</li><li>貼上這份文件裡的提示詞，改掉括號內容</li><li>送出，等圖片生成</li><li>不滿意就在同一個對話裡直接說要改哪裡（例如「左手放下來，其他不動」）</li></ol><h3 class="sub-h">Gemini 基本操作</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a> 並登入 Google 帳號</li><li>點對話框的 <b>＋</b> 上傳照片，或在工具列選擇 <b>建立圖片</b></li><li>貼上提示詞，送出</li><li>Gemini 的圖像模型（Nano Banana 系列）擅長保留人物長相，連續修改時穩定度高</li></ol></section>
+<section class="sec" id="s2"><h2>你會用到的 AI 工具</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>免費可用</th><th>適合做什麼</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="免費可用：">可以，有每日生圖次數限制</td><td data-label="適合做什麼：">修圖、改姿勢、改光線，指令理解力強</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="免費可用：">可以，有使用次數限制</td><td data-label="適合做什麼：">修圖、保留人臉相似度，對話式連續修改</td></tr><tr><td data-label="工具：">Google AI Studio</td><td data-label="連結："><a href="https://aistudio.google.com/" target="_blank" rel="noopener">https://aistudio.google.com</a></td><td data-label="免費可用：">可以</td><td data-label="適合做什麼：">想測試不同 Gemini 圖像模型、調整參數時使用</td></tr></tbody></table></div><div class="tipline">💡 兩個都可以用同一套提示詞。同一張照片在 ChatGPT 修不好，換到 Gemini 用同一段再試一次，很常就過了。</div><h3 class="sub-h">ChatGPT 基本操作</h3><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a> 並登入</li><li>點對話框左邊的 <b>＋</b>，上傳你要修的照片</li><li>貼上這份文件裡的提示詞，改掉括號內容</li><li>送出，等圖片生成</li><li>不滿意就在同一個對話裡直接說要改哪裡（例如「左手放下來，其他不動」）</li></ol><h3 class="sub-h">Gemini 基本操作</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a> 並登入 Google 帳號</li><li>點對話框的 <b>＋</b> 上傳照片，或在工具列選擇 <b>建立圖片</b></li><li>貼上提示詞，送出</li><li>Gemini 的圖像模型（Nano Banana 系列）擅長保留人物長相，連續修改時穩定度高</li></ol></section>
 
-<section class="sec fade" id="s3"><h2>四個指令完整提示詞</h2><p>每個指令都附<b>英文版</b>和<b>中文版</b>，兩種都能用，選順手的那一個。</p><div class="cklist"><label class="ck"><input type="checkbox"><span><code>[ ]</code> 括號裡的內容要換成你自己的需求，換完記得把括號刪掉。</span></label></div><div class="acc"><details class="ch" open><summary><span class="ch-n">指令 1</span><span class="ch-t">/identitylock 鎖臉</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>用途：</b> 修任何人像照之前都先加上這段。要求 AI 修圖時，把保留原本的臉擺在第一順位。</p><p><b>什麼時候用：</b></p><ul class="bul"><li>改背景、改衣服、改光線，但臉不能變</li><li>幫客戶或自己修形象照</li><li>做個人品牌素材，每張圖都要看得出是同一個人</li></ul><p><b>英文版：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/identitylock
+<section class="sec" id="s3"><h2>四個指令完整提示詞</h2><p>每個指令都附<b>英文版</b>和<b>中文版</b>，兩種都能用，選順手的那一個。</p><div class="cklist"><label class="ck"><input type="checkbox"><span><code>[ ]</code> 括號裡的內容要換成你自己的需求，換完記得把括號刪掉。</span></label></div><div class="acc"><details class="ch" open><summary><span class="ch-n">指令 1</span><span class="ch-t">/identitylock 鎖臉</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>用途：</b> 修任何人像照之前都先加上這段。要求 AI 修圖時，把保留原本的臉擺在第一順位。</p><p><b>什麼時候用：</b></p><ul class="bul"><li>改背景、改衣服、改光線，但臉不能變</li><li>幫客戶或自己修形象照</li><li>做個人品牌素材，每張圖都要看得出是同一個人</li></ul><p><b>英文版：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/identitylock
 Edit the attached photo. Preserving the person&#x27;s identity is the top priority.
 - Keep the exact same face: eye shape, eyelids, eyebrows, nose, lips, jawline, face shape and facial proportions.
 - Keep the original skin texture, skin tone, moles, freckles and wrinkles.
@@ -386,12 +384,12 @@ Do not crop. Keep the original aspect ratio.</pre></div><p><b>中文版：</b></
 主角完全不變：臉、身體、衣服、姿勢和在畫面中的位置。
 不要裁切，保持原本的比例。</pre></div><p><b>加強技巧：</b></p><ul class="bul"><li>一定要寫<b>位置</b>。只寫「把路人刪掉」，AI 有時會連主角旁邊的東西一起刪</li><li>ChatGPT 介面裡如果有<b>選取</b>筆刷工具，可以直接在圖上塗出要刪的區域，再搭配這段提示詞，準確度更高</li><li>要刪的東西擋住主角的身體，AI 需要「猜」被擋住的部分，主角容易變形。這種照片建議分兩次刪，先刪背景，再刪擋住的部分</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2><span class="nw">組合技：</span><span class="nw">一張照片修到好</span></h2><p>四個指令可以疊著用。建議順序：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/cleanup → /poseonly → /studioquality
+<section class="sec" id="s4"><h2><span class="nw">組合技：</span><span class="nw">一張照片修到好</span></h2><p>四個指令可以疊著用。建議順序：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/cleanup → /poseonly → /studioquality
 （每一步都加上 /identitylock）</pre></div><p><b>為什麼是這個順序：</b></p><ol class="steps"><li>先清雜物，畫面乾淨，後面的步驟比較不會出錯</li><li>再改姿勢，這一步變動最大</li><li>最後做光線和質感，等於幫整張圖收尾</li></ol><p><b>三個實戰原則：</b></p><ol class="steps"><li><b>一次只改一件事。</b> 同一段提示詞裡又要刪路人、又要改姿勢、又要調光，臉跑掉的機率最高</li><li><b>修 3～4 輪就換新對話。</b> 同一個對話修越多次，誤差會一直累積。把目前最好的那張下載下來，開新對話重新上傳，從那張繼續修</li><li><b>永遠留著原圖。</b> 修壞了就回到原圖重來，不要從修壞的那張繼續救</li></ol></section>
 
-<section class="sec fade" id="s5"><h2>常見問題與解法</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>狀況</th><th>原因</th><th>解法</th></tr></thead><tbody><tr><td data-label="狀況：">臉還是被改掉</td><td data-label="原因：">原圖臉太小、太糊，或一次改太多</td><td data-label="解法：">換一張臉清楚的原圖；一次只改一件事；開新對話重來</td></tr><tr><td data-label="狀況：">越修越不像本人</td><td data-label="原因：">同一個對話裡累積誤差</td><td data-label="解法：">下載最好的版本，開新對話重新上傳</td></tr><tr><td data-label="狀況：">手指變形、多一根手指</td><td data-label="原因：">改姿勢時 AI 重畫手部</td><td data-label="解法：">追加 <code>Fix the hands only. Keep everything else.</code></td></tr><tr><td data-label="狀況：">衣服上的字或 logo 變亂碼</td><td data-label="原因：">AI 重畫時把文字當成圖案</td><td data-label="解法：">提示詞加 <code>Keep all text and logos on the clothing exactly as in the original.</code></td></tr><tr><td data-label="狀況：">背景補得很假</td><td data-label="原因：">要刪的範圍太大，或沒寫位置</td><td data-label="解法：">寫清楚位置；分兩三次刪；用選取筆刷標出區域</td></tr><tr><td data-label="狀況：">照片比例被改掉</td><td data-label="原因：">沒有指定比例</td><td data-label="解法：">提示詞加 <code>Keep the original aspect ratio.</code></td></tr><tr><td data-label="狀況：">膚色變太橘或太白</td><td data-label="原因：">調光時順便改了色調</td><td data-label="解法：">追加 <code>Make the skin tone match the original photo.</code></td></tr><tr><td data-label="狀況：">ChatGPT 修不好</td><td data-label="原因：">每個模型擅長的地方不一樣</td><td data-label="解法：">同一段提示詞拿到 Gemini 再試一次</td></tr></tbody></table></div></section>
+<section class="sec" id="s5"><h2>常見問題與解法</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>狀況</th><th>原因</th><th>解法</th></tr></thead><tbody><tr><td data-label="狀況：">臉還是被改掉</td><td data-label="原因：">原圖臉太小、太糊，或一次改太多</td><td data-label="解法：">換一張臉清楚的原圖；一次只改一件事；開新對話重來</td></tr><tr><td data-label="狀況：">越修越不像本人</td><td data-label="原因：">同一個對話裡累積誤差</td><td data-label="解法：">下載最好的版本，開新對話重新上傳</td></tr><tr><td data-label="狀況：">手指變形、多一根手指</td><td data-label="原因：">改姿勢時 AI 重畫手部</td><td data-label="解法：">追加 <code>Fix the hands only. Keep everything else.</code></td></tr><tr><td data-label="狀況：">衣服上的字或 logo 變亂碼</td><td data-label="原因：">AI 重畫時把文字當成圖案</td><td data-label="解法：">提示詞加 <code>Keep all text and logos on the clothing exactly as in the original.</code></td></tr><tr><td data-label="狀況：">背景補得很假</td><td data-label="原因：">要刪的範圍太大，或沒寫位置</td><td data-label="解法：">寫清楚位置；分兩三次刪；用選取筆刷標出區域</td></tr><tr><td data-label="狀況：">照片比例被改掉</td><td data-label="原因：">沒有指定比例</td><td data-label="解法：">提示詞加 <code>Keep the original aspect ratio.</code></td></tr><tr><td data-label="狀況：">膚色變太橘或太白</td><td data-label="原因：">調光時順便改了色調</td><td data-label="解法：">追加 <code>Make the skin tone match the original photo.</code></td></tr><tr><td data-label="狀況：">ChatGPT 修不好</td><td data-label="原因：">每個模型擅長的地方不一樣</td><td data-label="解法：">同一段提示詞拿到 Gemini 再試一次</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s6"><h2><span class="nw">進階：</span><span class="nw">把斜線指令變成真的快捷鍵</span></h2><p>照下面設定一次，之後只要打 <code>/identitylock</code>、<code>/poseonly</code> 這些代號，AI 就會自動套用完整規則，不用每次貼一大段。</p><h3 class="sub-h">ChatGPT：用「專案」設定</h3><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>左側欄點 <b>新專案</b>，取名「修圖指令」</li><li>打開專案設定，找到 <b>指示</b>（Instructions）欄位</li><li>貼上下面整段</li><li>之後在這個專案裡開對話、上傳照片、打代號就能用</li></ol><h3 class="sub-h">Gemini：用「Gem」設定</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/gems" target="_blank" rel="noopener">https://gemini.google.com/gems</a></li><li>點 <b>新增 Gem</b>，取名「修圖指令」</li><li>在 <b>指示</b> 欄位貼上下面整段，儲存</li><li>之後打開這個 Gem、上傳照片、打代號就能用</li></ol><h3 class="sub-h">貼進去的設定內容</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是我的修圖助理。我上傳照片並輸入以下斜線指令時，依照對應規則修圖。可以同時使用多個指令。
+<section class="sec" id="s6"><h2><span class="nw">進階：</span><span class="nw">把斜線指令變成真的快捷鍵</span></h2><p>照下面設定一次，之後只要打 <code>/identitylock</code>、<code>/poseonly</code> 這些代號，AI 就會自動套用完整規則，不用每次貼一大段。</p><h3 class="sub-h">ChatGPT：用「專案」設定</h3><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>左側欄點 <b>新專案</b>，取名「修圖指令」</li><li>打開專案設定，找到 <b>指示</b>（Instructions）欄位</li><li>貼上下面整段</li><li>之後在這個專案裡開對話、上傳照片、打代號就能用</li></ol><h3 class="sub-h">Gemini：用「Gem」設定</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/gems" target="_blank" rel="noopener">https://gemini.google.com/gems</a></li><li>點 <b>新增 Gem</b>，取名「修圖指令」</li><li>在 <b>指示</b> 欄位貼上下面整段，儲存</li><li>之後打開這個 Gem、上傳照片、打代號就能用</li></ol><h3 class="sub-h">貼進去的設定內容</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是我的修圖助理。我上傳照片並輸入以下斜線指令時，依照對應規則修圖。可以同時使用多個指令。
 
 /identitylock
 最優先保留人物原本的長相：眼睛、眼皮、眉毛、鼻子、嘴唇、下顎線、臉型、五官比例、膚質、膚色、痣、皺紋、髮際線、髮型全部不變。不美顏、不瘦臉、不磨皮、不變年輕。修改需求會動到臉時，保持臉不變，改去調整其他部分。
@@ -409,60 +407,17 @@ Do not crop. Keep the original aspect ratio.</pre></div><p><b>中文版：</b></
 移除左後方兩個路人和右邊入鏡的手臂</pre></div><div class="cp"><button class="copy-btn" type="button">複製</button><pre>/poseonly /identitylock
 右手插口袋，左手拿咖啡杯，身體轉 45 度看鏡頭</pre></div></section>
 
-<section class="sec fade" id="s7"><h2>使用前的提醒</h2><ul class="bul"><li><b>別人的照片要先問過本人。</b> 修朋友、客戶、家人的照片，發出去之前先讓對方看過</li><li><b>AI 修過的圖不要拿去騙人。</b> 當個人品牌素材、做內容都沒問題；拿去當證件照、做假證據就是另一回事</li><li><b>工具會更新。</b> AI 的介面和功能更新很快，按鈕位置跟這份文件寫的不一樣很正常，提示詞的邏輯一樣可以用</li></ul></section>
+<section class="sec" id="s7"><h2>使用前的提醒</h2><ul class="bul"><li><b>別人的照片要先問過本人。</b> 修朋友、客戶、家人的照片，發出去之前先讓對方看過</li><li><b>AI 修過的圖不要拿去騙人。</b> 當個人品牌素材、做內容都沒問題；拿去當證件照、做假證據就是另一回事</li><li><b>工具會更新。</b> AI 的介面和功能更新很快，按鈕位置跟這份文件寫的不一樣很正常，提示詞的邏輯一樣可以用</li></ul></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

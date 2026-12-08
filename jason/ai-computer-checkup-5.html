@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>電腦變快了<br><span class="g">接著把工作也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHECKUP · 留言「檢查」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>AI電腦健檢全攻略<br><span class="g">讓AI當你的IT工程師</span></h1>
     <div class="h-sub"><span class="nw">找出拖慢電腦的元兇，</span><span class="nw">沒有你同意不准動任何東西</span></div>
     <p class="hero-sub">讓 Claude 自己檢查哪個程式在吃資源、哪些檔案占空間、備份有沒有漏掉。它只負責檢查和建議，要不要刪由你決定。</p>
@@ -310,22 +308,22 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>5</b>個健檢 Prompt<i>↓</i></a></li>
-        <li><a href="#s4">安全守則<i>↓</i></a></li>
-        <li><a href="#s6">快速複製區<i>↓</i></a></li>
+        <li><a href="#s3"><b>5</b>個健檢 Prompt<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">安全守則<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">快速複製區<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份文件怎麼用</h2><ol class="steps"><li><b>先看第一章</b>，把 AI 工具裝好、權限開好（大約 10 分鐘）</li><li><b>第二章是 5 個 Prompt</b>，每個都附中文版、英文原版、使用時機、AI 會回你什麼</li><li><b>第三章是安全守則</b>，第一次用之前一定要看</li><li>沒有付費方案也沒關係，<b>第四章有手動檢查法</b>，一樣能找出問題</li></ol><p>建議順序：電腦健檢 → 開機程式清單 → 儲存空間清理 → 揪出可疑程式 → 備份檢查。<br>前三個解決「慢」，後兩個解決「安全」。</p></section>
+<section class="sec" id="s1"><h2>這份文件怎麼用</h2><ol class="steps"><li><b>先看第一章</b>，把 AI 工具裝好、權限開好（大約 10 分鐘）</li><li><b>第二章是 5 個 Prompt</b>，每個都附中文版、英文原版、使用時機、AI 會回你什麼</li><li><b>第三章是安全守則</b>，第一次用之前一定要看</li><li>沒有付費方案也沒關係，<b>第四章有手動檢查法</b>，一樣能找出問題</li></ol><p>建議順序：電腦健檢 → 開機程式清單 → 儲存空間清理 → 揪出可疑程式 → 備份檢查。<br>前三個解決「慢」，後兩個解決「安全」。</p></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">第一章</span><h2>先把工具準備好</h2><p>這 5 個 Prompt 要發揮作用，AI 必須「看得到、操作得到」你的電腦。一般網頁版聊天做不到這件事，你需要有 <b>Computer Use（電腦操作）</b> 功能的桌面版 App。</p><h3 class="sub-h">方法一：Claude（推薦首選）</h3><p>Claude 的電腦操作功能可以自己點擊、打字、打開 App，完成任務。它在檢查之前會先問你要不要允許它使用某個 App，比較適合第一次用的人。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td data-label="項目：">下載連結</td><td data-label="說明："><a href="https://claude.com/download" target="_blank" rel="noopener">https://claude.com/download</a></td></tr><tr><td data-label="項目：">支援系統</td><td data-label="說明：">macOS、Windows（x64）</td></tr><tr><td data-label="項目：">需要方案</td><td data-label="說明：">Pro 或 Max（電腦操作目前為研究預覽功能）</td></tr><tr><td data-label="項目：">官方教學</td><td data-label="說明："><a href="https://support.claude.com/en/articles/14128542" target="_blank" rel="noopener">https://support.claude.com/en/articles/14128542</a></td></tr></tbody></table></div><p><b>開啟步驟：</b></p><ol class="steps"><li>從上面的連結下載或更新到最新版 Claude Desktop</li><li>打開 App → 左下角頭像 → <b>Settings（設定）</b></li><li>在 <b>Desktop app</b> 區塊下找到 <b>General</b>（部分版本放在 <b>Capabilities</b>）</li><li>找到 <b>Computer use</b>，把開關打開</li><li><b>Mac 使用者</b>：系統會跳出兩個權限要求，到「系統設定 → 隱私權與安全性」把 <b>輔助使用（Accessibility）</b> 和 <b>螢幕錄製（Screen Recording）</b> 都打開給 Claude，必要時重開 App</li><li><b>Windows 使用者</b>：開關打開就生效，不用額外設定系統權限</li><li>回到 Claude 主畫面開一個新任務，貼上 Prompt</li><li>Claude 第一次要用某個 App（例如活動監視器、檔案總管）時會跳出詢問，你按允許它才會動</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>💡 小提醒
+<section class="sec" id="s2"><span class="sec-tag">第一章</span><h2>先把工具準備好</h2><p>這 5 個 Prompt 要發揮作用，AI 必須「看得到、操作得到」你的電腦。一般網頁版聊天做不到這件事，你需要有 <b>Computer Use（電腦操作）</b> 功能的桌面版 App。</p><h3 class="sub-h">方法一：Claude（推薦首選）</h3><p>Claude 的電腦操作功能可以自己點擊、打字、打開 App，完成任務。它在檢查之前會先問你要不要允許它使用某個 App，比較適合第一次用的人。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td data-label="項目：">下載連結</td><td data-label="說明："><a href="https://claude.com/download" target="_blank" rel="noopener">https://claude.com/download</a></td></tr><tr><td data-label="項目：">支援系統</td><td data-label="說明：">macOS、Windows（x64）</td></tr><tr><td data-label="項目：">需要方案</td><td data-label="說明：">Pro 或 Max（電腦操作目前為研究預覽功能）</td></tr><tr><td data-label="項目：">官方教學</td><td data-label="說明："><a href="https://support.claude.com/en/articles/14128542" target="_blank" rel="noopener">https://support.claude.com/en/articles/14128542</a></td></tr></tbody></table></div><p><b>開啟步驟：</b></p><ol class="steps"><li>從上面的連結下載或更新到最新版 Claude Desktop</li><li>打開 App → 左下角頭像 → <b>Settings（設定）</b></li><li>在 <b>Desktop app</b> 區塊下找到 <b>General</b>（部分版本放在 <b>Capabilities</b>）</li><li>找到 <b>Computer use</b>，把開關打開</li><li><b>Mac 使用者</b>：系統會跳出兩個權限要求，到「系統設定 → 隱私權與安全性」把 <b>輔助使用（Accessibility）</b> 和 <b>螢幕錄製（Screen Recording）</b> 都打開給 Claude，必要時重開 App</li><li><b>Windows 使用者</b>：開關打開就生效，不用額外設定系統權限</li><li>回到 Claude 主畫面開一個新任務，貼上 Prompt</li><li>Claude 第一次要用某個 App（例如活動監視器、檔案總管）時會跳出詢問，你按允許它才會動</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>💡 小提醒
 - 電腦要保持開機、Claude App 要開著，它才能工作
 - 設定裡可以加「Denied apps（禁止使用的 App）」，把網銀、加密貨幣錢包、私密資料夾先排除
 - Claude 會優先用最精準的方式完成任務（例如直接讀檔案），真的需要時才會動滑鼠點畫面</pre></div><h3 class="sub-h">方法二：ChatGPT 桌面版</h3><p>ChatGPT 新版桌面 App 整合了 Chat、Work、Codex 三種模式，電腦操作要在 <b>Work</b> 模式裡用外掛開啟。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td data-label="項目：">下載連結</td><td data-label="說明："><a href="https://openai.com/chatgpt/download/" target="_blank" rel="noopener">https://openai.com/chatgpt/download/</a></td></tr><tr><td data-label="項目：">支援系統</td><td data-label="說明：">macOS、Windows</td></tr><tr><td data-label="項目：">官方教學</td><td data-label="說明："><a href="https://help.openai.com/en/articles/20001275" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001275</a></td></tr></tbody></table></div><p><b>開啟步驟：</b></p><ol class="steps"><li>下載並登入新版 ChatGPT 桌面 App</li><li>切換到 <b>Work</b> 模式 → 打開 <b>Plugins（外掛）</b></li><li>安裝 <b>Computer Use</b> 外掛</li><li>Mac 一樣要給 <b>螢幕錄製</b> 和 <b>輔助使用</b> 權限</li><li>到 <b>Settings → Computer use</b> 設定允許它操作哪些 App</li><li>選擇 <b>Work locally（在本機執行）</b> 後，再貼上 Prompt</li></ol><div class="tipline">💡 方案限制和開放地區會調整，實際可用功能以 App 內顯示為準。</div><h3 class="sub-h">Gemini 呢？</h3><p>Google 也在把電腦操作功能放進 Gemini 桌面版，目前仍在測試階段，一般使用者還不一定用得到。這份文件先以 Claude 和 ChatGPT 為主，Gemini 正式開放後我會再更新。</p><h3 class="sub-h">該選哪一個？</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你的狀況</th><th>建議</th></tr></thead><tbody><tr><td data-label="你的狀況：">第一次用 AI 操作電腦，想要每一步都被問過</td><td data-label="建議：">Claude</td></tr><tr><td data-label="你的狀況：">已經是 ChatGPT 付費用戶，習慣它的介面</td><td data-label="建議：">ChatGPT Work</td></tr><tr><td data-label="你的狀況：">兩個都沒有付費</td><td data-label="建議：">先看第四章手動檢查法，再決定要不要訂閱</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">第二章</span><h2>5 個電腦健檢 Prompt</h2><p>每個 Prompt 的最後一句都是「沒有我同意，不要動任何東西」。這句話是整份 Prompt 最重要的部分，<b>請不要刪掉</b>。AI 負責檢查和建議，要不要刪、要不要關，由你決定。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1️⃣ 電腦健檢</span><span class="ch-t">找出現在拖慢電腦的元兇</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>什麼時候用：</b><br>電腦突然變卡、風扇狂轉、開個瀏覽器要等很久、筆電燙到可以煎蛋。</p><p><b>中文版 Prompt：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>檢查這台電腦現在為什麼變慢。列出所有 CPU 或記憶體使用率超過 5% 的程序，標出各自用了多少，並用白話說明它在做什麼。
+<section class="sec" id="s3"><span class="sec-tag">第二章</span><h2>5 個電腦健檢 Prompt</h2><p>每個 Prompt 的最後一句都是「沒有我同意，不要動任何東西」。這句話是整份 Prompt 最重要的部分，<b>請不要刪掉</b>。AI 負責檢查和建議，要不要刪、要不要關，由你決定。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1️⃣ 電腦健檢</span><span class="ch-t">找出現在拖慢電腦的元兇</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>什麼時候用：</b><br>電腦突然變卡、風扇狂轉、開個瀏覽器要等很久、筆電燙到可以煎蛋。</p><p><b>中文版 Prompt：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>檢查這台電腦現在為什麼變慢。列出所有 CPU 或記憶體使用率超過 5% 的程序，標出各自用了多少，並用白話說明它在做什麼。
 
 找出資源用量異常偏高的項目，說明可能原因，並建議先處理哪些問題。
 
@@ -385,13 +383,13 @@ Don&#x27;t change any backup settings without asking first.</pre></div><p><b>AI 
 
 如果我的電腦權限和排程設定支援，就把這件事設成定期任務；不支援的話，告訴我需要什麼。沒有我的同意，不要做任何更動。</pre></div><div class="tipline">💡 Claude 支援「排程任務」，設定好之後時間到會自動執行。電腦要開著、App 要開著才會跑。</div></div></details></div></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">第三章</span><h2>安全守則（第一次用前必看）</h2><p>AI 操作電腦很方便，它能看到你螢幕上的東西，也能真的點下去。用之前花一分鐘看完這幾條：</p><ol class="steps"><li><b>保留「沒有我同意，不要動任何東西」這句話</b>。這是你和 AI 之間的煞車。</li><li><b>先關掉敏感視窗</b>。網銀、加密貨幣錢包、病歷、合約這類畫面，執行前先關掉。</li><li><b>設定禁止使用的 App</b>。Claude 和 ChatGPT 都可以在設定裡限制它能操作哪些 App。</li><li><b>刪除前先備份</b>。儲存空間清理之前，建議先跑一次備份檢查。</li><li><b>看不懂就追問</b>。AI 建議刪某個東西，你不確定時直接問：「刪掉這個最壞會發生什麼事？」</li><li><b>第一次用時待在電腦前</b>。看它怎麼操作，熟悉之後再放手。</li></ol></section>
+<section class="sec" id="s4"><span class="sec-tag">第三章</span><h2>安全守則（第一次用前必看）</h2><p>AI 操作電腦很方便，它能看到你螢幕上的東西，也能真的點下去。用之前花一分鐘看完這幾條：</p><ol class="steps"><li><b>保留「沒有我同意，不要動任何東西」這句話</b>。這是你和 AI 之間的煞車。</li><li><b>先關掉敏感視窗</b>。網銀、加密貨幣錢包、病歷、合約這類畫面，執行前先關掉。</li><li><b>設定禁止使用的 App</b>。Claude 和 ChatGPT 都可以在設定裡限制它能操作哪些 App。</li><li><b>刪除前先備份</b>。儲存空間清理之前，建議先跑一次備份檢查。</li><li><b>看不懂就追問</b>。AI 建議刪某個東西，你不確定時直接問：「刪掉這個最壞會發生什麼事？」</li><li><b>第一次用時待在電腦前</b>。看它怎麼操作，熟悉之後再放手。</li></ol></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">第四章</span><h2><span class="nw">沒有付費方案？</span><span class="nw">手動也能檢查</span></h2><p>不想訂閱也沒關係，以下是每個 Prompt 對應的手動作法。你可以把看到的畫面截圖，丟給任何免費的 AI 聊天工具（Claude、ChatGPT、Gemini 網頁版都可以），請它幫你解讀。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>檢查項目</th><th>Mac 怎麼看</th><th>Windows 怎麼看</th></tr></thead><tbody><tr><td data-label="檢查項目：">電腦健檢</td><td data-label="Mac 怎麼看：">打開「活動監視器」（Spotlight 搜尋 Activity Monitor），點 CPU、記憶體分頁排序</td><td data-label="Windows 怎麼看：">按 <code>Ctrl + Shift + Esc</code> 打開「工作管理員」→「處理程序」</td></tr><tr><td data-label="檢查項目：">開機程式清單</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → 登入項目與延伸功能</td><td data-label="Windows 怎麼看：">工作管理員 →「啟動應用程式」分頁</td></tr><tr><td data-label="檢查項目：">儲存空間清理</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → 儲存空間</td><td data-label="Windows 怎麼看：">設定 → 系統 → 儲存體 → 開啟「儲存空間感知器」</td></tr><tr><td data-label="檢查項目：">揪出可疑程式</td><td data-label="Mac 怎麼看：">瀏覽器的擴充功能頁面＋活動監視器的「網路」分頁</td><td data-label="Windows 怎麼看：">瀏覽器擴充功能頁面＋Windows 安全性 → 病毒與威脅防護 → 完整掃描</td></tr><tr><td data-label="檢查項目：">備份檢查</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → Time Machine</td><td data-label="Windows 怎麼看：">設定 → 帳戶 → Windows 備份（或 OneDrive 設定）</td></tr></tbody></table></div><p><b>截圖後可以這樣問免費版 AI：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>這是我電腦的〔活動監視器／工作管理員／開機項目〕截圖。
+<section class="sec" id="s5"><span class="sec-tag">第四章</span><h2><span class="nw">沒有付費方案？</span><span class="nw">手動也能檢查</span></h2><p>不想訂閱也沒關係，以下是每個 Prompt 對應的手動作法。你可以把看到的畫面截圖，丟給任何免費的 AI 聊天工具（Claude、ChatGPT、Gemini 網頁版都可以），請它幫你解讀。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>檢查項目</th><th>Mac 怎麼看</th><th>Windows 怎麼看</th></tr></thead><tbody><tr><td data-label="檢查項目：">電腦健檢</td><td data-label="Mac 怎麼看：">打開「活動監視器」（Spotlight 搜尋 Activity Monitor），點 CPU、記憶體分頁排序</td><td data-label="Windows 怎麼看：">按 <code>Ctrl + Shift + Esc</code> 打開「工作管理員」→「處理程序」</td></tr><tr><td data-label="檢查項目：">開機程式清單</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → 登入項目與延伸功能</td><td data-label="Windows 怎麼看：">工作管理員 →「啟動應用程式」分頁</td></tr><tr><td data-label="檢查項目：">儲存空間清理</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → 儲存空間</td><td data-label="Windows 怎麼看：">設定 → 系統 → 儲存體 → 開啟「儲存空間感知器」</td></tr><tr><td data-label="檢查項目：">揪出可疑程式</td><td data-label="Mac 怎麼看：">瀏覽器的擴充功能頁面＋活動監視器的「網路」分頁</td><td data-label="Windows 怎麼看：">瀏覽器擴充功能頁面＋Windows 安全性 → 病毒與威脅防護 → 完整掃描</td></tr><tr><td data-label="檢查項目：">備份檢查</td><td data-label="Mac 怎麼看：">系統設定 → 一般 → Time Machine</td><td data-label="Windows 怎麼看：">設定 → 帳戶 → Windows 備份（或 OneDrive 設定）</td></tr></tbody></table></div><p><b>截圖後可以這樣問免費版 AI：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>這是我電腦的〔活動監視器／工作管理員／開機項目〕截圖。
 請用白話告訴我每一項是什麼、哪些可以關掉、哪些不要動。
 我不太懂電腦，請用簡單的說法解釋。</pre></div></section>
 
-<section class="sec fade" id="s6"><h2>快速複製區</h2><p>所有中文 Prompt 整理在一起，方便你直接複製：</p><details class="mini"><summary>點我展開全部 5 個 Prompt</summary><div class="mini-body"><p><b>1. 電腦健檢</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>檢查這台電腦現在為什麼變慢。列出所有 CPU 或記憶體使用率超過 5% 的程序，標出各自用了多少，並用白話說明它在做什麼。
+<section class="sec" id="s6"><h2>快速複製區</h2><p>所有中文 Prompt 整理在一起，方便你直接複製：</p><details class="mini"><summary>點我展開全部 5 個 Prompt</summary><div class="mini-body"><p><b>1. 電腦健檢</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>檢查這台電腦現在為什麼變慢。列出所有 CPU 或記憶體使用率超過 5% 的程序，標出各自用了多少，並用白話說明它在做什麼。
 
 找出資源用量異常偏高的項目，說明可能原因，並建議先處理哪些問題。
 
@@ -419,60 +417,17 @@ Don&#x27;t change any backup settings without asking first.</pre></div><p><b>AI 
 
 沒有先問過我，不要更改任何備份設定。</pre></div></div></details></section>
 
-<section class="sec fade" id="s7"><h2>最後</h2><p>送修一次電腦，費用加上等待時間，少說兩三天。<br>這 5 個 Prompt 跑完，大概 30 分鐘。</p><ul class="bul"><li>🤖 <b>AI 工具的實測用法</b>：哪個工具適合做什麼，直接告訴你</li><li>📱 <b>自媒體經營流程</b>：從選題、做內容到變現，怎麼用 AI 把時間省下來</li><li>🎁 <b>可以直接套用的 Prompt 和模板</b>：就像你手上這份</li></ul><p><i>本文件內容依 2026 年 11 月各工具官方說明整理，功能、方案與設定路徑可能隨版本更新調整，請以 App 內實際畫面為準。</i></p></section>
+<section class="sec" id="s7"><h2>最後</h2><p>送修一次電腦，費用加上等待時間，少說兩三天。<br>這 5 個 Prompt 跑完，大概 30 分鐘。</p><ul class="bul"><li>🤖 <b>AI 工具的實測用法</b>：哪個工具適合做什麼，直接告訴你</li><li>📱 <b>自媒體經營流程</b>：從選題、做內容到變現，怎麼用 AI 把時間省下來</li><li>🎁 <b>可以直接套用的 Prompt 和模板</b>：就像你手上這份</li></ul><p><i>本文件內容依 2026 年 11 月各工具官方說明整理，功能、方案與設定路徑可能隨版本更新調整，請以 App 內實際畫面為準。</i></p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

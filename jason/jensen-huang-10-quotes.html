@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>今天先撐住了<br><span class="g">接著找人一起走</span></h4>
-    <p>重複的內容工作交給 AI，旁邊有一群也在動的人。這兩件事，我們在研究所一起做。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">RESILIENCE · 留言「撐住」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>黃仁勳10段低潮語錄<br><span class="g"><span class="nw">撐不住的時候，</span><span class="nw">翻這一份</span></span></h1>
     <div class="h-sub"><span class="nw">每一段都附原始出處，</span><span class="nw">加碼 5 個陪你撐過低潮的 AI 工具</span></div>
     <p class="hero-sub">黃仁勳 15 歲在 Denny’s 洗碗，進出廚房從不空手。10 段他真的說過的話，加上撐不住那晚的三步驟和 7 天韌性練習表。</p>
@@ -310,21 +308,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s2"><b>10</b>段低潮語錄<i>↓</i></a></li>
-        <li><a href="#s3">三步驟 SOP<i>↓</i></a></li>
-        <li><a href="#s5"><b>7</b>天韌性練習<i>↓</i></a></li>
+        <li><a href="#s2"><b>10</b>段低潮語錄<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s3">三步驟 SOP<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5"><b>7</b>天韌性練習<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份筆記怎麼用</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你現在的狀態</th><th>建議先看</th></tr></thead><tbody><tr><td data-label="你現在的狀態：">很累，想知道自己是不是走錯路</td><td data-label="建議先看：">第 1–3 段語錄</td></tr><tr><td data-label="你現在的狀態：">覺得現在做的事很瑣碎、沒意義</td><td data-label="建議先看：">第 4–5 段語錄</td></tr><tr><td data-label="你現在的狀態：">有件事難到不敢開始</td><td data-label="建議先看：">第 6 段語錄</td></tr><tr><td data-label="你現在的狀態：">搞砸了，不知道怎麼收拾</td><td data-label="建議先看：">第 7–8 段語錄</td></tr><tr><td data-label="你現在的狀態：">想立刻做點什麼</td><td data-label="建議先看：">Part 2 三步驟 SOP</td></tr><tr><td data-label="你現在的狀態：">想讓 AI 幫你理清思緒</td><td data-label="建議先看：">Part 3 AI 工具指南</td></tr></tbody></table></div></section>
+<section class="sec" id="s1"><h2>這份筆記怎麼用</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你現在的狀態</th><th>建議先看</th></tr></thead><tbody><tr><td data-label="你現在的狀態：">很累，想知道自己是不是走錯路</td><td data-label="建議先看：">第 1–3 段語錄</td></tr><tr><td data-label="你現在的狀態：">覺得現在做的事很瑣碎、沒意義</td><td data-label="建議先看：">第 4–5 段語錄</td></tr><tr><td data-label="你現在的狀態：">有件事難到不敢開始</td><td data-label="建議先看：">第 6 段語錄</td></tr><tr><td data-label="你現在的狀態：">搞砸了，不知道怎麼收拾</td><td data-label="建議先看：">第 7–8 段語錄</td></tr><tr><td data-label="你現在的狀態：">想立刻做點什麼</td><td data-label="建議先看：">Part 2 三步驟 SOP</td></tr><tr><td data-label="你現在的狀態：">想讓 AI 幫你理清思緒</td><td data-label="建議先看：">Part 3 AI 工具指南</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">Part 1</span><h2>黃仁勳 10 段低潮語錄</h2><p>每段都包含四個部分：<b>原文 → 白話翻譯 → 當時的背景 → 你可以怎麼用</b>。</p><h4 class="h4">01｜偉大來自品格</h4><div class="tipline">“Greatness is not intelligence. Greatness comes from character. And character isn’t formed out of smart people, it’s formed out of people who suffered.”</div><p><b>白話：</b> 偉大跟聰明沒關係，靠的是品格。品格，從受過苦的人身上長出來。</p><p><b>出處：</b> 2024 年 3 月，史丹佛大學 SIEPR 經濟高峰會對談</p><p><b>背景：</b> 黃仁勳在台下全是史丹佛學生的場合講了這段話。他的意思是，頂尖學校的學生多半很聰明，聰明讓人順，順的人碰到挫折容易斷掉。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>把你現在最累的那件事寫下來，旁邊加一行：「這件事正在練我的哪一種能力？」</li><li>答案可能是耐心、抗壓、溝通、或是面對拒絕的臉皮。寫出來，累就有了名字。</li></ul><h4 class="h4">02｜祝你多吃點苦</h4><div class="tipline">“For all of you Stanford students, I wish upon you ample doses of pain and suffering.”</div><p><b>白話：</b> 我祝福在座的史丹佛學生，人生有足夠份量的痛苦和磨難。</p><p><b>出處：</b> 同上，2024 年史丹佛對談</p><p><b>背景：</b> 全場先是一陣尷尬的笑聲。他接著說，到現在他在 NVIDIA 內部還會「很開心地」講「痛苦和磨難」這幾個字，因為他想磨練的是整間公司的品格。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>下次碰到讓你很挫折的事，試著把內心那句「為什麼是我」換成「好，又一次練習」。</li><li>刻意每週挑一件有點難、會不舒服的事做完。例如主動聯絡一個你不敢聯絡的人、發一篇你覺得還不夠完美的貼文。</li></ul><h4 class="h4">03｜期望太高的人，韌性會很低</h4><div class="tipline">“People with very high expectations have very low resilience. Unfortunately, resilience matters in success.”</div><p><b>白話：</b> 期望很高的人，韌性通常很低。偏偏成功最需要的就是韌性。</p><p><b>出處：</b> 同上，2024 年史丹佛對談</p><p><b>背景：</b> 他說自己最大的優勢之一，就是期望很低。期望低，碰到挫折比較不會崩；不崩，就能繼續做下去。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>把目標拆成兩種：「結果目標」（例如粉絲破萬）和「行動目標」（例如每週發 3 篇）。</li><li>對結果保持低期望，對行動保持高標準。你能控制的只有後者。</li></ul><h4 class="h4">04｜絕不空手走一趟</h4><div class="tipline">“I never left the station empty-handed. I never came back empty-handed. I was very efficient.”</div><p><b>白話：</b> 我從不空手離開工作區，也從不空手回去。我很有效率。</p><p><b>出處：</b> 2024 年，史丹佛商學院訪談（談他在 Denny’s 打工的經驗）</p><p><b>背景：</b> 黃仁勳 15 歲開始在 Denny’s 打工，做過洗碗工、清潔工、服務生。他說自己當時把洗碗這件事做到最好：事先規劃、把工具擺好、每一趟都順手帶東西。後來他把這套工作習慣帶進了 NVIDIA。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>檢查你每天重複最多的 3 個動作（回訊息、剪片、寫文案…），問自己：「這一趟，我能不能順手多帶一件事？」</li><li>例如：寫完一篇 IG 文案，順手改成 Threads 版本；剪完一支影片，順手截一張封面備用。</li></ul><h4 class="h4">05｜沒有任何工作低於我</h4><div class="tipline">“You can’t show me a task that is beneath me.”</div><p><b>白話：</b> 你找不到一件我覺得太低下、不屑做的工作。</p><p><b>出處：</b> 史丹佛商學院訪談，後來在 X 上被大量轉傳</p><p><b>背景：</b> 他提到自己掃過的廁所，比在場很多人加起來都多。他到現在還是會親自處理細節，因為他覺得沒有「不值得做」的小事。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>做自媒體最容易卡住的，往往是那些「很瑣碎」的事：整理素材、回留言、排程。</li><li>把這些事當成基本功，每天固定一個時段處理完，別讓它們變成拖延的藉口。</li></ul><h4 class="h4">06｜這能有多難？</h4><div class="tipline">“They don’t know how hard it is. And they only ask themselves: How hard can it be? To this day, I trick my brain into thinking: How hard can it be?”</div><p><b>白話：</b> 創業家不知道事情有多難，只會問自己：「這能有多難？」到今天，我還是在騙我的大腦這樣想。</p><p><b>出處：</b> 2023 年 10 月，Acquired Podcast 訪談</p><p><b>背景：</b> 主持人問他：如果回到 30 歲，會創什麼公司？他回答：「我不會創業。」他說打造 NVIDIA 比預期難上百萬倍，要是早知道會有這麼多痛苦、丟臉和挫折，他不會開始。2026 年上《How I Built This》節目時，他又講了一次類似的話。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>碰到一件難到不想開始的事，先別評估它有多難，只問：「最小的第一步是什麼？」</li><li>然後給自己 15 分鐘，只做那一步。動起來之後，恐懼通常會變小。</li></ul><h4 class="h4">07｜有謙卑承認失敗、開口求助</h4><div class="tipline">“Have the humility to confront failure, admit a mistake, and ask for help.”</div><p><b>白話：</b> 要有面對失敗、承認錯誤、開口求助的謙卑。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> NVIDIA 早期拿到 SEGA 遊戲機的晶片合約，後來發現技術路線選錯了。做完合約，產品會落後；不做完，公司會沒錢倒閉。黃仁勳選擇直接去找 SEGA 的社長，坦承錯誤，請對方另找合作夥伴，同時還是付清款項。SEGA 答應了，NVIDIA 多撐了半年，才有機會做出翻身的產品。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>搞砸一件事的時候，第一時間做三件事：說清楚發生什麼事 → 承認自己的責任 → 提出你需要的幫助。</li><li>越早講，損失越小。拖越久，別人越難幫你。</li></ul><h4 class="h4">08｜策略性撤退，是成功的核心</h4><div class="tipline">“Strategic retreat, sacrifice, deciding what to give up is at the core, the very core, of success.”</div><p><b>白話：</b> 策略性撤退、犧牲、決定要放棄什麼，是成功最核心的部分。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> 他在同一場演講提到，NVIDIA 曾經主動退出一個發展得不錯的市場，把資源集中到後來證明更有潛力的方向。最聰明、最成功的人往往最難撤退，因為他們習慣贏。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>列出你手上所有在做的事，問自己：「如果只能留下一半，我會砍掉哪些？」</li><li>撐不下去，有時候是因為同時扛太多。放掉一件事，另一件才有力氣做好。</li></ul><h4 class="h4">09｜把挫折當成新機會</h4><div class="tipline">“I hope you will see setbacks as new opportunities. Your pain and suffering will strengthen your character, your resilience and agility – and they are the ultimate superpowers.”</div><p><b>白話：</b> 希望你把挫折看成新的機會。痛苦和磨難會強化你的品格、韌性和應變力，那些就是最強的超能力。</p><p><b>出處：</b> 2024 年 6 月，加州理工學院（Caltech）畢業典禮演講</p><p><b>背景：</b> 他在這場演講回顧 NVIDIA 一次又一次被擠出既有市場的經歷。每次被擠出去，就逼著公司去找還沒有人做的新市場。他說：「沒有客戶的地方，也沒有競爭者。」</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>每次碰到挫折，寫下兩行：「這次失去了什麼？」「這次逼我看見了什麼新方向？」</li><li>例如：一支影片沒流量，失去的是時間；逼你看見的，可能是觀眾真正想看的主題。</li></ul><h4 class="h4">10｜跑，不要用走的</h4><div class="tipline">“Run, don’t walk. Either you’re running for food, or you are running from becoming food. And oftentimes, you can’t tell which. Either way, run.”</div><p><b>白話：</b> 用跑的，不要用走的。你不是在追食物，就是在逃離變成別人的食物。很多時候你分不清楚是哪一種。不管哪一種，都要跑。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> 這是整場演講的收尾。他當時談的是 AI 浪潮：每個產業都會被改變，動作快的人會抓到機會，慢的人會被淘汰。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>累的時候可以休息，但休息完要立刻回到賽道上。</li><li>AI 工具每個月都在更新。每週固定花 30 分鐘試一個新功能，你就會一直站在前面。</li></ul></section>
+<section class="sec" id="s2"><span class="sec-tag">Part 1</span><h2>黃仁勳 10 段低潮語錄</h2><p>每段都包含四個部分：<b>原文 → 白話翻譯 → 當時的背景 → 你可以怎麼用</b>。</p><h4 class="h4">01｜偉大來自品格</h4><div class="tipline">“Greatness is not intelligence. Greatness comes from character. And character isn’t formed out of smart people, it’s formed out of people who suffered.”</div><p><b>白話：</b> 偉大跟聰明沒關係，靠的是品格。品格，從受過苦的人身上長出來。</p><p><b>出處：</b> 2024 年 3 月，史丹佛大學 SIEPR 經濟高峰會對談</p><p><b>背景：</b> 黃仁勳在台下全是史丹佛學生的場合講了這段話。他的意思是，頂尖學校的學生多半很聰明，聰明讓人順，順的人碰到挫折容易斷掉。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>把你現在最累的那件事寫下來，旁邊加一行：「這件事正在練我的哪一種能力？」</li><li>答案可能是耐心、抗壓、溝通、或是面對拒絕的臉皮。寫出來，累就有了名字。</li></ul><h4 class="h4">02｜祝你多吃點苦</h4><div class="tipline">“For all of you Stanford students, I wish upon you ample doses of pain and suffering.”</div><p><b>白話：</b> 我祝福在座的史丹佛學生，人生有足夠份量的痛苦和磨難。</p><p><b>出處：</b> 同上，2024 年史丹佛對談</p><p><b>背景：</b> 全場先是一陣尷尬的笑聲。他接著說，到現在他在 NVIDIA 內部還會「很開心地」講「痛苦和磨難」這幾個字，因為他想磨練的是整間公司的品格。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>下次碰到讓你很挫折的事，試著把內心那句「為什麼是我」換成「好，又一次練習」。</li><li>刻意每週挑一件有點難、會不舒服的事做完。例如主動聯絡一個你不敢聯絡的人、發一篇你覺得還不夠完美的貼文。</li></ul><h4 class="h4">03｜期望太高的人，韌性會很低</h4><div class="tipline">“People with very high expectations have very low resilience. Unfortunately, resilience matters in success.”</div><p><b>白話：</b> 期望很高的人，韌性通常很低。偏偏成功最需要的就是韌性。</p><p><b>出處：</b> 同上，2024 年史丹佛對談</p><p><b>背景：</b> 他說自己最大的優勢之一，就是期望很低。期望低，碰到挫折比較不會崩；不崩，就能繼續做下去。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>把目標拆成兩種：「結果目標」（例如粉絲破萬）和「行動目標」（例如每週發 3 篇）。</li><li>對結果保持低期望，對行動保持高標準。你能控制的只有後者。</li></ul><h4 class="h4">04｜絕不空手走一趟</h4><div class="tipline">“I never left the station empty-handed. I never came back empty-handed. I was very efficient.”</div><p><b>白話：</b> 我從不空手離開工作區，也從不空手回去。我很有效率。</p><p><b>出處：</b> 2024 年，史丹佛商學院訪談（談他在 Denny’s 打工的經驗）</p><p><b>背景：</b> 黃仁勳 15 歲開始在 Denny’s 打工，做過洗碗工、清潔工、服務生。他說自己當時把洗碗這件事做到最好：事先規劃、把工具擺好、每一趟都順手帶東西。後來他把這套工作習慣帶進了 NVIDIA。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>檢查你每天重複最多的 3 個動作（回訊息、剪片、寫文案…），問自己：「這一趟，我能不能順手多帶一件事？」</li><li>例如：寫完一篇 IG 文案，順手改成 Threads 版本；剪完一支影片，順手截一張封面備用。</li></ul><h4 class="h4">05｜沒有任何工作低於我</h4><div class="tipline">“You can’t show me a task that is beneath me.”</div><p><b>白話：</b> 你找不到一件我覺得太低下、不屑做的工作。</p><p><b>出處：</b> 史丹佛商學院訪談，後來在 X 上被大量轉傳</p><p><b>背景：</b> 他提到自己掃過的廁所，比在場很多人加起來都多。他到現在還是會親自處理細節，因為他覺得沒有「不值得做」的小事。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>做自媒體最容易卡住的，往往是那些「很瑣碎」的事：整理素材、回留言、排程。</li><li>把這些事當成基本功，每天固定一個時段處理完，別讓它們變成拖延的藉口。</li></ul><h4 class="h4">06｜這能有多難？</h4><div class="tipline">“They don’t know how hard it is. And they only ask themselves: How hard can it be? To this day, I trick my brain into thinking: How hard can it be?”</div><p><b>白話：</b> 創業家不知道事情有多難，只會問自己：「這能有多難？」到今天，我還是在騙我的大腦這樣想。</p><p><b>出處：</b> 2023 年 10 月，Acquired Podcast 訪談</p><p><b>背景：</b> 主持人問他：如果回到 30 歲，會創什麼公司？他回答：「我不會創業。」他說打造 NVIDIA 比預期難上百萬倍，要是早知道會有這麼多痛苦、丟臉和挫折，他不會開始。2026 年上《How I Built This》節目時，他又講了一次類似的話。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>碰到一件難到不想開始的事，先別評估它有多難，只問：「最小的第一步是什麼？」</li><li>然後給自己 15 分鐘，只做那一步。動起來之後，恐懼通常會變小。</li></ul><h4 class="h4">07｜有謙卑承認失敗、開口求助</h4><div class="tipline">“Have the humility to confront failure, admit a mistake, and ask for help.”</div><p><b>白話：</b> 要有面對失敗、承認錯誤、開口求助的謙卑。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> NVIDIA 早期拿到 SEGA 遊戲機的晶片合約，後來發現技術路線選錯了。做完合約，產品會落後；不做完，公司會沒錢倒閉。黃仁勳選擇直接去找 SEGA 的社長，坦承錯誤，請對方另找合作夥伴，同時還是付清款項。SEGA 答應了，NVIDIA 多撐了半年，才有機會做出翻身的產品。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>搞砸一件事的時候，第一時間做三件事：說清楚發生什麼事 → 承認自己的責任 → 提出你需要的幫助。</li><li>越早講，損失越小。拖越久，別人越難幫你。</li></ul><h4 class="h4">08｜策略性撤退，是成功的核心</h4><div class="tipline">“Strategic retreat, sacrifice, deciding what to give up is at the core, the very core, of success.”</div><p><b>白話：</b> 策略性撤退、犧牲、決定要放棄什麼，是成功最核心的部分。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> 他在同一場演講提到，NVIDIA 曾經主動退出一個發展得不錯的市場，把資源集中到後來證明更有潛力的方向。最聰明、最成功的人往往最難撤退，因為他們習慣贏。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>列出你手上所有在做的事，問自己：「如果只能留下一半，我會砍掉哪些？」</li><li>撐不下去，有時候是因為同時扛太多。放掉一件事，另一件才有力氣做好。</li></ul><h4 class="h4">09｜把挫折當成新機會</h4><div class="tipline">“I hope you will see setbacks as new opportunities. Your pain and suffering will strengthen your character, your resilience and agility – and they are the ultimate superpowers.”</div><p><b>白話：</b> 希望你把挫折看成新的機會。痛苦和磨難會強化你的品格、韌性和應變力，那些就是最強的超能力。</p><p><b>出處：</b> 2024 年 6 月，加州理工學院（Caltech）畢業典禮演講</p><p><b>背景：</b> 他在這場演講回顧 NVIDIA 一次又一次被擠出既有市場的經歷。每次被擠出去，就逼著公司去找還沒有人做的新市場。他說：「沒有客戶的地方，也沒有競爭者。」</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>每次碰到挫折，寫下兩行：「這次失去了什麼？」「這次逼我看見了什麼新方向？」</li><li>例如：一支影片沒流量，失去的是時間；逼你看見的，可能是觀眾真正想看的主題。</li></ul><h4 class="h4">10｜跑，不要用走的</h4><div class="tipline">“Run, don’t walk. Either you’re running for food, or you are running from becoming food. And oftentimes, you can’t tell which. Either way, run.”</div><p><b>白話：</b> 用跑的，不要用走的。你不是在追食物，就是在逃離變成別人的食物。很多時候你分不清楚是哪一種。不管哪一種，都要跑。</p><p><b>出處：</b> 2023 年 5 月，台灣大學畢業典禮演講</p><p><b>背景：</b> 這是整場演講的收尾。他當時談的是 AI 浪潮：每個產業都會被改變，動作快的人會抓到機會，慢的人會被淘汰。</p><p><b>你可以怎麼用：</b></p><ul class="bul"><li>累的時候可以休息，但休息完要立刻回到賽道上。</li><li>AI 工具每個月都在更新。每週固定花 30 分鐘試一個新功能，你就會一直站在前面。</li></ul></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">Part 2</span><h2><span class="nw">撐不住那天晚上：</span><span class="nw">三步驟 SOP</span></h2><p>這是輪播貼文第 7 頁的完整版。累到不想動的時候，照著做就好。</p><h4 class="h4">Step 1｜把問題切小（10 分鐘）</h4><p>別想整座山。拿一張紙，寫下：</p><ol class="steps"><li>現在讓我最累的事是什麼？（只寫一件）</li><li>這件事的最終目標是什麼？</li><li>明天早上，我能推進的最小一步是什麼？</li></ol><p>第 3 題的答案要小到「15 分鐘內做得完」。如果做不完，再切小一點。</p><h4 class="h4">Step 2｜回到底層邏輯（5 分鐘）</h4><p>問自己一個問題：<b>「當初決定做這件事的理由，現在還成立嗎？」</b></p><ul class="bul"><li><b>還成立</b> → 方向不用改，你只是累了。去睡覺。</li><li><b>不成立了</b> → 這是調整方向的訊號。明天精神好的時候，再認真重新評估。</li></ul><p>累的時候，大腦會放大所有負面的感覺。重大決定，留到睡飽之後再做。</p><h4 class="h4">Step 3｜允許自己累（一個晚上）</h4><ul class="bul"><li>關掉工作通知</li><li>不要滑別人的成功故事</li><li>睡一晚，明天照走</li></ul><p>疲憊是正常的回饋。黃仁勳到現在還說，經營 NVIDIA 每天都很辛苦。</p><div class="tipline">💬 如果這種累持續了好幾週，已經影響睡眠、食慾或心情，請找信任的人聊聊，或尋求專業協助。撐住，也包括知道什麼時候該讓別人幫你。</div></section>
+<section class="sec" id="s3"><span class="sec-tag">Part 2</span><h2><span class="nw">撐不住那天晚上：</span><span class="nw">三步驟 SOP</span></h2><p>這是輪播貼文第 7 頁的完整版。累到不想動的時候，照著做就好。</p><h4 class="h4">Step 1｜把問題切小（10 分鐘）</h4><p>別想整座山。拿一張紙，寫下：</p><ol class="steps"><li>現在讓我最累的事是什麼？（只寫一件）</li><li>這件事的最終目標是什麼？</li><li>明天早上，我能推進的最小一步是什麼？</li></ol><p>第 3 題的答案要小到「15 分鐘內做得完」。如果做不完，再切小一點。</p><h4 class="h4">Step 2｜回到底層邏輯（5 分鐘）</h4><p>問自己一個問題：<b>「當初決定做這件事的理由，現在還成立嗎？」</b></p><ul class="bul"><li><b>還成立</b> → 方向不用改，你只是累了。去睡覺。</li><li><b>不成立了</b> → 這是調整方向的訊號。明天精神好的時候，再認真重新評估。</li></ul><p>累的時候，大腦會放大所有負面的感覺。重大決定，留到睡飽之後再做。</p><h4 class="h4">Step 3｜允許自己累（一個晚上）</h4><ul class="bul"><li>關掉工作通知</li><li>不要滑別人的成功故事</li><li>睡一晚，明天照走</li></ul><p>疲憊是正常的回饋。黃仁勳到現在還說，經營 NVIDIA 每天都很辛苦。</p><div class="tipline">💬 如果這種累持續了好幾週，已經影響睡眠、食慾或心情，請找信任的人聊聊，或尋求專業協助。撐住，也包括知道什麼時候該讓別人幫你。</div></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">Part 3</span><h2><span class="nw">用 AI 陪你撐過低潮：</span><span class="nw">5 個工具＋可直接複製的 Prompt</span></h2><p>AI 沒辦法替你努力，但它很擅長幫你<b>理清思緒、拆解問題、查證資訊</b>。下面整理 5 個我自己常用的工具，每個都附上連結、用法和可以直接複製的 Prompt。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">工具總覽</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最適合用來</th><th>有免費版</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="最適合用來：">語音聊天、整理情緒、日常對話</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Claude</td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="最適合用來：">拆解複雜問題、深度思考、寫長文</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="最適合用來：">摘要 YouTube 影片、整合 Google 服務</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Perplexity</td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="最適合用來：">查資料、查證名言出處（附來源）</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">NotebookLM</td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="最適合用來：">把演講、文章變成你的專屬學習筆記</td><td data-label="有免費版：">✅</td></tr></tbody></table></div></div></details><details class="ch"><summary><span class="ch-n">工具 1</span><span class="ch-t">ChatGPT：累到不想打字時，用語音跟它聊</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>連結：</b> <a href="https://chatgpt.xn--com(-tg6hs72b/" target="_blank" rel="noopener">https://chatgpt.com（手機</a> App：App Store / Google Play 搜尋「ChatGPT」）</p><p><b>適合場景：</b> 腦袋很亂、很累、不想打字的晚上</p><p><b>使用方式：</b></p><ol class="steps"><li>打開 ChatGPT 手機 App</li><li>點輸入框右邊的語音按鈕，進入語音對話模式</li><li>直接講出你現在的狀態，像在跟朋友講話一樣</li><li>聊完之後，請它幫你整理成重點</li></ol><p><b>可直接複製的 Prompt：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我現在很累，有點想放棄手上的事。
+<section class="sec" id="s4"><span class="sec-tag">Part 3</span><h2><span class="nw">用 AI 陪你撐過低潮：</span><span class="nw">5 個工具＋可直接複製的 Prompt</span></h2><p>AI 沒辦法替你努力，但它很擅長幫你<b>理清思緒、拆解問題、查證資訊</b>。下面整理 5 個我自己常用的工具，每個都附上連結、用法和可以直接複製的 Prompt。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">工具總覽</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最適合用來</th><th>有免費版</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="最適合用來：">語音聊天、整理情緒、日常對話</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Claude</td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="最適合用來：">拆解複雜問題、深度思考、寫長文</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="最適合用來：">摘要 YouTube 影片、整合 Google 服務</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">Perplexity</td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="最適合用來：">查資料、查證名言出處（附來源）</td><td data-label="有免費版：">✅</td></tr><tr><td data-label="工具：">NotebookLM</td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="最適合用來：">把演講、文章變成你的專屬學習筆記</td><td data-label="有免費版：">✅</td></tr></tbody></table></div></div></details><details class="ch"><summary><span class="ch-n">工具 1</span><span class="ch-t">ChatGPT：累到不想打字時，用語音跟它聊</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>連結：</b> <a href="https://chatgpt.xn--com(-tg6hs72b/" target="_blank" rel="noopener">https://chatgpt.com（手機</a> App：App Store / Google Play 搜尋「ChatGPT」）</p><p><b>適合場景：</b> 腦袋很亂、很累、不想打字的晚上</p><p><b>使用方式：</b></p><ol class="steps"><li>打開 ChatGPT 手機 App</li><li>點輸入框右邊的語音按鈕，進入語音對話模式</li><li>直接講出你現在的狀態，像在跟朋友講話一樣</li><li>聊完之後，請它幫你整理成重點</li></ol><p><b>可直接複製的 Prompt：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我現在很累，有點想放棄手上的事。
 請你扮演一個冷靜、直接的教練，用問問題的方式幫我釐清狀況。
 一次只問我一個問題，等我回答後再問下一個。
 問完 5 個問題後，幫我整理：
@@ -367,62 +365,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 如果黃仁勳遇到這件事，根據他在這些來源中分享過的經驗和原則，他可能會怎麼思考？
 請引用具體的段落來支持你的回答。</pre></div></div></details><details class="ch"><summary><span class="ch-n">7</span><span class="ch-t">加碼：不同狀況，該用哪個 AI？</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你的狀況</th><th>推薦工具</th><th>原因</th></tr></thead><tbody><tr><td data-label="你的狀況：">很累，只想講出來</td><td data-label="推薦工具：">ChatGPT 語音模式</td><td data-label="原因：">不用打字，像跟人聊天</td></tr><tr><td data-label="你的狀況：">事情太複雜，理不出頭緒</td><td data-label="推薦工具：">Claude</td><td data-label="原因：">拆解和推理特別細</td></tr><tr><td data-label="你的狀況：">想快速吸收一支長影片</td><td data-label="推薦工具：">Gemini</td><td data-label="原因：">能直接讀 YouTube 連結</td></tr><tr><td data-label="你的狀況：">要引用資料，怕出錯</td><td data-label="推薦工具：">Perplexity</td><td data-label="原因：">每個答案都附來源</td></tr><tr><td data-label="你的狀況：">想長期研究一個主題</td><td data-label="推薦工具：">NotebookLM</td><td data-label="原因：">只根據你給的資料回答，不會亂編</td></tr></tbody></table></div></div></details></div></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">Part 4</span><h2>7 天韌性練習表</h2><p>把這張表複製到你的 Notion，每天打勾。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>天數</th><th>練習內容</th><th>對應語錄</th><th>完成</th></tr></thead><tbody><tr><td data-label="天數：">Day 1</td><td data-label="練習內容：">寫下最累的那件事，以及它正在練你哪一種能力</td><td data-label="對應語錄：">01</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 2</td><td data-label="練習內容：">把一個目標拆成「結果目標」和「行動目標」</td><td data-label="對應語錄：">03</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 3</td><td data-label="練習內容：">找出一個重複動作，設計「順手多帶一件事」</td><td data-label="對應語錄：">04</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 4</td><td data-label="練習內容：">挑一件你一直不敢開始的事，只做 15 分鐘</td><td data-label="對應語錄：">06</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 5</td><td data-label="練習內容：">列出手上所有在做的事，砍掉一件</td><td data-label="對應語錄：">08</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 6</td><td data-label="練習內容：">回顧最近一次挫折，寫下它逼你看見的新方向</td><td data-label="對應語錄：">09</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 7</td><td data-label="練習內容：">用 Part 3 任選一個 AI 工具，跑一次 Prompt</td><td data-label="對應語錄：">—</td><td data-label="完成：">☐</td></tr></tbody></table></div></section>
+<section class="sec" id="s5"><span class="sec-tag">Part 4</span><h2>7 天韌性練習表</h2><p>把這張表複製到你的 Notion，每天打勾。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>天數</th><th>練習內容</th><th>對應語錄</th><th>完成</th></tr></thead><tbody><tr><td data-label="天數：">Day 1</td><td data-label="練習內容：">寫下最累的那件事，以及它正在練你哪一種能力</td><td data-label="對應語錄：">01</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 2</td><td data-label="練習內容：">把一個目標拆成「結果目標」和「行動目標」</td><td data-label="對應語錄：">03</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 3</td><td data-label="練習內容：">找出一個重複動作，設計「順手多帶一件事」</td><td data-label="對應語錄：">04</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 4</td><td data-label="練習內容：">挑一件你一直不敢開始的事，只做 15 分鐘</td><td data-label="對應語錄：">06</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 5</td><td data-label="練習內容：">列出手上所有在做的事，砍掉一件</td><td data-label="對應語錄：">08</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 6</td><td data-label="練習內容：">回顧最近一次挫折，寫下它逼你看見的新方向</td><td data-label="對應語錄：">09</td><td data-label="完成：">☐</td></tr><tr><td data-label="天數：">Day 7</td><td data-label="練習內容：">用 Part 3 任選一個 AI 工具，跑一次 Prompt</td><td data-label="對應語錄：">—</td><td data-label="完成：">☐</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s6"><h2>出處總表</h2><p>想看原始資料，可以從這裡找：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>語錄</th><th>場合</th><th>參考連結</th></tr></thead><tbody><tr><td data-label="語錄：">01、02、03</td><td data-label="場合：">2024 史丹佛 SIEPR 對談</td><td data-label="參考連結："><a href="https://www.cnbc.com/2024/03/15/nvidia-ceo-huang-at-stanford-pain-and-suffering-breeds-success.html" target="_blank" rel="noopener">CNBC 報導</a></td></tr><tr><td data-label="語錄：">04</td><td data-label="場合：">2024 史丹佛商學院訪談</td><td data-label="參考連結："><a href="https://fortune.com/2024/03/12/billionaire-nvidia-ceo-first-job-dennys" target="_blank" rel="noopener">Fortune 報導</a></td></tr><tr><td data-label="語錄：">05</td><td data-label="場合：">史丹佛商學院訪談</td><td data-label="參考連結："><a href="https://fortune.com/article/how-nvidias-billionaire-ceo-went-from-dennys-dishwasher-to-leading-a-company-with-a-2-9-trillion-market-cap" target="_blank" rel="noopener">Fortune 報導</a></td></tr><tr><td data-label="語錄：">06</td><td data-label="場合：">2023 Acquired Podcast</td><td data-label="參考連結："><a href="https://www.tomshardware.com/news/nvidia-wouldnt-exist-if-ceo-could-turn-the-clock-back-30-years" target="_blank" rel="noopener">Tom’s Hardware 報導</a></td></tr><tr><td data-label="語錄：">06（補充）</td><td data-label="場合：">2026 How I Built This</td><td data-label="參考連結："><a href="https://www.entrepreneur.com/business-news/nvidia-ceo-says-he-absolutely-wouldnt-start-the-company-again" target="_blank" rel="noopener">Entrepreneur 報導</a></td></tr><tr><td data-label="語錄：">07、08、10</td><td data-label="場合：">2023 台大畢業典禮</td><td data-label="參考連結："><a href="https://blogs.nvidia.com/blog/huang-ntu-commencement/" target="_blank" rel="noopener">NVIDIA 官方部落格</a></td></tr><tr><td data-label="語錄：">09</td><td data-label="場合：">2024 加州理工畢業典禮</td><td data-label="參考連結："><a href="https://blogs.nvidia.com/blog/jensen-huang-caltech-commencement-address" target="_blank" rel="noopener">NVIDIA 官方部落格</a></td></tr></tbody></table></div><div class="tipline">中文翻譯為傑森所長意譯，以英文原文為準。</div></section>
+<section class="sec" id="s6"><h2>出處總表</h2><p>想看原始資料，可以從這裡找：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>語錄</th><th>場合</th><th>參考連結</th></tr></thead><tbody><tr><td data-label="語錄：">01、02、03</td><td data-label="場合：">2024 史丹佛 SIEPR 對談</td><td data-label="參考連結："><a href="https://www.cnbc.com/2024/03/15/nvidia-ceo-huang-at-stanford-pain-and-suffering-breeds-success.html" target="_blank" rel="noopener">CNBC 報導</a></td></tr><tr><td data-label="語錄：">04</td><td data-label="場合：">2024 史丹佛商學院訪談</td><td data-label="參考連結："><a href="https://fortune.com/2024/03/12/billionaire-nvidia-ceo-first-job-dennys" target="_blank" rel="noopener">Fortune 報導</a></td></tr><tr><td data-label="語錄：">05</td><td data-label="場合：">史丹佛商學院訪談</td><td data-label="參考連結："><a href="https://fortune.com/article/how-nvidias-billionaire-ceo-went-from-dennys-dishwasher-to-leading-a-company-with-a-2-9-trillion-market-cap" target="_blank" rel="noopener">Fortune 報導</a></td></tr><tr><td data-label="語錄：">06</td><td data-label="場合：">2023 Acquired Podcast</td><td data-label="參考連結："><a href="https://www.tomshardware.com/news/nvidia-wouldnt-exist-if-ceo-could-turn-the-clock-back-30-years" target="_blank" rel="noopener">Tom’s Hardware 報導</a></td></tr><tr><td data-label="語錄：">06（補充）</td><td data-label="場合：">2026 How I Built This</td><td data-label="參考連結："><a href="https://www.entrepreneur.com/business-news/nvidia-ceo-says-he-absolutely-wouldnt-start-the-company-again" target="_blank" rel="noopener">Entrepreneur 報導</a></td></tr><tr><td data-label="語錄：">07、08、10</td><td data-label="場合：">2023 台大畢業典禮</td><td data-label="參考連結："><a href="https://blogs.nvidia.com/blog/huang-ntu-commencement/" target="_blank" rel="noopener">NVIDIA 官方部落格</a></td></tr><tr><td data-label="語錄：">09</td><td data-label="場合：">2024 加州理工畢業典禮</td><td data-label="參考連結："><a href="https://blogs.nvidia.com/blog/jensen-huang-caltech-commencement-address" target="_blank" rel="noopener">NVIDIA 官方部落格</a></td></tr></tbody></table></div><div class="tipline">中文翻譯為傑森所長意譯，以英文原文為準。</div></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

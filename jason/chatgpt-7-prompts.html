@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>提示詞會用了<br><span class="g">接著把它串成產線</span></h4>
-    <p>選題、寫稿、做圖到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHATGPT · 7組提示詞完整手冊</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>高手都會用的<br><span class="g">7個ChatGPT提示詞</span></h1>
     <div class="h-sub"><span class="nw">複製、</span><span class="nw">填空、</span><span class="nw">貼上，</span><span class="nw">今天就能用</span></div>
     <p class="hero-sub">IG 貼文的完整版。7組提示詞各附使用時機、填空範例、進階追問，還有每一組適合搭哪個 AI 工具。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>7</b>組提示詞完整解析<i>↓</i></a></li>
-        <li><a href="#s4"><b>3</b>套組合技<i>↓</i></a></li>
-        <li><a href="#s6">送出前<b>5</b>項檢查<i>↓</i></a></li>
+        <li><a href="#s3"><b>7</b>組提示詞完整解析<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4"><b>3</b>套組合技<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">送出前<b>5</b>項檢查<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2><span class="nw">使用前先看：</span><span class="nw">3 分鐘上手</span></h2><h3 class="sub-h">1. 【】裡的東西，換成你自己的</h3><p>每組提示詞裡的【主題】【任務】【貼上內容】都是變數。把整個【】連同括號換掉，填得越具體，答案越好用。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>填法</th><th>範例</th><th>結果</th></tr></thead><tbody><tr><td data-label="填法：">太模糊</td><td data-label="範例：">【主題】＝行銷</td><td data-label="結果：">答案像教科書，看完不知道要做什麼</td></tr><tr><td data-label="填法：">剛剛好</td><td data-label="範例：">【主題】＝小型個人品牌的 IG 內容行銷</td><td data-label="結果：">答案開始貼近你的狀況</td></tr><tr><td data-label="填法：">最好用</td><td data-label="範例：">【主題】＝粉絲 2,000 人以下、做知識型內容的 IG 帳號如何提升收藏率</td><td data-label="結果：">答案可以直接拿去執行</td></tr></tbody></table></div><h3 class="sub-h">2. 萬用提示詞公式</h3><p>7 組提示詞都照著同一個骨架寫。學會這個骨架，你以後可以自己寫出任何提示詞：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>元素</th><th>作用</th><th>範例</th></tr></thead><tbody><tr><td data-label="元素："><b>角色</b></td><td data-label="作用：">讓 AI 用對的專業角度回答</td><td data-label="範例：">你是資深 IG 經營顧問</td></tr><tr><td data-label="元素："><b>背景</b></td><td data-label="作用：">告訴 AI 你的狀況</td><td data-label="範例：">我的帳號做 AI 教學，粉絲 1,500 人</td></tr><tr><td data-label="元素："><b>任務</b></td><td data-label="作用：">明確說要它做什麼</td><td data-label="範例：">幫我規劃下個月 12 篇貼文主題</td></tr><tr><td data-label="元素："><b>格式</b></td><td data-label="作用：">指定輸出的長相</td><td data-label="範例：">用表格列出，含主題、類型、預期目的</td></tr><tr><td data-label="元素："><b>限制</b></td><td data-label="作用：">劃出邊界，避免亂寫</td><td data-label="範例：">不要推薦需要真人出鏡的主題</td></tr></tbody></table></div><h3 class="sub-h">3. 第一個答案只是起點</h3><p>AI 的第一版答案通常只有 60 分。每組提示詞後面都附了「進階追問」，追問 1～2 次，品質會拉到 85 分以上。</p></section>
+<section class="sec" id="s1"><h2><span class="nw">使用前先看：</span><span class="nw">3 分鐘上手</span></h2><h3 class="sub-h">1. 【】裡的東西，換成你自己的</h3><p>每組提示詞裡的【主題】【任務】【貼上內容】都是變數。把整個【】連同括號換掉，填得越具體，答案越好用。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>填法</th><th>範例</th><th>結果</th></tr></thead><tbody><tr><td data-label="填法：">太模糊</td><td data-label="範例：">【主題】＝行銷</td><td data-label="結果：">答案像教科書，看完不知道要做什麼</td></tr><tr><td data-label="填法：">剛剛好</td><td data-label="範例：">【主題】＝小型個人品牌的 IG 內容行銷</td><td data-label="結果：">答案開始貼近你的狀況</td></tr><tr><td data-label="填法：">最好用</td><td data-label="範例：">【主題】＝粉絲 2,000 人以下、做知識型內容的 IG 帳號如何提升收藏率</td><td data-label="結果：">答案可以直接拿去執行</td></tr></tbody></table></div><h3 class="sub-h">2. 萬用提示詞公式</h3><p>7 組提示詞都照著同一個骨架寫。學會這個骨架，你以後可以自己寫出任何提示詞：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>元素</th><th>作用</th><th>範例</th></tr></thead><tbody><tr><td data-label="元素："><b>角色</b></td><td data-label="作用：">讓 AI 用對的專業角度回答</td><td data-label="範例：">你是資深 IG 經營顧問</td></tr><tr><td data-label="元素："><b>背景</b></td><td data-label="作用：">告訴 AI 你的狀況</td><td data-label="範例：">我的帳號做 AI 教學，粉絲 1,500 人</td></tr><tr><td data-label="元素："><b>任務</b></td><td data-label="作用：">明確說要它做什麼</td><td data-label="範例：">幫我規劃下個月 12 篇貼文主題</td></tr><tr><td data-label="元素："><b>格式</b></td><td data-label="作用：">指定輸出的長相</td><td data-label="範例：">用表格列出，含主題、類型、預期目的</td></tr><tr><td data-label="元素："><b>限制</b></td><td data-label="作用：">劃出邊界，避免亂寫</td><td data-label="範例：">不要推薦需要真人出鏡的主題</td></tr></tbody></table></div><h3 class="sub-h">3. 第一個答案只是起點</h3><p>AI 的第一版答案通常只有 60 分。每組提示詞後面都附了「進階追問」，追問 1～2 次，品質會拉到 85 分以上。</p></section>
 
-<section class="sec fade" id="s2"><h2>AI 工具速查表</h2><p>這 7 組提示詞在 ChatGPT 以外的 AI 也能用。不同工具各有擅長的地方，挑對工具，同一句提示詞效果差很多。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最擅長</th><th>適合搭配的提示詞</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="最擅長：">全能型、語音對話、聯網搜尋、自訂 GPT</td><td data-label="適合搭配的提示詞：">全部 7 組</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="最擅長：">長文件閱讀、寫作語氣自然、深度分析</td><td data-label="適合搭配的提示詞：">01、02、03</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="最擅長：">與 Google 服務整合、可處理 YouTube 影片</td><td data-label="適合搭配的提示詞：">02、04、05</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="最擅長：">即時搜尋、每句話附來源</td><td data-label="適合搭配的提示詞：">01、05</td></tr><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">notebooklm.google.com</a></td><td data-label="最擅長：">只根據你上傳的資料回答，附原文出處</td><td data-label="適合搭配的提示詞：">02、06</td></tr></tbody></table></div><h3 class="sub-h">各工具的基本用法</h3><p><b>ChatGPT</b></p><ol class="steps"><li>到 chatgpt.com 註冊或登入（免費版即可開始）</li><li>在對話框貼上提示詞，送出</li><li>需要最新資訊時，開啟搜尋功能</li><li>常用的提示詞可以存成「自訂 GPT」或放進「專案」，下次直接開來用</li><li>手機版可以用語音模式，通勤時也能對話</li></ol><p><b>Claude</b></p><ol class="steps"><li>到 claude.ai 註冊或登入</li><li>點對話框旁的迴紋針可以上傳 PDF、Word、圖片</li><li>長文件（報告、逐字稿、合約）直接丟給 Claude 讀，比貼上文字更完整</li><li>建立「Project」，把你的品牌資料、過去文章放進去，之後每次對話它都會參考</li></ol><p><b>Gemini</b></p><ol class="steps"><li>到 gemini.google.com，用 Google 帳號登入</li><li>貼上 YouTube 影片連結，可以請它摘要影片內容</li><li>常用的設定可以做成「Gem」，等於你的專屬助理</li><li>能和 Gmail、Google 雲端硬碟等服務搭配使用</li></ol><p><b>Perplexity</b></p><ol class="steps"><li>到 perplexity.ai，不登入也能先用</li><li>適合查「最近發生什麼」「現在的數據是多少」這類問題</li><li>每個答案下方都有來源連結，可以點進去查證</li></ol><p><b>NotebookLM</b></p><ol class="steps"><li>到 notebooklm.google.com，用 Google 帳號登入</li><li>建立筆記本，上傳 PDF、網址、YouTube、Google 文件</li><li>它只會根據你給的資料回答，並標出原文位置，適合讀書、研究、整理課程筆記</li></ol></section>
+<section class="sec" id="s2"><h2>AI 工具速查表</h2><p>這 7 組提示詞在 ChatGPT 以外的 AI 也能用。不同工具各有擅長的地方，挑對工具，同一句提示詞效果差很多。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最擅長</th><th>適合搭配的提示詞</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="最擅長：">全能型、語音對話、聯網搜尋、自訂 GPT</td><td data-label="適合搭配的提示詞：">全部 7 組</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="最擅長：">長文件閱讀、寫作語氣自然、深度分析</td><td data-label="適合搭配的提示詞：">01、02、03</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="最擅長：">與 Google 服務整合、可處理 YouTube 影片</td><td data-label="適合搭配的提示詞：">02、04、05</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="最擅長：">即時搜尋、每句話附來源</td><td data-label="適合搭配的提示詞：">01、05</td></tr><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">notebooklm.google.com</a></td><td data-label="最擅長：">只根據你上傳的資料回答，附原文出處</td><td data-label="適合搭配的提示詞：">02、06</td></tr></tbody></table></div><h3 class="sub-h">各工具的基本用法</h3><p><b>ChatGPT</b></p><ol class="steps"><li>到 chatgpt.com 註冊或登入（免費版即可開始）</li><li>在對話框貼上提示詞，送出</li><li>需要最新資訊時，開啟搜尋功能</li><li>常用的提示詞可以存成「自訂 GPT」或放進「專案」，下次直接開來用</li><li>手機版可以用語音模式，通勤時也能對話</li></ol><p><b>Claude</b></p><ol class="steps"><li>到 claude.ai 註冊或登入</li><li>點對話框旁的迴紋針可以上傳 PDF、Word、圖片</li><li>長文件（報告、逐字稿、合約）直接丟給 Claude 讀，比貼上文字更完整</li><li>建立「Project」，把你的品牌資料、過去文章放進去，之後每次對話它都會參考</li></ol><p><b>Gemini</b></p><ol class="steps"><li>到 gemini.google.com，用 Google 帳號登入</li><li>貼上 YouTube 影片連結，可以請它摘要影片內容</li><li>常用的設定可以做成「Gem」，等於你的專屬助理</li><li>能和 Gmail、Google 雲端硬碟等服務搭配使用</li></ol><p><b>Perplexity</b></p><ol class="steps"><li>到 perplexity.ai，不登入也能先用</li><li>適合查「最近發生什麼」「現在的數據是多少」這類問題</li><li>每個答案下方都有來源連結，可以點進去查證</li></ol><p><b>NotebookLM</b></p><ol class="steps"><li>到 notebooklm.google.com，用 Google 帳號登入</li><li>建立筆記本，上傳 PDF、網址、YouTube、Google 文件</li><li>它只會根據你給的資料回答，並標出原文位置，適合讀書、研究、整理課程筆記</li></ol></section>
 
-<section class="sec fade" id="s3"><h2>7 組提示詞完整解析</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">01</span><span class="ch-t">讓 ChatGPT 變成你的私人顧問</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>什麼時候用</b><br>要做決定但沒人可以問的時候。例如：要不要轉職、定價怎麼訂、帳號卡關怎麼突破、要不要接某個案子。</p><p><b>提示詞</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>假設你是在【領域】深耕超過 10 年的資深顧問，我現在遇到的狀況是【問題描述】。
+<section class="sec" id="s3"><h2>7 組提示詞完整解析</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">01</span><span class="ch-t">讓 ChatGPT 變成你的私人顧問</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>什麼時候用</b><br>要做決定但沒人可以問的時候。例如：要不要轉職、定價怎麼訂、帳號卡關怎麼突破、要不要接某個案子。</p><p><b>提示詞</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>假設你是在【領域】深耕超過 10 年的資深顧問，我現在遇到的狀況是【問題描述】。
 請先說明你判斷這件事的前提假設，再一步步拆解分析過程。
 最後給我 2–3 個可以馬上執行的方案，並寫出各自的優缺點。
 如果資訊不夠，先問我 3 個問題再回答。</pre></div><p><b>填空範例</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>假設你是在【IG 個人品牌經營】深耕超過 10 年的資深顧問，我現在遇到的狀況是【經營知識型 IG 帳號半年，粉絲 1,200 人，每篇觸及卡在 300 左右，希望 3 個月內開始接到第一個業配】。
@@ -350,64 +348,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 請寫出 10 個不同寫法的提示詞，每一個都要包含角色設定、背景資訊、具體任務和輸出格式。
 寫完後挑出效果最好的一版，說明它贏在哪裡。</pre></div><p><b>為什麼有效</b></p><ul class="bul"><li>10 個版本讓你看到同一個任務有多少種下指令的方式</li><li>「說明贏在哪裡」等於一堂提示詞寫作課，看久了你自己就會寫</li><li>產出的提示詞會符合前面的萬用公式，直接能用</li></ul><p><b>進階追問</b></p><ul class="bul"><li>「用你推薦的那一版，直接幫我執行一次。」</li><li>「把這一版改成適合放進自訂 GPT 的指令格式。」</li><li>「如果我改用 Claude，這個提示詞要怎麼調整？」</li></ul><p><b>推薦工具</b></p><ul class="bul"><li>選出最好的一版後，存起來重複使用：<ul class="bul"><li>ChatGPT → 做成「自訂 GPT」</li><li>Claude → 放進「Project」的指令</li><li>Gemini → 做成「Gem」</li></ul></li></ul></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2><span class="nw">組合技：</span><span class="nw">把提示詞串成工作流</span></h2><p>單一提示詞解決單一問題。串起來，就是一套可以重複跑的流程。</p><h3 class="sub-h">組合一｜快速學會新技能</h3><p><b>05 → 06 → 02</b></p><ol class="steps"><li>用 <b>05</b> 抓出核心 20% 知識</li><li>用 <b>06</b> 讓 AI 考你，找出弱點</li><li>把整段對話貼回去，用 <b>02</b> 整理成一份筆記存進 Notion</li></ol><h3 class="sub-h">組合二｜從零產出一篇貼文</h3><p><b>04 → 03 → 07</b></p><ol class="steps"><li>用 <b>04</b> 發想 10 個主題，選分數最高的</li><li>自己寫初稿，或請 AI 先寫，再用 <b>03</b> 修稿</li><li>流程跑順之後，用 <b>07</b> 把整個流程寫成一個固定提示詞，下次直接套</li></ol><h3 class="sub-h">組合三｜做一個有根據的決定</h3><p><b>02 → 01</b></p><ol class="steps"><li>先用 <b>02</b> 把相關資料、報告、文章摘要出重點</li><li>把摘要貼進 <b>01</b>，請顧問根據這些資料給你方案</li></ol></section>
+<section class="sec" id="s4"><h2><span class="nw">組合技：</span><span class="nw">把提示詞串成工作流</span></h2><p>單一提示詞解決單一問題。串起來，就是一套可以重複跑的流程。</p><h3 class="sub-h">組合一｜快速學會新技能</h3><p><b>05 → 06 → 02</b></p><ol class="steps"><li>用 <b>05</b> 抓出核心 20% 知識</li><li>用 <b>06</b> 讓 AI 考你，找出弱點</li><li>把整段對話貼回去，用 <b>02</b> 整理成一份筆記存進 Notion</li></ol><h3 class="sub-h">組合二｜從零產出一篇貼文</h3><p><b>04 → 03 → 07</b></p><ol class="steps"><li>用 <b>04</b> 發想 10 個主題，選分數最高的</li><li>自己寫初稿，或請 AI 先寫，再用 <b>03</b> 修稿</li><li>流程跑順之後，用 <b>07</b> 把整個流程寫成一個固定提示詞，下次直接套</li></ol><h3 class="sub-h">組合三｜做一個有根據的決定</h3><p><b>02 → 01</b></p><ol class="steps"><li>先用 <b>02</b> 把相關資料、報告、文章摘要出重點</li><li>把摘要貼進 <b>01</b>，請顧問根據這些資料給你方案</li></ol></section>
 
-<section class="sec fade" id="s5"><h2>最常見的 5 個錯誤</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>錯誤</th><th>會發生什麼</th><th>改法</th></tr></thead><tbody><tr><td data-label="錯誤：">【】沒填或填太短</td><td data-label="會發生什麼：">答案空泛、像網路文章</td><td data-label="改法：">填入具體數字、對象、情境</td></tr><tr><td data-label="錯誤：">一個對話塞好幾個不相關任務</td><td data-label="會發生什麼：">AI 前後混淆，品質下降</td><td data-label="改法：">一個任務開一個新對話</td></tr><tr><td data-label="錯誤：">拿到第一個答案就結束</td><td data-label="會發生什麼：">只用到 AI 六成的能力</td><td data-label="改法：">至少追問一次</td></tr><tr><td data-label="錯誤：">完全相信 AI 給的數據</td><td data-label="會發生什麼：">可能拿到過時或編造的資訊</td><td data-label="改法：">重要數字用 Perplexity 查證來源</td></tr><tr><td data-label="錯誤：">每次都重打一樣的提示詞</td><td data-label="會發生什麼：">浪費時間</td><td data-label="改法：">存進 Notion、自訂 GPT、Project 或 Gem</td></tr></tbody></table></div></section>
+<section class="sec" id="s5"><h2>最常見的 5 個錯誤</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>錯誤</th><th>會發生什麼</th><th>改法</th></tr></thead><tbody><tr><td data-label="錯誤：">【】沒填或填太短</td><td data-label="會發生什麼：">答案空泛、像網路文章</td><td data-label="改法：">填入具體數字、對象、情境</td></tr><tr><td data-label="錯誤：">一個對話塞好幾個不相關任務</td><td data-label="會發生什麼：">AI 前後混淆，品質下降</td><td data-label="改法：">一個任務開一個新對話</td></tr><tr><td data-label="錯誤：">拿到第一個答案就結束</td><td data-label="會發生什麼：">只用到 AI 六成的能力</td><td data-label="改法：">至少追問一次</td></tr><tr><td data-label="錯誤：">完全相信 AI 給的數據</td><td data-label="會發生什麼：">可能拿到過時或編造的資訊</td><td data-label="改法：">重要數字用 Perplexity 查證來源</td></tr><tr><td data-label="錯誤：">每次都重打一樣的提示詞</td><td data-label="會發生什麼：">浪費時間</td><td data-label="改法：">存進 Notion、自訂 GPT、Project 或 Gem</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s6"><h2>提示詞自我檢查清單</h2><p>送出前花 10 秒檢查：</p><div class="cklist"><label class="ck"><input type="checkbox"><span>有給 AI 一個角色嗎？</span></label><label class="ck"><input type="checkbox"><span>有說明我的背景和狀況嗎？</span></label><label class="ck"><input type="checkbox"><span>任務有具體到「做完長什麼樣子」嗎？</span></label><label class="ck"><input type="checkbox"><span>有指定輸出格式（條列、表格、字數）嗎？</span></label><label class="ck"><input type="checkbox"><span>有劃出限制（不要什麼、只根據什麼）嗎？</span></label></div><p>五項都勾，答案品質通常會比隨手問好一大截。</p></section>
+<section class="sec" id="s6"><h2>提示詞自我檢查清單</h2><p>送出前花 10 秒檢查：</p><div class="cklist"><label class="ck"><input type="checkbox"><span>有給 AI 一個角色嗎？</span></label><label class="ck"><input type="checkbox"><span>有說明我的背景和狀況嗎？</span></label><label class="ck"><input type="checkbox"><span>任務有具體到「做完長什麼樣子」嗎？</span></label><label class="ck"><input type="checkbox"><span>有指定輸出格式（條列、表格、字數）嗎？</span></label><label class="ck"><input type="checkbox"><span>有劃出限制（不要什麼、只根據什麼）嗎？</span></label></div><p>五項都勾，答案品質通常會比隨手問好一大截。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

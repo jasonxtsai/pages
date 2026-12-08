@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>研究流程有了<br><span class="g">接著把內容也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">STOCK · 留言「股票」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>ChatGPT股票交易<br><span class="g">5組提示詞完整版</span></h1>
     <div class="h-sub"><span class="nw">選股、</span><span class="nw">技術面、</span><span class="nw">回測、</span><span class="nw">持股風險、</span><span class="nw">交易檢討</span></div>
     <p class="hero-sub">AI 是研究助理，不是明牌老師。5 組提示詞附工具設定、每日與每月的工作流和進階技巧，括號填一填就能用。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>5</b>組完整提示詞<i>↓</i></a></li>
-        <li><a href="#s4">串成完整工作流<i>↓</i></a></li>
-        <li><a href="#s6">風險提醒<i>↓</i></a></li>
+        <li><a href="#s3"><b>5</b>組完整提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">串成完整工作流<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">風險提醒<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2><span class="nw">使用前必讀：</span><span class="nw">3 個原則</span></h2><h3 class="sub-h">原則 1：AI 是研究助理，不是明牌老師</h3><p>AI 能幫你在 10 分鐘內整理完原本要花 2 小時的資料。它不能預測未來，也不對你的盈虧負責。最終的進出場決定，永遠是你自己做。</p><h3 class="sub-h">原則 2：給它資料，它才給你答案</h3><p>AI 的回答品質，取決於你餵給它的資料品質。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你給 AI 的東西</th><th>你會得到的結果</th></tr></thead><tbody><tr><td data-label="你給 AI 的東西：">只丟一個股票代號</td><td data-label="你會得到的結果：">泛泛而談的通用分析</td></tr><tr><td data-label="你給 AI 的東西：">代號 + K 線截圖 + 你的持倉</td><td data-label="你會得到的結果：">針對你狀況的具體建議</td></tr><tr><td data-label="你給 AI 的東西：">代號 + 歷史數據 CSV + 明確規則</td><td data-label="你會得到的結果：">有數字、可驗證的分析</td></tr></tbody></table></div><h3 class="sub-h">原則 3：所有數字都要再驗證一次</h3><p>AI 有時會給出看起來很合理、實際上是錯的價格或數據。拿到結果後，<b>價格、財報數字、日期</b>這三樣一定要回到看盤軟體或官方資料再確認一次。</p></section>
+<section class="sec" id="s1"><h2><span class="nw">使用前必讀：</span><span class="nw">3 個原則</span></h2><h3 class="sub-h">原則 1：AI 是研究助理，不是明牌老師</h3><p>AI 能幫你在 10 分鐘內整理完原本要花 2 小時的資料。它不能預測未來，也不對你的盈虧負責。最終的進出場決定，永遠是你自己做。</p><h3 class="sub-h">原則 2：給它資料，它才給你答案</h3><p>AI 的回答品質，取決於你餵給它的資料品質。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你給 AI 的東西</th><th>你會得到的結果</th></tr></thead><tbody><tr><td data-label="你給 AI 的東西：">只丟一個股票代號</td><td data-label="你會得到的結果：">泛泛而談的通用分析</td></tr><tr><td data-label="你給 AI 的東西：">代號 + K 線截圖 + 你的持倉</td><td data-label="你會得到的結果：">針對你狀況的具體建議</td></tr><tr><td data-label="你給 AI 的東西：">代號 + 歷史數據 CSV + 明確規則</td><td data-label="你會得到的結果：">有數字、可驗證的分析</td></tr></tbody></table></div><h3 class="sub-h">原則 3：所有數字都要再驗證一次</h3><p>AI 有時會給出看起來很合理、實際上是錯的價格或數據。拿到結果後，<b>價格、財報數字、日期</b>這三樣一定要回到看盤軟體或官方資料再確認一次。</p></section>
 
-<section class="sec fade" id="s2"><h2>你需要的 AI 工具</h2><h3 class="sub-h">工具總覽</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最強的地方</th><th>適合哪幾組</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="最強的地方：">聯網搜尋、讀圖、跑程式碼做數據分析，功能最全面</td><td data-label="適合哪幾組：">全部 5 組</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="最強的地方：">長文閱讀與邏輯推理強，適合分析大量交易紀錄與財報</td><td data-label="適合哪幾組：">第 3、4、5 組</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="最強的地方：">和 Google 搜尋、Google 試算表整合，查最新資訊快</td><td data-label="適合哪幾組：">第 1、2 組</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="最強的地方：">每個答案都附來源連結，適合查新聞與催化劑</td><td data-label="適合哪幾組：">第 1 組</td></tr><tr><td data-label="工具："><b>Grok</b></td><td data-label="連結："><a href="https://grok.com/" target="_blank" rel="noopener">grok.com</a></td><td data-label="最強的地方：">能抓 X（Twitter）上的即時討論，看市場情緒</td><td data-label="適合哪幾組：">第 1 組輔助</td></tr></tbody></table></div><p><b>新手建議：</b> 先只用 ChatGPT 把 5 組跑一遍。熟悉之後，再把第 4、5 組交給 Claude 做交叉比對。</p><h3 class="sub-h">ChatGPT 使用設定</h3><ol class="steps"><li>前往 <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> 註冊登入</li><li><b>開啟搜尋</b>：輸入框下方點選「搜尋」（地球圖示），讓它抓今天的最新資訊。第 1 組一定要開</li><li><b>上傳檔案</b>：點輸入框左邊的「+」，可以上傳 K 線截圖、CSV、Excel、PDF 財報</li><li><b>建立專案（Projects）</b>：把你的交易規則、持股清單、風險承受度寫成一份文件放進專案，之後每次對話都不用重新交代背景</li><li><b>跑數據</b>：上傳 CSV 後直接說「請用 Python 計算」，它會實際執行程式碼，回測結果比用猜的準確得多</li></ol><h3 class="sub-h">Claude 使用設定</h3><ol class="steps"><li>前往 <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a> 註冊登入</li><li><b>上傳檔案</b>：點輸入框的迴紋針或「+」，支援 PDF、CSV、Excel、圖片</li><li><b>建立專案（Projects）</b>：把交易規則和過去的交易紀錄放進專案知識庫，每次分析都會自動參考</li><li><b>適合用法</b>：一次丟 50～100 筆交易紀錄或整份年報，請它找出規律與矛盾。長文件分析是它的強項</li></ol><h3 class="sub-h">Gemini 使用設定</h3><ol class="steps"><li>前往 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 用 Google 帳號登入</li><li><b>查即時資訊</b>：它預設就會結合 Google 搜尋，問「今天台股發生什麼事」會直接抓最新新聞</li><li><b>搭配 Google 試算表</b>：如果你的交易紀錄放在 Google 試算表，可以直接在 Gemini 裡引用分析</li></ol><h3 class="sub-h">Perplexity 使用設定</h3><ol class="steps"><li>前往 <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a> 註冊登入</li><li><b>適合用法</b>：「今天影響【標的】股價的新聞有哪些？請附來源」。每一條都會附原始連結，方便你點進去確認</li></ol><h3 class="sub-h">免費取得歷史股價資料（回測用）</h3><p>第 3 組回測需要歷史價格。最簡單的免費方法是用 <b>Google 試算表</b>：</p><ol class="steps"><li>開一個新的 <a href="https://sheets.google.com/" target="_blank" rel="noopener">Google 試算表</a></li><li>在 A1 貼上以下公式（以台積電、近 5 年日線為例）：</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>=GOOGLEFINANCE(&quot;TPE:2330&quot;,&quot;all&quot;,DATE(2021,1,1),TODAY(),&quot;DAILY&quot;)</pre></div><ol class="steps"><li>它會自動抓出每天的開盤、最高、最低、收盤、成交量</li><li>點「檔案 → 下載 → 逗號分隔值 (.csv)」</li><li>把 CSV 上傳給 ChatGPT 或 Claude，就能開始回測</li></ol><p><b>代號格式：</b></p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>市場</th><th>格式</th><th>範例</th></tr></thead><tbody><tr><td data-label="市場：">台股上市</td><td data-label="格式："><code>TPE:代號</code></td><td data-label="範例："><code>TPE:2330</code></td></tr><tr><td data-label="市場：">美股</td><td data-label="格式："><code>交易所:代號</code> 或直接代號</td><td data-label="範例："><code>NASDAQ:NVDA</code>、<code>AAPL</code></td></tr><tr><td data-label="市場：">美股 ETF</td><td data-label="格式：">直接代號</td><td data-label="範例："><code>SPY</code>、<code>QQQ</code></td></tr></tbody></table></div><p>其他常用資料來源：</p><ul class="bul"><li><a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>：看 K 線、截圖給 AI 分析</li><li><a href="https://www.twse.com.tw/" target="_blank" rel="noopener">台灣證券交易所</a>：台股官方成交資料</li><li><a href="https://goodinfo.tw/" target="_blank" rel="noopener">Goodinfo! 台灣股市資訊網</a>：台股財報、籌碼、股利資料</li><li><a href="https://tw.stock.yahoo.com/" target="_blank" rel="noopener">Yahoo 奇摩股市</a>：即時報價與新聞</li></ul></section>
+<section class="sec" id="s2"><h2>你需要的 AI 工具</h2><h3 class="sub-h">工具總覽</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最強的地方</th><th>適合哪幾組</th></tr></thead><tbody><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="最強的地方：">聯網搜尋、讀圖、跑程式碼做數據分析，功能最全面</td><td data-label="適合哪幾組：">全部 5 組</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="最強的地方：">長文閱讀與邏輯推理強，適合分析大量交易紀錄與財報</td><td data-label="適合哪幾組：">第 3、4、5 組</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="最強的地方：">和 Google 搜尋、Google 試算表整合，查最新資訊快</td><td data-label="適合哪幾組：">第 1、2 組</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a></td><td data-label="最強的地方：">每個答案都附來源連結，適合查新聞與催化劑</td><td data-label="適合哪幾組：">第 1 組</td></tr><tr><td data-label="工具："><b>Grok</b></td><td data-label="連結："><a href="https://grok.com/" target="_blank" rel="noopener">grok.com</a></td><td data-label="最強的地方：">能抓 X（Twitter）上的即時討論，看市場情緒</td><td data-label="適合哪幾組：">第 1 組輔助</td></tr></tbody></table></div><p><b>新手建議：</b> 先只用 ChatGPT 把 5 組跑一遍。熟悉之後，再把第 4、5 組交給 Claude 做交叉比對。</p><h3 class="sub-h">ChatGPT 使用設定</h3><ol class="steps"><li>前往 <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> 註冊登入</li><li><b>開啟搜尋</b>：輸入框下方點選「搜尋」（地球圖示），讓它抓今天的最新資訊。第 1 組一定要開</li><li><b>上傳檔案</b>：點輸入框左邊的「+」，可以上傳 K 線截圖、CSV、Excel、PDF 財報</li><li><b>建立專案（Projects）</b>：把你的交易規則、持股清單、風險承受度寫成一份文件放進專案，之後每次對話都不用重新交代背景</li><li><b>跑數據</b>：上傳 CSV 後直接說「請用 Python 計算」，它會實際執行程式碼，回測結果比用猜的準確得多</li></ol><h3 class="sub-h">Claude 使用設定</h3><ol class="steps"><li>前往 <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a> 註冊登入</li><li><b>上傳檔案</b>：點輸入框的迴紋針或「+」，支援 PDF、CSV、Excel、圖片</li><li><b>建立專案（Projects）</b>：把交易規則和過去的交易紀錄放進專案知識庫，每次分析都會自動參考</li><li><b>適合用法</b>：一次丟 50～100 筆交易紀錄或整份年報，請它找出規律與矛盾。長文件分析是它的強項</li></ol><h3 class="sub-h">Gemini 使用設定</h3><ol class="steps"><li>前往 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a> 用 Google 帳號登入</li><li><b>查即時資訊</b>：它預設就會結合 Google 搜尋，問「今天台股發生什麼事」會直接抓最新新聞</li><li><b>搭配 Google 試算表</b>：如果你的交易紀錄放在 Google 試算表，可以直接在 Gemini 裡引用分析</li></ol><h3 class="sub-h">Perplexity 使用設定</h3><ol class="steps"><li>前往 <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">perplexity.ai</a> 註冊登入</li><li><b>適合用法</b>：「今天影響【標的】股價的新聞有哪些？請附來源」。每一條都會附原始連結，方便你點進去確認</li></ol><h3 class="sub-h">免費取得歷史股價資料（回測用）</h3><p>第 3 組回測需要歷史價格。最簡單的免費方法是用 <b>Google 試算表</b>：</p><ol class="steps"><li>開一個新的 <a href="https://sheets.google.com/" target="_blank" rel="noopener">Google 試算表</a></li><li>在 A1 貼上以下公式（以台積電、近 5 年日線為例）：</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>=GOOGLEFINANCE(&quot;TPE:2330&quot;,&quot;all&quot;,DATE(2021,1,1),TODAY(),&quot;DAILY&quot;)</pre></div><ol class="steps"><li>它會自動抓出每天的開盤、最高、最低、收盤、成交量</li><li>點「檔案 → 下載 → 逗號分隔值 (.csv)」</li><li>把 CSV 上傳給 ChatGPT 或 Claude，就能開始回測</li></ol><p><b>代號格式：</b></p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>市場</th><th>格式</th><th>範例</th></tr></thead><tbody><tr><td data-label="市場：">台股上市</td><td data-label="格式："><code>TPE:代號</code></td><td data-label="範例："><code>TPE:2330</code></td></tr><tr><td data-label="市場：">美股</td><td data-label="格式："><code>交易所:代號</code> 或直接代號</td><td data-label="範例："><code>NASDAQ:NVDA</code>、<code>AAPL</code></td></tr><tr><td data-label="市場：">美股 ETF</td><td data-label="格式：">直接代號</td><td data-label="範例："><code>SPY</code>、<code>QQQ</code></td></tr></tbody></table></div><p>其他常用資料來源：</p><ul class="bul"><li><a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>：看 K 線、截圖給 AI 分析</li><li><a href="https://www.twse.com.tw/" target="_blank" rel="noopener">台灣證券交易所</a>：台股官方成交資料</li><li><a href="https://goodinfo.tw/" target="_blank" rel="noopener">Goodinfo! 台灣股市資訊網</a>：台股財報、籌碼、股利資料</li><li><a href="https://tw.stock.yahoo.com/" target="_blank" rel="noopener">Yahoo 奇摩股市</a>：即時報價與新聞</li></ul></section>
 
-<section class="sec fade" id="s3"><h2>5 組完整提示詞</h2><p>每一組包含：用途、推薦工具、事前準備、完整提示詞、操作步驟、進階追問、常見錯誤。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">第一組</span><span class="ch-t">交易點子產生器</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>用途：</b> 每天開盤前，快速篩出值得進一步研究的標的。<br><b>推薦工具：</b> ChatGPT（開啟搜尋）、Perplexity、Gemini<br><b>使用頻率：</b> 每個交易日開盤前</p><p>事前準備</p><ul class="bul"><li>決定今天要看的市場：台股、美股，或特定產業（AI 伺服器、半導體、金融股⋯）</li><li>想清楚你的交易週期：當沖、波段（幾天到幾週）、還是中長線</li></ul><p>完整提示詞</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位擁有 15 年經驗的專業交易員，擅長結合技術面與基本面尋找交易機會。
+<section class="sec" id="s3"><h2>5 組完整提示詞</h2><p>每一組包含：用途、推薦工具、事前準備、完整提示詞、操作步驟、進階追問、常見錯誤。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">第一組</span><span class="ch-t">交易點子產生器</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>用途：</b> 每天開盤前，快速篩出值得進一步研究的標的。<br><b>推薦工具：</b> ChatGPT（開啟搜尋）、Perplexity、Gemini<br><b>使用頻率：</b> 每個交易日開盤前</p><p>事前準備</p><ul class="bul"><li>決定今天要看的市場：台股、美股，或特定產業（AI 伺服器、半導體、金融股⋯）</li><li>想清楚你的交易週期：當沖、波段（幾天到幾週）、還是中長線</li></ul><p>完整提示詞</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位擁有 15 年經驗的專業交易員，擅長結合技術面與基本面尋找交易機會。
 
 【任務】
 請先搜尋今日最新的盤勢、國際市場表現與重大新聞，接著掃描【台股／美股／指定產業：＿＿＿】，找出 5 個高機率的交易機會。
@@ -460,7 +458,7 @@ NVDA 15%
 - 具體到可以檢查有沒有做到（例如「每筆交易下單前必須先設好停損單」，而不是「要有紀律」）
 - 附上這條規則如果早點執行，過去 20 筆可以少虧多少</pre></div><p>操作步驟</p><ol class="steps"><li>把交易紀錄整理好，存成 Excel 或 CSV</li><li>打開 Claude，上傳檔案或直接貼上</li><li>貼上提示詞</li><li>把產出的 3 條規則<b>寫在便利貼上，貼在螢幕旁邊</b></li><li>下一次跑第五組時，請 AI 檢查這 3 條規則有沒有被遵守</li></ol><p>進階追問</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我在星期幾、哪個時段的交易表現最差？</pre></div><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請比較我獲利最多的 5 筆和虧損最多的 5 筆，在進場理由上有什麼差別？</pre></div><div class="cp"><button class="copy-btn" type="button">複製</button><pre>根據以上分析，請幫我設計一份「下單前檢查清單」，最多 5 個問題，每次下單前逐一回答。</pre></div><p>常見錯誤</p><ul class="bul"><li><b>只記數字不記想法</b>：AI 看不出你為什麼進場，就找不出根本原因</li><li><b>筆數太少</b>：少於 15 筆，找到的模式可能只是巧合</li><li><b>分析完不執行</b>：規則寫出來不用，下個月的紀錄會長得一模一樣</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2>把 5 組串成一套完整工作流</h2><p>單獨用每一組都有效果。串起來用，你就有一套完整的交易研究系統。</p><h3 class="sub-h">每日（開盤前 10～15 分鐘）</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>第一組｜找出今天值得研究的 5 個標的
+<section class="sec" id="s4"><h2>把 5 組串成一套完整工作流</h2><p>單獨用每一組都有效果。串起來用，你就有一套完整的交易研究系統。</p><h3 class="sub-h">每日（開盤前 10～15 分鐘）</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>第一組｜找出今天值得研究的 5 個標的
    ↓
 挑出 1～2 個最有興趣的
    ↓
@@ -472,7 +470,7 @@ NVDA 15%
    ↓
 測試新策略或新參數，通過才實際使用</pre></div></section>
 
-<section class="sec fade" id="s5"><h2><span class="nw">進階技巧：</span><span class="nw">讓 AI 更懂你</span></h2><h3 class="sub-h">技巧 1：建立你的「交易規則檔」</h3><p>把以下資訊寫成一份文件，放進 ChatGPT 或 Claude 的「專案」裡。之後在專案內的每次對話，AI 都會自動參考：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>【我的交易背景】
+<section class="sec" id="s5"><h2><span class="nw">進階技巧：</span><span class="nw">讓 AI 更懂你</span></h2><h3 class="sub-h">技巧 1：建立你的「交易規則檔」</h3><p>把以下資訊寫成一份文件，放進 ChatGPT 或 Claude 的「專案」裡。之後在專案內的每次對話，AI 都會自動參考：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>【我的交易背景】
 - 交易經驗：＿＿年
 - 主要市場：台股／美股
 - 交易週期：波段為主，持有 1～4 週
@@ -489,60 +487,17 @@ NVDA 15%
 【我目前的持股】
 （每月更新一次）</pre></div><h3 class="sub-h">技巧 2：同一個問題，問兩個 AI</h3><p>重要的決策，把同一組提示詞分別丟給 ChatGPT 和 Claude。兩邊結論一致，可信度比較高；結論不同，就是你需要自己再深入研究的地方。</p><h3 class="sub-h">技巧 3：要求 AI 反駁自己</h3><p>AI 預設會順著你的問題回答。在任何分析的最後加上這句：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請扮演看空這筆交易的人，提出 3 個最有力的反對理由。</pre></div><p>這一句能幫你避開很多一廂情願的交易。</p></section>
 
-<section class="sec fade" id="s6"><h2>風險提醒</h2><ul class="bul"><li>本文件內容僅供學習與研究參考，<b>不構成任何投資建議</b></li><li>AI 產出的價格、數據、新聞可能有誤或過時，下單前務必自行到官方資料來源確認</li><li>過去的回測績效不代表未來表現</li><li>投資有賺有賠，請依自己的財務狀況與風險承受度做決定</li></ul></section>
+<section class="sec" id="s6"><h2>風險提醒</h2><ul class="bul"><li>本文件內容僅供學習與研究參考，<b>不構成任何投資建議</b></li><li>AI 產出的價格、數據、新聞可能有誤或過時，下單前務必自行到官方資料來源確認</li><li>過去的回測績效不代表未來表現</li><li>投資有賺有賠，請依自己的財務狀況與風險承受度做決定</li></ul></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

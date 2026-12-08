@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>Prompt 會用了<br><span class="g">接著把整條產線接起來</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CLAUDE · IG成長5個Prompt</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>我把IG交給了Claude<br><span class="g">成長用的5個Prompt</span></h1>
     <div class="h-sub"><span class="nw">附使用方式、</span><span class="nw">填寫範例和串接流程</span></div>
     <p class="hero-sub">選題、開場、不露臉、留存、權威感，5個我實際用過的 Prompt，附填寫範例和一週內容產線範例。複製、換掉變數，就能直接上手。</p>
@@ -310,15 +308,15 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>5</b>個 Prompt<i>↓</i></a></li>
-        <li><a href="#s4">一週內容產線<i>↓</i></a></li>
-        <li><a href="#s5">常見問題<i>↓</i></a></li>
+        <li><a href="#s3"><b>5</b>個 Prompt<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">一週內容產線<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">常見問題<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2><span class="nw">開始之前：</span><span class="nw">先把工具準備好</span></h2><h3 class="sub-h">三個主力 AI 工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>網址</th><th>適合用在</th><th>費用</th></tr></thead><tbody><tr><td data-label="工具："><b>Claude</b></td><td data-label="網址："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="適合用在：">文案改寫、語氣掌控、長篇結構規劃</td><td data-label="費用：">有免費版，付費版額度更多</td></tr><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="網址："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="適合用在：">大量發想、快速列點、圖片生成</td><td data-label="費用：">有免費版，付費版功能更完整</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="網址："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="適合用在：">搭配 Google 搜尋查資料、看趨勢</td><td data-label="費用：">有免費版，付費版額度更多</td></tr></tbody></table></div><p><b>我的建議：</b> 這 5 個 Prompt 我主要在 Claude 上跑。Claude 寫出來的中文比較像真人說話，AI 味最少，這對 IG 文案影響很大。其他兩個工具也能用，結果會略有差異。</p><h3 class="sub-h">新手註冊與第一次使用</h3><p><b>Claude</b></p><ol class="steps"><li>打開 <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>，用 Google 帳號或 Email 註冊</li><li>進入後，直接在對話框貼上 Prompt</li><li>把 Prompt 裡的 <code>【變數】</code> 換成你自己的內容，按送出</li></ol><p><b>ChatGPT</b></p><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a>，用 Google、Apple 或 Email 註冊</li><li>點「新聊天」，貼上 Prompt</li><li>換掉變數後送出</li></ol><p><b>Gemini</b></p><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a>，用 Google 帳號登入</li><li>在對話框貼上 Prompt</li><li>換掉變數後送出</li></ol><h3 class="sub-h">進階：把帳號資料存起來，以後不用每次重打</h3><p>每次都要重新介紹「我是誰、做什麼領域、受眾是誰」很浪費時間。三個工具都有「存放固定設定」的功能：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>功能名稱</th><th>怎麼用</th></tr></thead><tbody><tr><td data-label="工具：">Claude</td><td data-label="功能名稱："><b>Projects（專案）</b></td><td data-label="怎麼用：">左側選單建立 Project → 在「Project instructions」貼上你的帳號資料 → 之後在這個 Project 裡開的對話都會自動帶入</td></tr><tr><td data-label="工具：">ChatGPT</td><td data-label="功能名稱："><b>Projects／自訂 GPT</b></td><td data-label="怎麼用：">建立 Project 並加入指示，或建立自訂 GPT，把帳號資料寫進設定</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="功能名稱："><b>Gems</b></td><td data-label="怎麼用：">左側選單「Gem 管理工具」→ 新增 Gem → 把帳號資料寫進指示</td></tr></tbody></table></div><p><b>建議先存進去的帳號資料（複製後填寫）：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我的帳號資料：
+<section class="sec" id="s1"><h2><span class="nw">開始之前：</span><span class="nw">先把工具準備好</span></h2><h3 class="sub-h">三個主力 AI 工具</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>網址</th><th>適合用在</th><th>費用</th></tr></thead><tbody><tr><td data-label="工具："><b>Claude</b></td><td data-label="網址："><a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a></td><td data-label="適合用在：">文案改寫、語氣掌控、長篇結構規劃</td><td data-label="費用：">有免費版，付費版額度更多</td></tr><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="網址："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="適合用在：">大量發想、快速列點、圖片生成</td><td data-label="費用：">有免費版，付費版功能更完整</td></tr><tr><td data-label="工具："><b>Gemini</b></td><td data-label="網址："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="適合用在：">搭配 Google 搜尋查資料、看趨勢</td><td data-label="費用：">有免費版，付費版額度更多</td></tr></tbody></table></div><p><b>我的建議：</b> 這 5 個 Prompt 我主要在 Claude 上跑。Claude 寫出來的中文比較像真人說話，AI 味最少，這對 IG 文案影響很大。其他兩個工具也能用，結果會略有差異。</p><h3 class="sub-h">新手註冊與第一次使用</h3><p><b>Claude</b></p><ol class="steps"><li>打開 <a href="https://claude.ai/" target="_blank" rel="noopener">claude.ai</a>，用 Google 帳號或 Email 註冊</li><li>進入後，直接在對話框貼上 Prompt</li><li>把 Prompt 裡的 <code>【變數】</code> 換成你自己的內容，按送出</li></ol><p><b>ChatGPT</b></p><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a>，用 Google、Apple 或 Email 註冊</li><li>點「新聊天」，貼上 Prompt</li><li>換掉變數後送出</li></ol><p><b>Gemini</b></p><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a>，用 Google 帳號登入</li><li>在對話框貼上 Prompt</li><li>換掉變數後送出</li></ol><h3 class="sub-h">進階：把帳號資料存起來，以後不用每次重打</h3><p>每次都要重新介紹「我是誰、做什麼領域、受眾是誰」很浪費時間。三個工具都有「存放固定設定」的功能：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>功能名稱</th><th>怎麼用</th></tr></thead><tbody><tr><td data-label="工具：">Claude</td><td data-label="功能名稱："><b>Projects（專案）</b></td><td data-label="怎麼用：">左側選單建立 Project → 在「Project instructions」貼上你的帳號資料 → 之後在這個 Project 裡開的對話都會自動帶入</td></tr><tr><td data-label="工具：">ChatGPT</td><td data-label="功能名稱："><b>Projects／自訂 GPT</b></td><td data-label="怎麼用：">建立 Project 並加入指示，或建立自訂 GPT，把帳號資料寫進設定</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="功能名稱："><b>Gems</b></td><td data-label="怎麼用：">左側選單「Gem 管理工具」→ 新增 Gem → 把帳號資料寫進指示</td></tr></tbody></table></div><p><b>建議先存進去的帳號資料（複製後填寫）：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我的帳號資料：
 - 經營領域：【例：AI 工具教學／室內設計／健身】
 - 目標受眾：【例：25–35 歲、想用 AI 提升效率的上班族】
 - 帳號目標：【例：導流到線上課程／接案／接業配】
@@ -326,9 +324,9 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 - 我擅長的內容形式：【例：輪播貼文、口播 Reels】
 - 我不想做的事：【例：不露臉、不跟風跳舞】</pre></div><p>存好之後，下面每個 Prompt 的變數就能少填一半。</p></section>
 
-<section class="sec fade" id="s2"><h2>5 個 Prompt 怎麼串起來用</h2><p>5 個 Prompt 各自獨立，也可以串成一條完整的產線：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Prompt 1 找選題 → Prompt 2 寫 Hook → Prompt 3 做成內容 → Prompt 4 拉高留存 → Prompt 5 建立權威感</pre></div><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>Prompt</th><th>解決的問題</th><th>產出</th></tr></thead><tbody><tr><td data-label="步驟：">1</td><td data-label="Prompt：">套路破解選題</td><td data-label="解決的問題：">不知道要發什麼、發了也像別人</td><td data-label="產出：">10 個原創點子，排出前 3 名</td></tr><tr><td data-label="步驟：">2</td><td data-label="Prompt：">15 種開場 Hook</td><td data-label="解決的問題：">開頭沒人停下來</td><td data-label="產出：">15 句 Hook，排出前 5 名</td></tr><tr><td data-label="步驟：">3</td><td data-label="Prompt：">不露臉三版本</td><td data-label="解決的問題：">不想出鏡、沒設備</td><td data-label="產出：">輪播、字幕 Reel、靜態貼文三種版本</td></tr><tr><td data-label="步驟：">4</td><td data-label="Prompt：">留存率改寫</td><td data-label="解決的問題：">有人看，沒人看完、沒人收藏</td><td data-label="產出：">優化後的文案＋修改說明</td></tr><tr><td data-label="步驟：">5</td><td data-label="Prompt：">低調權威感</td><td data-label="解決的問題：">想展現專業，又怕像在炫耀</td><td data-label="產出：">三種語氣的改寫版本</td></tr></tbody></table></div><p><b>最省力的用法：</b> 在同一個對話視窗裡依序貼上 5 個 Prompt。AI 會記得前面的內容，後面的變數可以直接寫「用上面選出的第 1 名」。</p></section>
+<section class="sec" id="s2"><h2>5 個 Prompt 怎麼串起來用</h2><p>5 個 Prompt 各自獨立，也可以串成一條完整的產線：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Prompt 1 找選題 → Prompt 2 寫 Hook → Prompt 3 做成內容 → Prompt 4 拉高留存 → Prompt 5 建立權威感</pre></div><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>Prompt</th><th>解決的問題</th><th>產出</th></tr></thead><tbody><tr><td data-label="步驟：">1</td><td data-label="Prompt：">套路破解選題</td><td data-label="解決的問題：">不知道要發什麼、發了也像別人</td><td data-label="產出：">10 個原創點子，排出前 3 名</td></tr><tr><td data-label="步驟：">2</td><td data-label="Prompt：">15 種開場 Hook</td><td data-label="解決的問題：">開頭沒人停下來</td><td data-label="產出：">15 句 Hook，排出前 5 名</td></tr><tr><td data-label="步驟：">3</td><td data-label="Prompt：">不露臉三版本</td><td data-label="解決的問題：">不想出鏡、沒設備</td><td data-label="產出：">輪播、字幕 Reel、靜態貼文三種版本</td></tr><tr><td data-label="步驟：">4</td><td data-label="Prompt：">留存率改寫</td><td data-label="解決的問題：">有人看，沒人看完、沒人收藏</td><td data-label="產出：">優化後的文案＋修改說明</td></tr><tr><td data-label="步驟：">5</td><td data-label="Prompt：">低調權威感</td><td data-label="解決的問題：">想展現專業，又怕像在炫耀</td><td data-label="產出：">三種語氣的改寫版本</td></tr></tbody></table></div><p><b>最省力的用法：</b> 在同一個對話視窗裡依序貼上 5 個 Prompt。AI 會記得前面的內容，後面的變數可以直接寫「用上面選出的第 1 名」。</p></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">5個Prompt</span><h2>5個 Prompt 一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">Prompt 1</span><span class="ch-t">套路破解選題</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">這個 Prompt 解決什麼</h4><p>大部分帳號卡住，原因是內容跟同領域的人長得一樣。觀眾看過十次的格式，第十一次就直接滑走。這個 Prompt 先幫你列出「觀眾已經看膩的套路」，再從反方向找選題。</p><h4 class="h4">複製這段</h4><div class="cp"><button class="copy-btn" type="button">複製</button><pre>扮演一位操盤 IG 超過 10 年的成長顧問，親手帶過 50 個帳號從 0 做到 10 萬追蹤。
+<section class="sec" id="s3"><span class="sec-tag">5個Prompt</span><h2>5個 Prompt 一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">Prompt 1</span><span class="ch-t">套路破解選題</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">這個 Prompt 解決什麼</h4><p>大部分帳號卡住，原因是內容跟同領域的人長得一樣。觀眾看過十次的格式，第十一次就直接滑走。這個 Prompt 先幫你列出「觀眾已經看膩的套路」，再從反方向找選題。</p><h4 class="h4">複製這段</h4><div class="cp"><button class="copy-btn" type="button">複製</button><pre>扮演一位操盤 IG 超過 10 年的成長顧問，親手帶過 50 個帳號從 0 做到 10 萬追蹤。
 
 你的任務：
 研究我所在的利基市場，列出 7 種觀眾已經看膩、會直接滑走的內容套路，
@@ -430,62 +428,19 @@ Hook 撰寫規則：
 - 受眾（Audience）：【你的目標觀眾】
 - 品牌語氣（Brand voice）：【你現在的說話風格】</pre></div><h4 class="h4">使用技巧</h4><ul class="bul"><li><b>適合改寫的內容：</b> 個人簡介、置頂貼文、成果分享、客戶案例、課程介紹頁。</li><li><b>三個版本用在不同地方。</b> 質感版適合 IG 個人簡介和長文；俐落版適合 Reels 字幕和 Threads；高級版適合銷售頁和合作提案。</li><li><b>權威感來自細節。</b> 一個具體的案例、一個只有內行人才知道的眉角，比十個成績數字更有說服力。請 AI 改寫時，可以多提供一些你實際做過的事。</li></ul><h4 class="h4">追問句</h4><ul class="bul"><li>「三個版本都還是有一點在炫耀，再收斂一次，把成績改成用案例帶出來。」</li><li>「幫我把版本二壓成 IG 個人簡介能放的長度，150 字以內。」</li><li>「用我的身分寫 3 則置頂貼文的開頭，套用版本三的語氣。」</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2><span class="nw">實戰：</span><span class="nw">一週內容產線範例</span></h2><p>把 5 個 Prompt 排進一週，大約每天 30 分鐘就能維持穩定更新：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>時間</th><th>要做的事</th><th>用哪個 Prompt</th></tr></thead><tbody><tr><td data-label="時間：">週日</td><td data-label="要做的事：">一次產出這週的選題，挑 3 個</td><td data-label="用哪個 Prompt：">Prompt 1</td></tr><tr><td data-label="時間：">週一</td><td data-label="要做的事：">幫 3 個選題各寫 Hook，選出封面標題</td><td data-label="用哪個 Prompt：">Prompt 2</td></tr><tr><td data-label="時間：">週二</td><td data-label="要做的事：">把第 1 個選題做成三種形式</td><td data-label="用哪個 Prompt：">Prompt 3</td></tr><tr><td data-label="時間：">週三</td><td data-label="要做的事：">草稿全部跑一次留存率改寫</td><td data-label="用哪個 Prompt：">Prompt 4</td></tr><tr><td data-label="時間：">週四</td><td data-label="要做的事：">改寫個人簡介或置頂貼文</td><td data-label="用哪個 Prompt：">Prompt 5</td></tr><tr><td data-label="時間：">週五～週六</td><td data-label="要做的事：">發文、看數據，記下哪種 Hook 表現最好</td><td data-label="用哪個 Prompt：">—</td></tr></tbody></table></div></section>
+<section class="sec" id="s4"><h2><span class="nw">實戰：</span><span class="nw">一週內容產線範例</span></h2><p>把 5 個 Prompt 排進一週，大約每天 30 分鐘就能維持穩定更新：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>時間</th><th>要做的事</th><th>用哪個 Prompt</th></tr></thead><tbody><tr><td data-label="時間：">週日</td><td data-label="要做的事：">一次產出這週的選題，挑 3 個</td><td data-label="用哪個 Prompt：">Prompt 1</td></tr><tr><td data-label="時間：">週一</td><td data-label="要做的事：">幫 3 個選題各寫 Hook，選出封面標題</td><td data-label="用哪個 Prompt：">Prompt 2</td></tr><tr><td data-label="時間：">週二</td><td data-label="要做的事：">把第 1 個選題做成三種形式</td><td data-label="用哪個 Prompt：">Prompt 3</td></tr><tr><td data-label="時間：">週三</td><td data-label="要做的事：">草稿全部跑一次留存率改寫</td><td data-label="用哪個 Prompt：">Prompt 4</td></tr><tr><td data-label="時間：">週四</td><td data-label="要做的事：">改寫個人簡介或置頂貼文</td><td data-label="用哪個 Prompt：">Prompt 5</td></tr><tr><td data-label="時間：">週五～週六</td><td data-label="要做的事：">發文、看數據，記下哪種 Hook 表現最好</td><td data-label="用哪個 Prompt：">—</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s5"><h2>常見問題</h2><p><b>Q：一定要付費版才能用嗎？</b><br>免費版就能跑完這 5 個 Prompt。付費版的差別在用量上限和回應品質，每天大量產出內容的人再考慮升級。</p><p><b>Q：AI 寫出來的東西還是很有 AI 味，怎麼辦？</b><br>三個方法：在變數「語氣」那欄寫得越具體越好，例如「像跟朋友講話，會用『欸』『真的』這種口頭禪」；把你過去寫得最好的 2–3 篇貼文貼給 AI 當參考；最後自己再順一次，把不像你會說的句子換掉。</p><p><b>Q：結果每次都不一樣，正常嗎？</b><br>正常。AI 每次的回答都會有變化。同一個 Prompt 跑 2–3 次，挑最好的組合來用，效果通常比只跑一次好。</p><p><b>Q：可以用英文帳號嗎？</b><br>可以。在 Prompt 最後加一句「請用英文輸出」，或直接把整段 Prompt 翻成英文再使用。</p></section>
+<section class="sec" id="s5"><h2>常見問題</h2><p><b>Q：一定要付費版才能用嗎？</b><br>免費版就能跑完這 5 個 Prompt。付費版的差別在用量上限和回應品質，每天大量產出內容的人再考慮升級。</p><p><b>Q：AI 寫出來的東西還是很有 AI 味，怎麼辦？</b><br>三個方法：在變數「語氣」那欄寫得越具體越好，例如「像跟朋友講話，會用『欸』『真的』這種口頭禪」；把你過去寫得最好的 2–3 篇貼文貼給 AI 當參考；最後自己再順一次，把不像你會說的句子換掉。</p><p><b>Q：結果每次都不一樣，正常嗎？</b><br>正常。AI 每次的回答都會有變化。同一個 Prompt 跑 2–3 次，挑最好的組合來用，效果通常比只跑一次好。</p><p><b>Q：可以用英文帳號嗎？</b><br>可以。在 Prompt 最後加一句「請用英文輸出」，或直接把整段 Prompt 翻成英文再使用。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

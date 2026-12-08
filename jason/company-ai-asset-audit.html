@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>判斷標準留下了<br><span class="g">接著讓 AI 照著做</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">AI 時代的公司資產</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>模型誰都拿得到<br><span class="g">公司的判斷標準只有你有</span></h1>
     <div class="h-sub"><span class="nw">把老闆腦中的判斷，</span><span class="nw">整理成 AI 照著做的標準</span></div>
     <p class="hero-sub">模型越來越容易取得，公司更值得累積的，是自己的判斷標準與實戰資料。這份表帶你從一件重複的工作開始，做出公司的第一份判斷標準，放進 AI 就能用。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s1">完整填寫範例<i>↓</i></a></li>
-        <li><a href="#s3">整份空白表一次複製<i>↓</i></a></li>
-        <li><a href="#s5">放進 AI 開始用<i>↓</i></a></li>
+        <li><a href="#s1">完整填寫範例<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s3">整份空白表一次複製<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">放進 AI 開始用<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><span class="sec-tag">完整填寫範例</span><h2>一間設計工作室怎麼填</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">選一個工作</span><span class="ch-mk"></span></summary><div class="ch-body"><p>以下是虛構的示範，公司、案例與數字都是編的，讓你看到每一步會填出什麼。</p><ul class="bul"><li>公司／團隊：5 人的品牌設計工作室</li><li>本次盤點的工作：接案評估與報價</li><li>這件事多久做一次：每週 3～5 件詢價</li><li>最常卡住、重做或需要老闆判斷的地方：報價常估太低，做完才發現超時；接不接案只有老闆能決定</li></ul></div></details><details class="ch"><summary><span class="ch-n">2</span><span class="ch-t">寫下現在怎麼判斷</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>判斷項目</th><th>現在怎麼決定</th><th>誰知道</th><th>有沒有留下</th></tr></thead><tbody><tr><td data-label="判斷項目：">什麼值得做？</td><td data-label="現在怎麼決定：">預算 8萬以上、要整套品牌識別、決策者會出席提案</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有，在老闆腦中</td></tr><tr><td data-label="判斷項目：">什麼應該拒絕？</td><td data-label="現在怎麼決定：">只做 logo 卻要改到滿意為止；決策者不出席</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼才算符合客戶需求？</td><td data-label="現在怎麼決定：">提案前確認目標客群、使用場景、上線日期</td><td data-label="誰知道：">設計總監</td><td data-label="有沒有留下：">有一份 Google 文件</td></tr><tr><td data-label="判斷項目：">什麼才算品質過關？</td><td data-label="現在怎麼決定：">主視覺在名片、招牌、IG 三種尺寸都清楚</td><td data-label="誰知道：">設計總監</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼情況值得投入更多資源？</td><td data-label="現在怎麼決定：">客戶之後還有包裝、網站的需求</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼情況應該停止或調整？</td><td data-label="現在怎麼決定：">第二輪修改還在改方向，就暫停、重談範圍</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr></tbody></table></div><ul class="bul"><li>最依賴某一個人判斷的項目：接不接案、報多少</li><li>這個人不在時，團隊最容易猜錯的是：低估修改輪數</li><li>最值得先寫下來的一條標準：什麼案子值得接</li></ul></div></details><details class="ch"><summary><span class="ch-n">3</span><span class="ch-t">找出手上的實戰資料</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>資料類型</th><th>目前狀態</th><th>保存位置</th><th>負責人</th></tr></thead><tbody><tr><td data-label="資料類型：">客戶問題與需求</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">LINE、Email</td><td data-label="負責人：">業務</td></tr><tr><td data-label="資料類型：">成交與未成交紀錄</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">報價單在雲端，沒記沒成交的原因</td><td data-label="負責人：">業務</td></tr><tr><td data-label="資料類型：">內容成效</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">不知道哪篇作品集貼文帶來詢價</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">提案與交付案例</td><td data-label="目前狀態：">已集中</td><td data-label="保存位置：">雲端的專案資料夾</td><td data-label="負責人：">設計總監</td></tr><tr><td data-label="資料類型：">工時、成本與利潤</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">只記收入，沒記工時</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">失敗與修改紀錄</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">LINE 群組</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">決策原因</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">無</td><td data-label="負責人：">無</td></tr></tbody></table></div></div></details><details class="ch"><summary><span class="ch-n">4</span><span class="ch-t">挑出最值得先整理的一項</span><span class="ch-mk"></span></summary><div class="ch-body"><p>候選就是前兩張表裡，填了「只有老闆知道」「未留下」的那幾列。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>候選</th><th>常用程度</th><th>判斷影響</th><th>依賴個人</th><th>整理可行性</th><th>合計</th></tr></thead><tbody><tr><td data-label="候選：">什麼案子值得接（表 2）</td><td data-label="常用程度：">2</td><td data-label="判斷影響：">2</td><td data-label="依賴個人：">2</td><td data-label="整理可行性：">2</td><td data-label="合計：">8</td></tr><tr><td data-label="候選：">工時紀錄（表 3）</td><td data-label="常用程度：">2</td><td data-label="判斷影響：">2</td><td data-label="依賴個人：">1</td><td data-label="整理可行性：">1</td><td data-label="合計：">6</td></tr><tr><td data-label="候選：">客戶常見需求（表 3）</td><td data-label="常用程度：">1</td><td data-label="判斷影響：">1</td><td data-label="依賴個人：">1</td><td data-label="整理可行性：">1</td><td data-label="合計：">4</td></tr></tbody></table></div><p><b>本次優先整理：</b>什麼案子值得接</p><p><b>整理後，要幫團隊回答的問題：</b>這個詢價要不要接？</p></div></details><details class="ch"><summary><span class="ch-n">5</span><span class="ch-t">留下三個案例</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>案例 1（順利）｜連鎖烘焙品牌，整套識別</b></p><ul class="bul"><li>為什麼接：預算 18萬，要整套識別，品牌主每次提案都出席</li><li>結果：一輪就定稿，毛利約 45%，後來又接了包裝案</li></ul><p><b>案例 2（順利）｜新開的咖啡品牌</b></p><ul class="bul"><li>為什麼接：預算 9萬，需求寫得很完整，老闆本人對接</li><li>結果：兩輪定稿，毛利約 35%</li></ul><p><b>案例 3（失敗）｜個人工作室只做 logo</b></p><ul class="bul"><li>為什麼接：預算 2.5萬，當時案量少，想說做小案也好</li><li>結果：真正拍板的人沒出席提案，改了 7 輪，工時超出 3 倍，最後虧錢</li><li>下次調整：決策者不出席就不接，只做 logo 的案子要先寫清楚修改次數</li></ul></div></details><details class="ch"><summary><span class="ch-n">6</span><span class="ch-t">交給 AI 整理</span><span class="ch-mk"></span></summary><div class="ch-body"><p>把上面的表和案例貼給 AI（提示詞在步驟 6），它會整理出這樣的東西：</p><ul class="bul"><li><b>有案例支持的標準：</b>決策者出席提案。案例 1、2 有出席，都很順；案例 3 沒出席，改了 7 輪</li><li><b>要注意的發現：</b>預算高低不是關鍵。案例 2 預算只有案例 1 的一半，一樣順利；真正分出好壞的是「決策者在不在」</li><li><b>尚待驗證：</b>「客戶之後還有包裝、網站需求就值得投入」只有案例 1 支持，再多收幾個案例</li><li><b>資料缺口：</b>沒有工時紀錄，算不出每個案子真正賺多少</li></ul></div></details><details class="ch"><summary><span class="ch-n">7</span><span class="ch-t">放進 AI 之後</span><span class="ch-mk"></span></summary><div class="ch-body"><p>整理好的「接案判斷標準」貼進 ChatGPT 專案的指示。之後業務收到新詢價，在專案裡貼上：「新詢價：一家寵物美容店要做 logo，預算 4萬，對接的是店長，老闆不會出席」</p><p>AI 會回：</p><ul class="bul"><li>只做 logo：不符合「整套識別」</li><li>決策者不出席：不符合，這是案例 3 失敗的主因</li><li>建議：先不接；如果要接，請老闆出席第一次提案，並在報價單寫清楚修改次數</li></ul><p>以前每件詢價都要問老闆，現在業務先讓 AI 照標準篩一輪，只有標準沒寫到的才找老闆。</p></div></details></div></section>
+<section class="sec" id="s1"><span class="sec-tag">完整填寫範例</span><h2>一間設計工作室怎麼填</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">選一個工作</span><span class="ch-mk"></span></summary><div class="ch-body"><p>以下是虛構的示範，公司、案例與數字都是編的，讓你看到每一步會填出什麼。</p><ul class="bul"><li>公司／團隊：5 人的品牌設計工作室</li><li>本次盤點的工作：接案評估與報價</li><li>這件事多久做一次：每週 3～5 件詢價</li><li>最常卡住、重做或需要老闆判斷的地方：報價常估太低，做完才發現超時；接不接案只有老闆能決定</li></ul></div></details><details class="ch"><summary><span class="ch-n">2</span><span class="ch-t">寫下現在怎麼判斷</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>判斷項目</th><th>現在怎麼決定</th><th>誰知道</th><th>有沒有留下</th></tr></thead><tbody><tr><td data-label="判斷項目：">什麼值得做？</td><td data-label="現在怎麼決定：">預算 8萬以上、要整套品牌識別、決策者會出席提案</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有，在老闆腦中</td></tr><tr><td data-label="判斷項目：">什麼應該拒絕？</td><td data-label="現在怎麼決定：">只做 logo 卻要改到滿意為止；決策者不出席</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼才算符合客戶需求？</td><td data-label="現在怎麼決定：">提案前確認目標客群、使用場景、上線日期</td><td data-label="誰知道：">設計總監</td><td data-label="有沒有留下：">有一份 Google 文件</td></tr><tr><td data-label="判斷項目：">什麼才算品質過關？</td><td data-label="現在怎麼決定：">主視覺在名片、招牌、IG 三種尺寸都清楚</td><td data-label="誰知道：">設計總監</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼情況值得投入更多資源？</td><td data-label="現在怎麼決定：">客戶之後還有包裝、網站的需求</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr><tr><td data-label="判斷項目：">什麼情況應該停止或調整？</td><td data-label="現在怎麼決定：">第二輪修改還在改方向，就暫停、重談範圍</td><td data-label="誰知道：">老闆</td><td data-label="有沒有留下：">沒有</td></tr></tbody></table></div><ul class="bul"><li>最依賴某一個人判斷的項目：接不接案、報多少</li><li>這個人不在時，團隊最容易猜錯的是：低估修改輪數</li><li>最值得先寫下來的一條標準：什麼案子值得接</li></ul></div></details><details class="ch"><summary><span class="ch-n">3</span><span class="ch-t">找出手上的實戰資料</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>資料類型</th><th>目前狀態</th><th>保存位置</th><th>負責人</th></tr></thead><tbody><tr><td data-label="資料類型：">客戶問題與需求</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">LINE、Email</td><td data-label="負責人：">業務</td></tr><tr><td data-label="資料類型：">成交與未成交紀錄</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">報價單在雲端，沒記沒成交的原因</td><td data-label="負責人：">業務</td></tr><tr><td data-label="資料類型：">內容成效</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">不知道哪篇作品集貼文帶來詢價</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">提案與交付案例</td><td data-label="目前狀態：">已集中</td><td data-label="保存位置：">雲端的專案資料夾</td><td data-label="負責人：">設計總監</td></tr><tr><td data-label="資料類型：">工時、成本與利潤</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">只記收入，沒記工時</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">失敗與修改紀錄</td><td data-label="目前狀態：">散落各處</td><td data-label="保存位置：">LINE 群組</td><td data-label="負責人：">無</td></tr><tr><td data-label="資料類型：">決策原因</td><td data-label="目前狀態：">未留下</td><td data-label="保存位置：">無</td><td data-label="負責人：">無</td></tr></tbody></table></div></div></details><details class="ch"><summary><span class="ch-n">4</span><span class="ch-t">挑出最值得先整理的一項</span><span class="ch-mk"></span></summary><div class="ch-body"><p>候選就是前兩張表裡，填了「只有老闆知道」「未留下」的那幾列。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>候選</th><th>常用程度</th><th>判斷影響</th><th>依賴個人</th><th>整理可行性</th><th>合計</th></tr></thead><tbody><tr><td data-label="候選：">什麼案子值得接（表 2）</td><td data-label="常用程度：">2</td><td data-label="判斷影響：">2</td><td data-label="依賴個人：">2</td><td data-label="整理可行性：">2</td><td data-label="合計：">8</td></tr><tr><td data-label="候選：">工時紀錄（表 3）</td><td data-label="常用程度：">2</td><td data-label="判斷影響：">2</td><td data-label="依賴個人：">1</td><td data-label="整理可行性：">1</td><td data-label="合計：">6</td></tr><tr><td data-label="候選：">客戶常見需求（表 3）</td><td data-label="常用程度：">1</td><td data-label="判斷影響：">1</td><td data-label="依賴個人：">1</td><td data-label="整理可行性：">1</td><td data-label="合計：">4</td></tr></tbody></table></div><p><b>本次優先整理：</b>什麼案子值得接</p><p><b>整理後，要幫團隊回答的問題：</b>這個詢價要不要接？</p></div></details><details class="ch"><summary><span class="ch-n">5</span><span class="ch-t">留下三個案例</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>案例 1（順利）｜連鎖烘焙品牌，整套識別</b></p><ul class="bul"><li>為什麼接：預算 18萬，要整套識別，品牌主每次提案都出席</li><li>結果：一輪就定稿，毛利約 45%，後來又接了包裝案</li></ul><p><b>案例 2（順利）｜新開的咖啡品牌</b></p><ul class="bul"><li>為什麼接：預算 9萬，需求寫得很完整，老闆本人對接</li><li>結果：兩輪定稿，毛利約 35%</li></ul><p><b>案例 3（失敗）｜個人工作室只做 logo</b></p><ul class="bul"><li>為什麼接：預算 2.5萬，當時案量少，想說做小案也好</li><li>結果：真正拍板的人沒出席提案，改了 7 輪，工時超出 3 倍，最後虧錢</li><li>下次調整：決策者不出席就不接，只做 logo 的案子要先寫清楚修改次數</li></ul></div></details><details class="ch"><summary><span class="ch-n">6</span><span class="ch-t">交給 AI 整理</span><span class="ch-mk"></span></summary><div class="ch-body"><p>把上面的表和案例貼給 AI（提示詞在步驟 6），它會整理出這樣的東西：</p><ul class="bul"><li><b>有案例支持的標準：</b>決策者出席提案。案例 1、2 有出席，都很順；案例 3 沒出席，改了 7 輪</li><li><b>要注意的發現：</b>預算高低不是關鍵。案例 2 預算只有案例 1 的一半，一樣順利；真正分出好壞的是「決策者在不在」</li><li><b>尚待驗證：</b>「客戶之後還有包裝、網站需求就值得投入」只有案例 1 支持，再多收幾個案例</li><li><b>資料缺口：</b>沒有工時紀錄，算不出每個案子真正賺多少</li></ul></div></details><details class="ch"><summary><span class="ch-n">7</span><span class="ch-t">放進 AI 之後</span><span class="ch-mk"></span></summary><div class="ch-body"><p>整理好的「接案判斷標準」貼進 ChatGPT 專案的指示。之後業務收到新詢價，在專案裡貼上：「新詢價：一家寵物美容店要做 logo，預算 4萬，對接的是店長，老闆不會出席」</p><p>AI 會回：</p><ul class="bul"><li>只做 logo：不符合「整套識別」</li><li>決策者不出席：不符合，這是案例 3 失敗的主因</li><li>建議：先不接；如果要接，請老闆出席第一次提案，並在報價單寫清楚修改次數</li></ul><p>以前每件詢價都要問老闆，現在業務先讓 AI 照標準篩一輪，只有標準沒寫到的才找老闆。</p></div></details></div></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">做完會得到什麼</span><h2><span class="nw">模型越強，</span><span class="nw">差別越不在模型</span></h2><p>同一個模型，你用得到，你的同行也用得到。工具會越來越便宜，也會越來越像。</p><p>AI 能做得多好，取決於你交給它什麼：</p><p>什麼值得做、什麼要拒絕、什麼才算過關，這是<b>判斷標準</b>。</p><p>哪種客戶會買、哪種案子會超支、上次為什麼失敗，這是<b>實戰資料</b>。</p><p>這兩樣買不到，只能從自己做過的案子裡累積。</p><div class="pos"><p><b>做完這份表，你會得到</b></p><p>一份公司自己的判斷標準，例如「接案判斷標準」「選題判斷標準」。每一條都有案例撐腰，放進 ChatGPT 或 Claude 之後，AI 和新人都能照著判斷，不用每次都問你。</p></div></section>
+<section class="sec" id="s2"><span class="sec-tag">做完會得到什麼</span><h2><span class="nw">模型越強，</span><span class="nw">差別越不在模型</span></h2><p>同一個模型，你用得到，你的同行也用得到。工具會越來越便宜，也會越來越像。</p><p>AI 能做得多好，取決於你交給它什麼：</p><p>什麼值得做、什麼要拒絕、什麼才算過關，這是<b>判斷標準</b>。</p><p>哪種客戶會買、哪種案子會超支、上次為什麼失敗，這是<b>實戰資料</b>。</p><p>這兩樣買不到，只能從自己做過的案子裡累積。</p><div class="pos"><p><b>做完這份表，你會得到</b></p><p>一份公司自己的判斷標準，例如「接案判斷標準」「選題判斷標準」。每一條都有案例撐腰，放進 ChatGPT 或 Claude 之後，AI 和新人都能照著判斷，不用每次都問你。</p></div></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">整份空白表</span><h2><span class="nw">想一次填完，</span><span class="nw">複製這一份</span></h2><p>每一步的空白表都可以複製，貼進 ChatGPT、Notion 或備忘錄裡填。想一次填完，直接複製下面整份，下面的步驟 1～6 再一步一步說明怎麼填。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>【判斷標準與實戰資料盤點表】
+<section class="sec" id="s3"><span class="sec-tag">整份空白表</span><h2><span class="nw">想一次填完，</span><span class="nw">複製這一份</span></h2><p>每一步的空白表都可以複製，貼進 ChatGPT、Notion 或備忘錄裡填。想一次填完，直接複製下面整份，下面的步驟 1～6 再一步一步說明怎麼填。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>【判斷標準與實戰資料盤點表】
 
 一、選一個工作
 公司／團隊：
@@ -392,7 +390,7 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 原始資料連結：
 紀錄人：</pre></div></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">步驟 1–6</span><h2>做出第一份判斷標準</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">選一個工作</span><span class="ch-mk"></span></summary><div class="ch-body"><p>不用一次整理整間公司，先讓一種常見決策有依據。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>公司／團隊：
+<section class="sec" id="s4"><span class="sec-tag">步驟 1–6</span><h2>做出第一份判斷標準</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">選一個工作</span><span class="ch-mk"></span></summary><div class="ch-body"><p>不用一次整理整間公司，先讓一種常見決策有依據。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>公司／團隊：
 填寫人：
 填寫日期：
 本次盤點的工作：
@@ -467,65 +465,22 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 以下是我的資料：
 ［貼上填好的盤點表與案例紀錄］</pre></div><p>AI 整理後，由熟悉業務的人確認標準是否成立，再交給團隊使用。</p></div></details></div></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">步驟 7</span><h2><span class="nw">放進 AI，</span><span class="nw">開始照著用</span></h2><p>確認過的標準，放進 AI：</p><ul class="bul"><li><b>ChatGPT</b>：開一個專案，把判斷標準貼進專案的指示</li><li><b>Claude</b>：開一個 Project，貼進 Project 的指示</li></ul><p>介面名稱可能因版本與語言不同而調整，以當下介面為準。</p><p>之後要判斷同一類工作時，在這個專案裡貼這段：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>以下是一個新的【選題／提案／報價】，請依照我們公司的判斷標準評估：
+<section class="sec" id="s5"><span class="sec-tag">步驟 7</span><h2><span class="nw">放進 AI，</span><span class="nw">開始照著用</span></h2><p>確認過的標準，放進 AI：</p><ul class="bul"><li><b>ChatGPT</b>：開一個專案，把判斷標準貼進專案的指示</li><li><b>Claude</b>：開一個 Project，貼進 Project 的指示</li></ul><p>介面名稱可能因版本與語言不同而調整，以當下介面為準。</p><p>之後要判斷同一類工作時，在這個專案裡貼這段：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>以下是一個新的【選題／提案／報價】，請依照我們公司的判斷標準評估：
 1. 逐條列出符合與不符合的標準
 2. 給出建議：做、不做，或調整後再做
 3. 標準沒有涵蓋的情況，標示出來問我，不要自己猜
 
 【貼上這次的內容】</pre></div><h3 class="sub-h">完成標準</h3><div class="cklist"><label class="ck"><input type="checkbox"><span>三個案例已集中保存，保留原始資料連結。</span></label><label class="ck"><input type="checkbox"><span>每個案例都有背景、決策原因與結果。</span></label><label class="ck"><input type="checkbox"><span>已整理出至少一條可供團隊參考的判斷標準，並寫明適用條件。</span></label><label class="ck"><input type="checkbox"><span>找一位未參與原案的同事，確認他能找到資料並說明下次會怎麼用。</span></label></div><p><b>每次做完一個案子，留下一次判斷的理由與結果。公司的經驗，才有機會被下一個人接著用。</b></p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

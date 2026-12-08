@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>學習方法有了<br><span class="g">接著把內容也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">LEARNING · 留言「學習」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>用AI像資優生一樣學習<br><span class="g">6組學習指令完整指引</span></h1>
     <div class="h-sub"><span class="nw">打開學習模式，</span><span class="nw">配上對的指令，</span><span class="nw">AI 就是你的私人家教</span></div>
     <p class="hero-sub">Claude、ChatGPT、Gemini 都有內建學習模式。6 組指令附填寫範例和進階追問，加上一份 7 天學習流程。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>6</b>組學習指令<i>↓</i></a></li>
-        <li><a href="#s4"><b>7</b>天學習流程<i>↓</i></a></li>
-        <li><a href="#s2">學習方法地圖<i>↓</i></a></li>
+        <li><a href="#s3"><b>6</b>組學習指令<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4"><b>7</b>天學習流程<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s2">學習方法地圖<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>先打開 AI 的學習模式</h2><p>三大 AI 都有內建的「學習模式」。打開之後，AI 會改用引導、提問、確認理解的方式跟你對話，少直接丟答案。搭配後面的指令，效果最好。</p><div class="tipline">⚠️ 各家介面會更新，按鈕名稱和位置可能和下面略有不同。找不到時，在輸入框附近的「工具」「＋」或「風格」選單裡找一下。</div><h3 class="sub-h">Claude｜學習模式（Learning）</h3><ul class="bul"><li>網址：<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></li><li>開啟方式：<ol class="steps"><li>登入 claude.ai 或打開 Claude 桌面版</li><li>點輸入框下方的工具選單（「Search and tools」或類似圖示）</li><li>選「Use style（使用風格）」→ 選「Learning（學習）」</li><li>這個對話就會維持學習模式，想關掉時切回預設風格</li></ol></li><li>特色：蘇格拉底式引導，會反問、會停下來確認你懂了沒，長對話也能維持脈絡，適合想真正搞懂概念、技術類主題</li><li>加碼：寫程式的人，Claude Code 裡也有「Learning」輸出風格，會留一部分程式碼讓你自己寫</li></ul><h3 class="sub-h">ChatGPT｜學習模式（Study mode／學習與研讀）</h3><ul class="bul"><li>網址：<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>直接開啟學習模式：<a href="https://chatgpt.com/studymode" target="_blank" rel="noopener">https://chatgpt.com/studymode</a></li><li>開啟方式：<ol class="steps"><li>開一個「一般新對話」</li><li>點輸入框的「工具／＋」→ 選「Study and learn（學習）」</li><li>或直接打開上面的 studymode 網址</li></ol></li><li>特色：所有方案都能用，網頁版和 iOS、Android 都有，可上傳講義、PDF、照片一起學，有開記憶功能的話會記得你的學習目標</li><li>注意：學習模式在 GPTs 和「專案（Projects）」裡面不能用，請開一般對話</li></ul><h3 class="sub-h">Gemini｜引導式學習（Guided Learning）</h3><ul class="bul"><li>網址：<a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li>開啟方式：<ol class="steps"><li>登入 Google 帳號，打開 gemini.google.com</li><li>在輸入框找到「工具」（部分版本在「＋／新增檔案」→「更多工具」）</li><li>選「Guided Learning（引導式學習）」，手機版通常叫「Learn」</li></ol></li><li>特色：會搭配圖片、圖表、影片解釋，可以貼 YouTube 連結請它把影片變成測驗或學習筆記</li><li>注意：需要登入才能使用</li></ul><h3 class="sub-h">沒有學習模式也能用</h3><p>後面 6 組指令在「一般模式」也完全有效，指令本身已經寫好教學規則。學習模式是加分，不是必要條件。</p><h3 class="sub-h">三個 AI 怎麼選</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>情境</th><th>推薦</th></tr></thead><tbody><tr><td data-label="情境：">想把一個概念真正想通、技術類主題、長時間深度學習</td><td data-label="推薦：">Claude</td></tr><tr><td data-label="情境：">考前複習、快速出題、手邊有講義照片要一起讀</td><td data-label="推薦：">ChatGPT</td></tr><tr><td data-label="情境：">需要圖表、影片輔助，或想把 YouTube 影片變成教材</td><td data-label="推薦：">Gemini</td></tr></tbody></table></div><p>用哪個都可以，挑你平常最順手的那個就好。</p></section>
+<section class="sec" id="s1"><h2>先打開 AI 的學習模式</h2><p>三大 AI 都有內建的「學習模式」。打開之後，AI 會改用引導、提問、確認理解的方式跟你對話，少直接丟答案。搭配後面的指令，效果最好。</p><div class="tipline">⚠️ 各家介面會更新，按鈕名稱和位置可能和下面略有不同。找不到時，在輸入框附近的「工具」「＋」或「風格」選單裡找一下。</div><h3 class="sub-h">Claude｜學習模式（Learning）</h3><ul class="bul"><li>網址：<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></li><li>開啟方式：<ol class="steps"><li>登入 claude.ai 或打開 Claude 桌面版</li><li>點輸入框下方的工具選單（「Search and tools」或類似圖示）</li><li>選「Use style（使用風格）」→ 選「Learning（學習）」</li><li>這個對話就會維持學習模式，想關掉時切回預設風格</li></ol></li><li>特色：蘇格拉底式引導，會反問、會停下來確認你懂了沒，長對話也能維持脈絡，適合想真正搞懂概念、技術類主題</li><li>加碼：寫程式的人，Claude Code 裡也有「Learning」輸出風格，會留一部分程式碼讓你自己寫</li></ul><h3 class="sub-h">ChatGPT｜學習模式（Study mode／學習與研讀）</h3><ul class="bul"><li>網址：<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>直接開啟學習模式：<a href="https://chatgpt.com/studymode" target="_blank" rel="noopener">https://chatgpt.com/studymode</a></li><li>開啟方式：<ol class="steps"><li>開一個「一般新對話」</li><li>點輸入框的「工具／＋」→ 選「Study and learn（學習）」</li><li>或直接打開上面的 studymode 網址</li></ol></li><li>特色：所有方案都能用，網頁版和 iOS、Android 都有，可上傳講義、PDF、照片一起學，有開記憶功能的話會記得你的學習目標</li><li>注意：學習模式在 GPTs 和「專案（Projects）」裡面不能用，請開一般對話</li></ul><h3 class="sub-h">Gemini｜引導式學習（Guided Learning）</h3><ul class="bul"><li>網址：<a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li>開啟方式：<ol class="steps"><li>登入 Google 帳號，打開 gemini.google.com</li><li>在輸入框找到「工具」（部分版本在「＋／新增檔案」→「更多工具」）</li><li>選「Guided Learning（引導式學習）」，手機版通常叫「Learn」</li></ol></li><li>特色：會搭配圖片、圖表、影片解釋，可以貼 YouTube 連結請它把影片變成測驗或學習筆記</li><li>注意：需要登入才能使用</li></ul><h3 class="sub-h">沒有學習模式也能用</h3><p>後面 6 組指令在「一般模式」也完全有效，指令本身已經寫好教學規則。學習模式是加分，不是必要條件。</p><h3 class="sub-h">三個 AI 怎麼選</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>情境</th><th>推薦</th></tr></thead><tbody><tr><td data-label="情境：">想把一個概念真正想通、技術類主題、長時間深度學習</td><td data-label="推薦：">Claude</td></tr><tr><td data-label="情境：">考前複習、快速出題、手邊有講義照片要一起讀</td><td data-label="推薦：">ChatGPT</td></tr><tr><td data-label="情境：">需要圖表、影片輔助，或想把 YouTube 影片變成教材</td><td data-label="推薦：">Gemini</td></tr></tbody></table></div><p>用哪個都可以，挑你平常最順手的那個就好。</p></section>
 
-<section class="sec fade" id="s2"><h2><span class="nw">學習方法地圖：</span><span class="nw">什麼情況用哪一招</span></h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你現在的狀況</th><th>用這招</th></tr></thead><tbody><tr><td data-label="你現在的狀況：">想學新東西，不知道從哪開始</td><td data-label="用這招：">指令 1｜客製化學習路徑</td></tr><tr><td data-label="你現在的狀況：">看了解釋還是不懂、術語太多</td><td data-label="用這招：">指令 2｜用生活類比秒懂</td></tr><tr><td data-label="你現在的狀況：">好像懂了，但說不出為什麼</td><td data-label="用這招：">指令 3｜蘇格拉底式提問</td></tr><tr><td data-label="你現在的狀況：">手上有一堆筆記、講義、文章</td><td data-label="用這招：">指令 4｜把筆記變成課程</td></tr><tr><td data-label="你現在的狀況：">想確認自己是不是真的懂</td><td data-label="用這招：">指令 5｜費曼學習法</td></tr><tr><td data-label="你現在的狀況：">學完了，想抓出弱點、準備考試</td><td data-label="用這招：">指令 6｜主動回想測驗</td></tr></tbody></table></div><h3 class="sub-h">使用前的 3 個小提醒</h3><ol class="steps"><li><b>［ ］裡面的文字換成你的內容</b>，例如［主題］換成「Excel 樞紐分析表」</li><li><b>一個主題開一個對話</b>，AI 才不會把不同主題混在一起</li><li><b>主題越具體越好</b>：「學行銷」太大，「學 IG 輪播貼文的封面設計」剛好</li></ol></section>
+<section class="sec" id="s2"><h2><span class="nw">學習方法地圖：</span><span class="nw">什麼情況用哪一招</span></h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>你現在的狀況</th><th>用這招</th></tr></thead><tbody><tr><td data-label="你現在的狀況：">想學新東西，不知道從哪開始</td><td data-label="用這招：">指令 1｜客製化學習路徑</td></tr><tr><td data-label="你現在的狀況：">看了解釋還是不懂、術語太多</td><td data-label="用這招：">指令 2｜用生活類比秒懂</td></tr><tr><td data-label="你現在的狀況：">好像懂了，但說不出為什麼</td><td data-label="用這招：">指令 3｜蘇格拉底式提問</td></tr><tr><td data-label="你現在的狀況：">手上有一堆筆記、講義、文章</td><td data-label="用這招：">指令 4｜把筆記變成課程</td></tr><tr><td data-label="你現在的狀況：">想確認自己是不是真的懂</td><td data-label="用這招：">指令 5｜費曼學習法</td></tr><tr><td data-label="你現在的狀況：">學完了，想抓出弱點、準備考試</td><td data-label="用這招：">指令 6｜主動回想測驗</td></tr></tbody></table></div><h3 class="sub-h">使用前的 3 個小提醒</h3><ol class="steps"><li><b>［ ］裡面的文字換成你的內容</b>，例如［主題］換成「Excel 樞紐分析表」</li><li><b>一個主題開一個對話</b>，AI 才不會把不同主題混在一起</li><li><b>主題越具體越好</b>：「學行銷」太大，「學 IG 輪播貼文的封面設計」剛好</li></ol></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">6組指令</span><h2>6 組學習指令一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">指令 1</span><span class="ch-t">客製化學習路徑</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">適合誰</h4><p>想學一個新領域，但不知道順序、不知道要花多久的人。</p><h4 class="h4">為什麼有效</h4><p>多數人學不好，是因為順序錯了：還沒打底就跳進進階內容，越學越亂。這組指令先讓 AI 評估你的程度，再排出一份有週次、有每日任務、有檢查點的課表，每週還會依你的表現調整。</p><h4 class="h4">完整指令（複製使用）</h4><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請擔任我的私人家教，帶我學會［主題］。
+<section class="sec" id="s3"><span class="sec-tag">6組指令</span><h2>6 組學習指令一個一個看</h2><div class="acc"><details class="ch" open><summary><span class="ch-n">指令 1</span><span class="ch-t">客製化學習路徑</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">適合誰</h4><p>想學一個新領域，但不知道順序、不知道要花多久的人。</p><h4 class="h4">為什麼有效</h4><p>多數人學不好，是因為順序錯了：還沒打底就跳進進階內容，越學越亂。這組指令先讓 AI 評估你的程度，再排出一份有週次、有每日任務、有檢查點的課表，每週還會依你的表現調整。</p><h4 class="h4">完整指令（複製使用）</h4><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請擔任我的私人家教，帶我學會［主題］。
 
 【我的狀況】
 - 目前程度：［例如：完全新手／學過一點基礎／有實作經驗］
@@ -445,66 +443,23 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 - 針對弱點的 3 題加強練習
 - 建議下次複習的時間（例如：明天、3 天後、1 週後）</pre></div><h4 class="h4">搭配間隔複習</h4><p>學完當天測一次，隔天、3 天後、7 天後各測一次，每次都把上一次的測驗報告貼給 AI，請它「針對我上次的弱點出題」。這是讓知識留下來最有效的做法。</p><h4 class="h4">進階追問</h4><ul class="bul"><li>「只針對我答錯的概念，再出 5 題不同情境的題目。」</li><li>「把今天的弱點整理成表格，我下次複習時貼給你。」</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s4"><h2><span class="nw">組合技：</span><span class="nw">一個主題的 7 天學習流程</span></h2><p>單用一招有效，串起來用效果最好。以下是我自己學新主題時的流程：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>天數</th><th>做什麼</th><th>用哪招</th></tr></thead><tbody><tr><td data-label="天數：">Day 1</td><td data-label="做什麼：">評估程度、排出學習路徑</td><td data-label="用哪招：">指令 1</td></tr><tr><td data-label="天數：">Day 2</td><td data-label="做什麼：">用類比建立核心概念的直覺</td><td data-label="用哪招：">指令 2</td></tr><tr><td data-label="天數：">Day 3</td><td data-label="做什麼：">把蒐集到的文章、影片字幕變成課程</td><td data-label="用哪招：">指令 4</td></tr><tr><td data-label="天數：">Day 4</td><td data-label="做什麼：">針對最難的觀念，用提問自己推出來</td><td data-label="用哪招：">指令 3</td></tr><tr><td data-label="天數：">Day 5</td><td data-label="做什麼：">用自己的話講一遍，找出漏洞</td><td data-label="用哪招：">指令 5</td></tr><tr><td data-label="天數：">Day 6</td><td data-label="做什麼：">全面測驗，抓出弱點</td><td data-label="用哪招：">指令 6</td></tr><tr><td data-label="天數：">Day 7</td><td data-label="做什麼：">只針對弱點複習，再測一次</td><td data-label="用哪招：">指令 6＋指令 3</td></tr></tbody></table></div><div class="tipline">💡 小技巧：每天結束前請 AI 「幫我整理今天的學習摘要」，貼到 Notion。7 天後，你會有一份自己的完整學習筆記。</div></section>
+<section class="sec" id="s4"><h2><span class="nw">組合技：</span><span class="nw">一個主題的 7 天學習流程</span></h2><p>單用一招有效，串起來用效果最好。以下是我自己學新主題時的流程：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>天數</th><th>做什麼</th><th>用哪招</th></tr></thead><tbody><tr><td data-label="天數：">Day 1</td><td data-label="做什麼：">評估程度、排出學習路徑</td><td data-label="用哪招：">指令 1</td></tr><tr><td data-label="天數：">Day 2</td><td data-label="做什麼：">用類比建立核心概念的直覺</td><td data-label="用哪招：">指令 2</td></tr><tr><td data-label="天數：">Day 3</td><td data-label="做什麼：">把蒐集到的文章、影片字幕變成課程</td><td data-label="用哪招：">指令 4</td></tr><tr><td data-label="天數：">Day 4</td><td data-label="做什麼：">針對最難的觀念，用提問自己推出來</td><td data-label="用哪招：">指令 3</td></tr><tr><td data-label="天數：">Day 5</td><td data-label="做什麼：">用自己的話講一遍，找出漏洞</td><td data-label="用哪招：">指令 5</td></tr><tr><td data-label="天數：">Day 6</td><td data-label="做什麼：">全面測驗，抓出弱點</td><td data-label="用哪招：">指令 6</td></tr><tr><td data-label="天數：">Day 7</td><td data-label="做什麼：">只針對弱點複習，再測一次</td><td data-label="用哪招：">指令 6＋指令 3</td></tr></tbody></table></div><div class="tipline">💡 小技巧：每天結束前請 AI 「幫我整理今天的學習摘要」，貼到 Notion。7 天後，你會有一份自己的完整學習筆記。</div></section>
 
-<section class="sec fade" id="s5"><h2>讓效果翻倍的 5 個使用習慣</h2><ol class="steps"><li><b>主題切小</b>：一次學一個具體技能，比一次學一整個領域快很多</li><li><b>一定要回答</b>：AI 問你問題時，認真寫答案，就算不確定也寫出想法</li><li><b>一個主題一個對話</b>：方便之後回來接著學，也避免內容混雜</li><li><b>重要資訊要查證</b>：AI 會出錯，考試、健康、法律、財務相關內容，請對照原始資料</li><li><b>輸出才算學會</b>：學完試著寫一篇貼文、做一份簡報、教一個朋友，這一步最能固化記憶</li></ol></section>
+<section class="sec" id="s5"><h2>讓效果翻倍的 5 個使用習慣</h2><ol class="steps"><li><b>主題切小</b>：一次學一個具體技能，比一次學一整個領域快很多</li><li><b>一定要回答</b>：AI 問你問題時，認真寫答案，就算不確定也寫出想法</li><li><b>一個主題一個對話</b>：方便之後回來接著學，也避免內容混雜</li><li><b>重要資訊要查證</b>：AI 會出錯，考試、健康、法律、財務相關內容，請對照原始資料</li><li><b>輸出才算學會</b>：學完試著寫一篇貼文、做一份簡報、教一個朋友，這一步最能固化記憶</li></ol></section>
 
-<section class="sec fade" id="s6"><h2>常見問題</h2><p><b>Q：一定要付費版才能用嗎？</b><br>不用。三家的學習模式目前免費版都能使用，6 組指令在免費版也都有效。付費版的差別主要在使用額度和模型能力。</p><p><b>Q：學習模式和一般模式差在哪？</b><br>一般模式傾向直接給答案；學習模式會引導、提問、確認你是否理解。想快速查資料用一般模式，想真正學會用學習模式。</p><p><b>Q：找不到學習模式的按鈕怎麼辦？</b><br>各家介面常更新。先確認是登入狀態、開的是一般新對話（ChatGPT 的專案和 GPTs 裡沒有學習模式），再到輸入框附近的「工具」「＋」「風格」選單找。真的找不到，直接用指令也可以。</p><p><b>Q：可以用語音學嗎？</b><br>可以。通勤時開語音模式，搭配指令 2 或指令 3，就是一堂隨身家教課。</p><p><b>Q：英文、證照、程式、行銷都能用嗎？</b><br>都可以。這 6 組指令是學習方法，適用任何主題。</p></section>
+<section class="sec" id="s6"><h2>常見問題</h2><p><b>Q：一定要付費版才能用嗎？</b><br>不用。三家的學習模式目前免費版都能使用，6 組指令在免費版也都有效。付費版的差別主要在使用額度和模型能力。</p><p><b>Q：學習模式和一般模式差在哪？</b><br>一般模式傾向直接給答案；學習模式會引導、提問、確認你是否理解。想快速查資料用一般模式，想真正學會用學習模式。</p><p><b>Q：找不到學習模式的按鈕怎麼辦？</b><br>各家介面常更新。先確認是登入狀態、開的是一般新對話（ChatGPT 的專案和 GPTs 裡沒有學習模式），再到輸入框附近的「工具」「＋」「風格」選單找。真的找不到，直接用指令也可以。</p><p><b>Q：可以用語音學嗎？</b><br>可以。通勤時開語音模式，搭配指令 2 或指令 3，就是一堂隨身家教課。</p><p><b>Q：英文、證照、程式、行銷都能用嗎？</b><br>都可以。這 6 組指令是學習方法，適用任何主題。</p></section>
 
-<section class="sec fade" id="s7"><h2>最後</h2><p>學東西慢，多半跟天分無關，差在方法和工具。</p><p>現在你手上有 6 組指令和三個隨時待命的 AI 家教。挑一個你拖了很久沒學的主題，今天就用指令 1 開始。</p><p>如果你想看更多：</p><ul class="bul"><li>AI 工具的實際用法與工作流</li><li>用 AI 做內容、經營自媒體</li><li>AI × 自媒體變現的真實操作</li></ul></section>
+<section class="sec" id="s7"><h2>最後</h2><p>學東西慢，多半跟天分無關，差在方法和工具。</p><p>現在你手上有 6 組指令和三個隨時待命的 AI 家教。挑一個你拖了很久沒學的主題，今天就用指令 1 開始。</p><p>如果你想看更多：</p><ul class="bul"><li>AI 工具的實際用法與工作流</li><li>用 AI 做內容、經營自媒體</li><li>AI × 自媒體變現的真實操作</li></ul></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

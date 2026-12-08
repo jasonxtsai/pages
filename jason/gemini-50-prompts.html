@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>指令會用了<br><span class="g">接著把內容也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">GEMINI · 50個萬用指令</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>50個Gemini萬用指令<br><span class="g">小老闆的AI工作包</span></h1>
     <div class="h-sub"><span class="nw">品牌、</span><span class="nw">行銷、</span><span class="nw">客服、</span><span class="nw">報價、</span><span class="nw">財務、</span><span class="nw">人資，</span><span class="nw">十個場景直接複製</span></div>
     <p class="hero-sub">適合小店老闆、工作室、個人品牌、一人公司和5到30人的小團隊。50個指令分十大類，附 Gemini 上手設定和專屬 Gem 的做法。</p>
@@ -310,25 +308,25 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s4"><b>50</b>個萬用指令<i>↓</i></a></li>
-        <li><a href="#s5">做成專屬 Gem<i>↓</i></a></li>
-        <li><a href="#s7"><b>5</b>個常犯的錯<i>↓</i></a></li>
+        <li><a href="#s4"><b>50</b>個萬用指令<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">做成專屬 Gem<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s7"><b>5</b>個常犯的錯<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份檔案怎麼用（3 分鐘上手）</h2><h3 class="sub-h">1. 看懂符號</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>符號</th><th>意思</th><th>範例</th></tr></thead><tbody><tr><td data-label="符號："><code>【 】</code></td><td data-label="意思：">換成你自己的資訊</td><td data-label="範例：">【台中北屯的手搖飲店】</td></tr><tr><td data-label="符號："><code>（選填）</code></td><td data-label="意思：">有就填，沒有就刪掉</td><td data-label="範例：">（目前客單價 80 元）</td></tr><tr><td data-label="符號：">🟦</td><td data-label="意思：">建議在 Gemini 使用</td><td data-label="範例：">—</td></tr><tr><td data-label="符號：">🟩</td><td data-label="意思：">建議搭配 NotebookLM</td><td data-label="範例：">—</td></tr><tr><td data-label="符號：">🟨</td><td data-label="意思：">建議開 Deep Research</td><td data-label="範例：">—</td></tr></tbody></table></div><h3 class="sub-h">2. 萬用指令公式</h3><p>所有 50 個指令都照這個骨架寫成。你之後要自己寫，也照這個公式：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色：你是【誰】
+<section class="sec" id="s1"><h2>這份檔案怎麼用（3 分鐘上手）</h2><h3 class="sub-h">1. 看懂符號</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>符號</th><th>意思</th><th>範例</th></tr></thead><tbody><tr><td data-label="符號："><code>【 】</code></td><td data-label="意思：">換成你自己的資訊</td><td data-label="範例：">【台中北屯的手搖飲店】</td></tr><tr><td data-label="符號："><code>（選填）</code></td><td data-label="意思：">有就填，沒有就刪掉</td><td data-label="範例：">（目前客單價 80 元）</td></tr><tr><td data-label="符號：">🟦</td><td data-label="意思：">建議在 Gemini 使用</td><td data-label="範例：">—</td></tr><tr><td data-label="符號：">🟩</td><td data-label="意思：">建議搭配 NotebookLM</td><td data-label="範例：">—</td></tr><tr><td data-label="符號：">🟨</td><td data-label="意思：">建議開 Deep Research</td><td data-label="範例：">—</td></tr></tbody></table></div><h3 class="sub-h">2. 萬用指令公式</h3><p>所有 50 個指令都照這個骨架寫成。你之後要自己寫，也照這個公式：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色：你是【誰】
 任務：幫我【做什麼】
 背景：我的狀況是【資訊】
 格式：用【表格 / 條列 / 300 字】輸出
 限制：不要【什麼】，要【什麼】</pre></div><p>AI 給的東西爛，九成是背景給太少。背景寫越具體，結果越能直接用。</p><h3 class="sub-h">3. 三個習慣，效果直接翻倍</h3><ol class="steps"><li><b>先餵資料再下指令</b>：把你的菜單、價目表、舊文案先貼上去或上傳檔案。</li><li><b>一次只做一件事</b>：一個指令只交代一個任務，做完再接下一步。</li><li><b>追問比重問有效</b>：結果不滿意，直接回「第 2 點太空泛，給我具體數字和例子」。</li></ol></section>
 
-<section class="sec fade" id="s2"><h2><span class="nw">AI 工具地圖：</span><span class="nw">連結與使用分工</span></h2><p>這份指令以 Gemini 為主，但每一條都能丟到其他 AI。先搞清楚每個工具擅長什麼：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最擅長</th><th>適合拿來做</th></tr></thead><tbody><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="最擅長：">跟 Google 生態串接、多模態、長文件</td><td data-label="適合拿來做：">日常主力、讀 Gmail / 雲端硬碟、分析圖片與 PDF</td></tr><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="最擅長：">只根據你上傳的資料回答，幻覺少</td><td data-label="適合拿來做：">整理內部文件、SOP、會議記錄、產品知識庫</td></tr><tr><td data-label="工具："><b>Google AI Studio</b></td><td data-label="連結："><a href="https://aistudio.google.com/" target="_blank" rel="noopener">https://aistudio.google.com</a></td><td data-label="最擅長：">免費測試 Gemini 模型、調參數</td><td data-label="適合拿來做：">想試新模型、做長文件處理的人</td></tr><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="最擅長：">生態完整、生圖方便</td><td data-label="適合拿來做：">文案發想、生圖、日常雜事</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="最擅長：">中文寫作細膩、長文邏輯穩</td><td data-label="適合拿來做：">長文案、企劃書、需要語感的內容</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="最擅長：">即時搜尋並附來源</td><td data-label="適合拿來做：">查市場資訊、競品動態、確認事實</td></tr></tbody></table></div><div class="tipline">💡 <b>所長的分工建議</b><br>查資料用 Perplexity 或 Gemini Deep Research → 整理內部文件用 NotebookLM → 寫東西用 Gemini 或 Claude → 生圖用 ChatGPT。<br>一個工具包山包海，品質通常普普。分工用，每一步都更準。</div></section>
+<section class="sec" id="s2"><h2><span class="nw">AI 工具地圖：</span><span class="nw">連結與使用分工</span></h2><p>這份指令以 Gemini 為主，但每一條都能丟到其他 AI。先搞清楚每個工具擅長什麼：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>最擅長</th><th>適合拿來做</th></tr></thead><tbody><tr><td data-label="工具："><b>Gemini</b></td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="最擅長：">跟 Google 生態串接、多模態、長文件</td><td data-label="適合拿來做：">日常主力、讀 Gmail / 雲端硬碟、分析圖片與 PDF</td></tr><tr><td data-label="工具："><b>NotebookLM</b></td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="最擅長：">只根據你上傳的資料回答，幻覺少</td><td data-label="適合拿來做：">整理內部文件、SOP、會議記錄、產品知識庫</td></tr><tr><td data-label="工具："><b>Google AI Studio</b></td><td data-label="連結："><a href="https://aistudio.google.com/" target="_blank" rel="noopener">https://aistudio.google.com</a></td><td data-label="最擅長：">免費測試 Gemini 模型、調參數</td><td data-label="適合拿來做：">想試新模型、做長文件處理的人</td></tr><tr><td data-label="工具："><b>ChatGPT</b></td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="最擅長：">生態完整、生圖方便</td><td data-label="適合拿來做：">文案發想、生圖、日常雜事</td></tr><tr><td data-label="工具："><b>Claude</b></td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="最擅長：">中文寫作細膩、長文邏輯穩</td><td data-label="適合拿來做：">長文案、企劃書、需要語感的內容</td></tr><tr><td data-label="工具："><b>Perplexity</b></td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="最擅長：">即時搜尋並附來源</td><td data-label="適合拿來做：">查市場資訊、競品動態、確認事實</td></tr></tbody></table></div><div class="tipline">💡 <b>所長的分工建議</b><br>查資料用 Perplexity 或 Gemini Deep Research → 整理內部文件用 NotebookLM → 寫東西用 Gemini 或 Claude → 生圖用 ChatGPT。<br>一個工具包山包海，品質通常普普。分工用，每一步都更準。</div></section>
 
-<section class="sec fade" id="s3"><h2>Gemini 上手設定（第一次用必看）</h2><div class="tipline">各平台介面會更新，以下以功能為主，位置若有調整，找同名按鈕即可。</div><h3 class="sub-h">基本操作</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a> ，用 Google 帳號登入。</li><li>對話框左邊的「＋」可以<b>上傳檔案</b>：PDF、圖片、Excel、Word 都能丟。</li><li>對話框下方的<b>工具</b>選單，可以開啟 <b>Deep Research（深度研究）</b> 和 <b>Canvas（畫布）</b>。</li></ol><h3 class="sub-h">三個一定要會的功能</h3><p><b>① Deep Research（深度研究）</b><br>適合：市場調查、競品分析、產業趨勢。<br>用法：開啟後輸入研究主題，Gemini 會先列出研究計畫，你確認後它會自己搜尋大量網頁，幾分鐘後交出一份附來源的報告。<br>本檔案標 🟨 的指令都建議開這個。</p><p><b>② Canvas（畫布）</b><br>適合：寫長文案、改企劃書、做簡單網頁。<br>用法：開啟後，結果會出現在右側可編輯的文件區，你可以直接反白某一段，要求 AI 只改那一段。</p><p><b>③ Gem（自訂 AI 助理）</b><br>適合：每天重複做的事，例如回客服、寫貼文。<br>用法：左側選單找到「Gem」→ 新增 Gem → 在指示欄寫好角色、規則、品牌語氣 → 存檔。之後每次打開就不用重新交代背景。<br>本檔案最後一段會教你把常用指令做成 Gem。</p><h3 class="sub-h">連接 Google 服務</h3><p>在設定中開啟擴充功能（Apps）後，可以在對話中輸入 <code>@Gmail</code>、<code>@Google 雲端硬碟</code>，讓 Gemini 直接讀你的信件和檔案。例如：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>@Gmail 幫我找出這週所有客戶詢價的信，整理成表格：客戶名稱、詢問產品、數量、是否已回覆。</pre></div></section>
+<section class="sec" id="s3"><h2>Gemini 上手設定（第一次用必看）</h2><div class="tipline">各平台介面會更新，以下以功能為主，位置若有調整，找同名按鈕即可。</div><h3 class="sub-h">基本操作</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a> ，用 Google 帳號登入。</li><li>對話框左邊的「＋」可以<b>上傳檔案</b>：PDF、圖片、Excel、Word 都能丟。</li><li>對話框下方的<b>工具</b>選單，可以開啟 <b>Deep Research（深度研究）</b> 和 <b>Canvas（畫布）</b>。</li></ol><h3 class="sub-h">三個一定要會的功能</h3><p><b>① Deep Research（深度研究）</b><br>適合：市場調查、競品分析、產業趨勢。<br>用法：開啟後輸入研究主題，Gemini 會先列出研究計畫，你確認後它會自己搜尋大量網頁，幾分鐘後交出一份附來源的報告。<br>本檔案標 🟨 的指令都建議開這個。</p><p><b>② Canvas（畫布）</b><br>適合：寫長文案、改企劃書、做簡單網頁。<br>用法：開啟後，結果會出現在右側可編輯的文件區，你可以直接反白某一段，要求 AI 只改那一段。</p><p><b>③ Gem（自訂 AI 助理）</b><br>適合：每天重複做的事，例如回客服、寫貼文。<br>用法：左側選單找到「Gem」→ 新增 Gem → 在指示欄寫好角色、規則、品牌語氣 → 存檔。之後每次打開就不用重新交代背景。<br>本檔案最後一段會教你把常用指令做成 Gem。</p><h3 class="sub-h">連接 Google 服務</h3><p>在設定中開啟擴充功能（Apps）後，可以在對話中輸入 <code>@Gmail</code>、<code>@Google 雲端硬碟</code>，讓 Gemini 直接讀你的信件和檔案。例如：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>@Gmail 幫我找出這週所有客戶詢價的信，整理成表格：客戶名稱、詢問產品、數量、是否已回覆。</pre></div></section>
 
-<section class="sec fade" id="s4"><h2>50 個 Gemini 萬用指令</h2><p>分成 10 大類，每類 5 個。建議先挑你最痛的那一類開始用。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>分類</th><th>指令編號</th></tr></thead><tbody><tr><td data-label="分類：">一、品牌定位與商業策略</td><td data-label="指令編號：">01–05</td></tr><tr><td data-label="分類：">二、市場與競品研究</td><td data-label="指令編號：">06–10</td></tr><tr><td data-label="分類：">三、社群內容規劃</td><td data-label="指令編號：">11–15</td></tr><tr><td data-label="分類：">四、文案與廣告</td><td data-label="指令編號：">16–20</td></tr><tr><td data-label="分類：">五、客服與顧客溝通</td><td data-label="指令編號：">21–25</td></tr><tr><td data-label="分類：">六、銷售與報價</td><td data-label="指令編號：">26–30</td></tr><tr><td data-label="分類：">七、營運與 SOP</td><td data-label="指令編號：">31–35</td></tr><tr><td data-label="分類：">八、財務與數據分析</td><td data-label="指令編號：">36–40</td></tr><tr><td data-label="分類：">九、人資與團隊管理</td><td data-label="指令編號：">41–45</td></tr><tr><td data-label="分類：">十、老闆個人效率</td><td data-label="指令編號：">46–50</td></tr></tbody></table></div><div class="acc"><details class="ch" open><summary><span class="ch-n">第一部分</span><span class="ch-t">品牌定位與商業策略</span><span class="ch-mk"></span></summary><div class="ch-body"><p>01｜一句話講清楚你在賣什麼 🟦</p><p><b>適用情境</b>：別人問「你在做什麼」，你講了三分鐘對方還是聽不懂。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位品牌定位顧問。
+<section class="sec" id="s4"><h2>50 個 Gemini 萬用指令</h2><p>分成 10 大類，每類 5 個。建議先挑你最痛的那一類開始用。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>分類</th><th>指令編號</th></tr></thead><tbody><tr><td data-label="分類：">一、品牌定位與商業策略</td><td data-label="指令編號：">01–05</td></tr><tr><td data-label="分類：">二、市場與競品研究</td><td data-label="指令編號：">06–10</td></tr><tr><td data-label="分類：">三、社群內容規劃</td><td data-label="指令編號：">11–15</td></tr><tr><td data-label="分類：">四、文案與廣告</td><td data-label="指令編號：">16–20</td></tr><tr><td data-label="分類：">五、客服與顧客溝通</td><td data-label="指令編號：">21–25</td></tr><tr><td data-label="分類：">六、銷售與報價</td><td data-label="指令編號：">26–30</td></tr><tr><td data-label="分類：">七、營運與 SOP</td><td data-label="指令編號：">31–35</td></tr><tr><td data-label="分類：">八、財務與數據分析</td><td data-label="指令編號：">36–40</td></tr><tr><td data-label="分類：">九、人資與團隊管理</td><td data-label="指令編號：">41–45</td></tr><tr><td data-label="分類：">十、老闆個人效率</td><td data-label="指令編號：">46–50</td></tr></tbody></table></div><div class="acc"><details class="ch" open><summary><span class="ch-n">第一部分</span><span class="ch-t">品牌定位與商業策略</span><span class="ch-mk"></span></summary><div class="ch-body"><p>01｜一句話講清楚你在賣什麼 🟦</p><p><b>適用情境</b>：別人問「你在做什麼」，你講了三分鐘對方還是聽不懂。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位品牌定位顧問。
 我的生意是【產品或服務】，主要客人是【客群描述】，價格帶在【價格】。
 我跟同業最大的不同是【你覺得的差異】。
 請幫我寫出 10 個版本的「一句話介紹」，每句 25 字以內。
@@ -588,7 +586,7 @@ A 欄：【】，B 欄：【】，C 欄：【】
 請用提問方式帶我復盤，一次問一題，等我回答再問下一題，共 5 題。
 最後幫我整理出：本月學到什麼、下個月的 3 個重點、要停止做的 1 件事。</pre></div></div></details></div></section>
 
-<section class="sec fade" id="s5"><h2><span class="nw">進階：</span><span class="nw">把常用指令做成專屬 Gem</span></h2><p>同一個指令每天用，每次都要重貼背景資訊很浪費時間。做成 Gem 一勞永逸。</p><h3 class="sub-h">步驟</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li>左側選單找到 <b>Gem</b> → 選擇新增</li><li><b>名稱</b>：例如「我的客服助理」「每週貼文助理」</li><li><b>指示</b>：貼上以下模板，把括號填好</li><li>可以上傳<b>知識檔案</b>（價目表、品牌手冊、FAQ）</li><li>儲存，之後從左側直接打開使用</li></ol><h3 class="sub-h">Gem 指示模板</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre># 角色
+<section class="sec" id="s5"><h2><span class="nw">進階：</span><span class="nw">把常用指令做成專屬 Gem</span></h2><p>同一個指令每天用，每次都要重貼背景資訊很浪費時間。做成 Gem 一勞永逸。</p><h3 class="sub-h">步驟</h3><ol class="steps"><li>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li>左側選單找到 <b>Gem</b> → 選擇新增</li><li><b>名稱</b>：例如「我的客服助理」「每週貼文助理」</li><li><b>指示</b>：貼上以下模板，把括號填好</li><li>可以上傳<b>知識檔案</b>（價目表、品牌手冊、FAQ）</li><li>儲存，之後從左側直接打開使用</li></ol><h3 class="sub-h">Gem 指示模板</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre># 角色
 你是【品牌名稱】的【職務，例如：社群小編 / 客服 / 業務助理】。
 
 # 品牌資訊
@@ -609,64 +607,21 @@ A 欄：【】，B 欄：【】，C 欄：【】
 # 遇到不確定的情況
 資料裡沒有的資訊，直接說不知道，並提醒我確認。</pre></div><h3 class="sub-h">所長推薦先做的 3 個 Gem</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>Gem 名稱</th><th>對應指令</th><th>每週省下時間（估）</th></tr></thead><tbody><tr><td data-label="Gem 名稱：">客服回覆助理</td><td data-label="對應指令：">21、22、25</td><td data-label="每週省下時間（估）：">3–5 小時</td></tr><tr><td data-label="Gem 名稱：">社群內容助理</td><td data-label="對應指令：">11、12、14</td><td data-label="每週省下時間（估）：">4–6 小時</td></tr><tr><td data-label="Gem 名稱：">文案改寫助理</td><td data-label="對應指令：">16、18、19</td><td data-label="每週省下時間（估）：">2–3 小時</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s6"><h2><span class="nw">同一個指令，</span><span class="nw">換到其他 AI 怎麼用</span></h2><p>這 50 個指令都能直接貼到其他 AI，幾個小調整讓效果更好：</p><h3 class="sub-h">ChatGPT（<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a>）</h3><ul class="bul"><li>指令直接貼上就能用。</li><li>Gem 的對應功能叫 <b>GPTs</b>（自訂 GPT），或在 <b>Projects（專案）</b> 裡放檔案與指示。</li><li>要查即時資訊，開啟搜尋功能；要深度研究，使用 Deep Research。</li><li>需要配圖時，直接在同一個對話要求生圖。</li></ul><h3 class="sub-h">Claude（<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a>）</h3><ul class="bul"><li>寫長文案、企劃書、品牌故事（指令 16、20、27）特別順。</li><li>Gem 的對應功能是 <b>Projects（專案）</b>：把品牌資料上傳到專案知識庫，寫好專案指示，之後在專案裡開的對話都會套用。</li><li>可以要求它用 Artifact 輸出，方便直接複製或下載成檔案。</li></ul><h3 class="sub-h">NotebookLM（<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a>）</h3><ul class="bul"><li>適合指令 21、35、48 這類「根據我的資料回答」的任務。</li><li>只根據你上傳的來源回答，比較不會亂編。</li><li>可以把整理好的資料生成語音摘要，通勤時用聽的。</li></ul><h3 class="sub-h">Perplexity（<a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a>）</h3><ul class="bul"><li>適合指令 05–08 的研究類任務。</li><li>每個答案都附來源連結，方便你點進去確認。</li></ul><div class="tipline">💡 <b>通用調整技巧</b><br>任何 AI 給的答案太空泛，直接追問這三句其中一句：<br>「請給具體數字和例子。」<br>「請針對台灣的【產業】重新回答。」<br>「把剛剛的內容改成我明天就能執行的步驟。」</div></section>
+<section class="sec" id="s6"><h2><span class="nw">同一個指令，</span><span class="nw">換到其他 AI 怎麼用</span></h2><p>這 50 個指令都能直接貼到其他 AI，幾個小調整讓效果更好：</p><h3 class="sub-h">ChatGPT（<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a>）</h3><ul class="bul"><li>指令直接貼上就能用。</li><li>Gem 的對應功能叫 <b>GPTs</b>（自訂 GPT），或在 <b>Projects（專案）</b> 裡放檔案與指示。</li><li>要查即時資訊，開啟搜尋功能；要深度研究，使用 Deep Research。</li><li>需要配圖時，直接在同一個對話要求生圖。</li></ul><h3 class="sub-h">Claude（<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a>）</h3><ul class="bul"><li>寫長文案、企劃書、品牌故事（指令 16、20、27）特別順。</li><li>Gem 的對應功能是 <b>Projects（專案）</b>：把品牌資料上傳到專案知識庫，寫好專案指示，之後在專案裡開的對話都會套用。</li><li>可以要求它用 Artifact 輸出，方便直接複製或下載成檔案。</li></ul><h3 class="sub-h">NotebookLM（<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a>）</h3><ul class="bul"><li>適合指令 21、35、48 這類「根據我的資料回答」的任務。</li><li>只根據你上傳的來源回答，比較不會亂編。</li><li>可以把整理好的資料生成語音摘要，通勤時用聽的。</li></ul><h3 class="sub-h">Perplexity（<a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a>）</h3><ul class="bul"><li>適合指令 05–08 的研究類任務。</li><li>每個答案都附來源連結，方便你點進去確認。</li></ul><div class="tipline">💡 <b>通用調整技巧</b><br>任何 AI 給的答案太空泛，直接追問這三句其中一句：<br>「請給具體數字和例子。」<br>「請針對台灣的【產業】重新回答。」<br>「把剛剛的內容改成我明天就能執行的步驟。」</div></section>
 
-<section class="sec fade" id="s7"><h2>小老闆用 AI 最常犯的 5 個錯</h2><ol class="steps"><li><b>背景只給一句話</b>：「幫我寫文案」和「幫我寫一則給 30 歲上班族、主打下班後放鬆的手搖飲新品文案」，結果天差地遠。</li><li><b>研究類問題沒開搜尋</b>：AI 的內建知識有時間落差，查市場、查價格一定要開 Deep Research 或搜尋。</li><li><b>數字照單全收</b>：財務、法規、價格相關的輸出，一定要自己再核對一次。</li><li><b>把客戶個資整包丟進去</b>：身分證字號、完整電話、信用卡資訊，貼上前先遮掉。</li><li><b>用一次就放棄</b>：第一版通常是 60 分。追問兩三輪，才會到 90 分。</li></ol></section>
+<section class="sec" id="s7"><h2>小老闆用 AI 最常犯的 5 個錯</h2><ol class="steps"><li><b>背景只給一句話</b>：「幫我寫文案」和「幫我寫一則給 30 歲上班族、主打下班後放鬆的手搖飲新品文案」，結果天差地遠。</li><li><b>研究類問題沒開搜尋</b>：AI 的內建知識有時間落差，查市場、查價格一定要開 Deep Research 或搜尋。</li><li><b>數字照單全收</b>：財務、法規、價格相關的輸出，一定要自己再核對一次。</li><li><b>把客戶個資整包丟進去</b>：身分證字號、完整電話、信用卡資訊，貼上前先遮掉。</li><li><b>用一次就放棄</b>：第一版通常是 60 分。追問兩三輪，才會到 90 分。</li></ol></section>
 
-<section class="sec fade" id="s8"><h2>最後</h2><p>這 50 個指令，你不需要全部用。</p><p>挑 3 個你這週最痛的，今天就試。用順了，再做成 Gem，讓它每天幫你上班。</p><p>AI 工具每個月都在變，好用的工作流也一直在更新。</p></section>
+<section class="sec" id="s8"><h2>最後</h2><p>這 50 個指令，你不需要全部用。</p><p>挑 3 個你這週最痛的，今天就試。用順了，再做成 Gem，讓它每天幫你上班。</p><p>AI 工具每個月都在變，好用的工作流也一直在更新。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

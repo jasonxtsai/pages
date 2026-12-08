@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>工作交出去了<br><span class="g">接著把內容也交給 AI</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHATGPT DOTS · 上工指南</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>Dots 上工指南<br><span class="g">先把一件工作交出去</span></h1>
     <div class="h-sub">開通方式 × 5個工作範例 × 可複製提示詞</div>
     <p class="hero-sub">AI 工具用了很多，人還是可能忙得要命。選一件重複工作，把目標、標準與權限講清楚，再用一次小任務驗收。</p>
@@ -310,23 +308,23 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s4"><b>5</b>個先交辦的工作<i>↓</i></a></li>
-        <li><a href="#s5">可複製的交辦提示詞<i>↓</i></a></li>
-        <li><a href="#s6">第一次成果<b>4</b>項檢查<i>↓</i></a></li>
+        <li><a href="#s4"><b>5</b>個先交辦的工作<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">可複製的交辦提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">第一次成果<b>4</b>項檢查<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>先把一件工作交出去</h2><p>AI 工具用了很多，人還是可能忙得要命</p><p>因為下一步做什麼、進度追到哪，全部還放在自己腦袋裡</p><p>這份指南帶你選一件重複工作，把目標、標準與權限講清楚，再用一次小任務驗收</p><p><b>使用順序</b></p><ol class="steps"><li>確認帳號能否使用 Dots</li><li>完成設定，提供工作背景</li><li>從下面挑一個工作範例</li><li>複製提示詞，先交辦一次</li><li>驗收成果後，再設定固定回報</li></ol></section>
+<section class="sec" id="s1"><h2>先把一件工作交出去</h2><p>AI 工具用了很多，人還是可能忙得要命</p><p>因為下一步做什麼、進度追到哪，全部還放在自己腦袋裡</p><p>這份指南帶你選一件重複工作，把目標、標準與權限講清楚，再用一次小任務驗收</p><p><b>使用順序</b></p><ol class="steps"><li>確認帳號能否使用 Dots</li><li>完成設定，提供工作背景</li><li>從下面挑一個工作範例</li><li>複製提示詞，先交辦一次</li><li>驗收成果後，再設定固定回報</li></ol></section>
 
-<section class="sec fade" id="s2"><h2><span class="nw">① 開始前，</span><span class="nw">先確認能不能用</span></h2><p>Dots 目前採逐步開放，符合方案也可能尚未出現入口</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>方案</th><th>開放情況</th></tr></thead><tbody><tr><td data-label="方案：">Pro</td><td data-label="開放情況：">依地區開放，目前排除歐洲經濟區、瑞士與英國</td></tr><tr><td data-label="方案：">Business Premium</td><td data-label="開放情況：">在支援的 ChatGPT 地區開放</td></tr><tr><td data-label="方案：">Enterprise／Edu／Healthcare</td><td data-label="開放情況：">需由工作區管理員開啟測試</td></tr><tr><td data-label="方案：">Plus</td><td data-label="開放情況：">未列入目前官方公布的開放方案</td></tr></tbody></table></div><p><b>首次建立 Dot，要使用電腦版 ChatGPT 網頁或桌面 App</b></p><p>手機 App 可在建立後、功能開放時使用，手機網頁目前不支援</p></section>
+<section class="sec" id="s2"><h2><span class="nw">① 開始前，</span><span class="nw">先確認能不能用</span></h2><p>Dots 目前採逐步開放，符合方案也可能尚未出現入口</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>方案</th><th>開放情況</th></tr></thead><tbody><tr><td data-label="方案：">Pro</td><td data-label="開放情況：">依地區開放，目前排除歐洲經濟區、瑞士與英國</td></tr><tr><td data-label="方案：">Business Premium</td><td data-label="開放情況：">在支援的 ChatGPT 地區開放</td></tr><tr><td data-label="方案：">Enterprise／Edu／Healthcare</td><td data-label="開放情況：">需由工作區管理員開啟測試</td></tr><tr><td data-label="方案：">Plus</td><td data-label="開放情況：">未列入目前官方公布的開放方案</td></tr></tbody></table></div><p><b>首次建立 Dot，要使用電腦版 ChatGPT 網頁或桌面 App</b></p><p>手機 App 可在建立後、功能開放時使用，手機網頁目前不支援</p></section>
 
-<section class="sec fade" id="s3"><h2>② 第一次設定</h2><h3 class="sub-h">1｜建立你的 Dot</h3><p>在電腦版 ChatGPT 找到 Dots 入口，依畫面引導建立並命名</p><p>若沒有看到入口，先確認方案與開放狀態</p><h3 class="sub-h">2｜給它工作背景</h3><p>先準備這三樣：</p><ul class="bul"><li><b>你做什麼</b>：業務、服務對象、目前目標</li><li><b>這次要處理的資料</b>：文件、逐字稿或任務表</li><li><b>一份合格範例</b>：讓它知道你期待的格式與品質</li></ul><h3 class="sub-h">3｜連接需要的工具</h3><p>選擇支援的外掛或應用程式，確認權限後再連接</p><p>先接這次任務需要的資料來源即可</p><p>本機電腦存取屬於選配，初次試作可先用上傳文件開始</p><h3 class="sub-h">4｜先做一次，再設定重複工作</h3><p>先要求一份草稿或報告，確認它讀對資料、抓對重點</p><p>驗收後，再指定頻率、時間、時區與回報位置，並在 Dot 的 <b>Scheduled</b> 檢查排程</p><div class="pos"><p><b>使用邊界</b></p><p>24 小時可用仍有工作額度限制</p><p>背景主動研究採唯讀工具，不能因此自行發送訊息或修改資料</p><p>重要成果仍需由你審核</p></div></section>
+<section class="sec" id="s3"><h2>② 第一次設定</h2><h3 class="sub-h">1｜建立你的 Dot</h3><p>在電腦版 ChatGPT 找到 Dots 入口，依畫面引導建立並命名</p><p>若沒有看到入口，先確認方案與開放狀態</p><h3 class="sub-h">2｜給它工作背景</h3><p>先準備這三樣：</p><ul class="bul"><li><b>你做什麼</b>：業務、服務對象、目前目標</li><li><b>這次要處理的資料</b>：文件、逐字稿或任務表</li><li><b>一份合格範例</b>：讓它知道你期待的格式與品質</li></ul><h3 class="sub-h">3｜連接需要的工具</h3><p>選擇支援的外掛或應用程式，確認權限後再連接</p><p>先接這次任務需要的資料來源即可</p><p>本機電腦存取屬於選配，初次試作可先用上傳文件開始</p><h3 class="sub-h">4｜先做一次，再設定重複工作</h3><p>先要求一份草稿或報告，確認它讀對資料、抓對重點</p><p>驗收後，再指定頻率、時間、時區與回報位置，並在 Dot 的 <b>Scheduled</b> 檢查排程</p><div class="pos"><p><b>使用邊界</b></p><p>24 小時可用仍有工作額度限制</p><p>背景主動研究採唯讀工具，不能因此自行發送訊息或修改資料</p><p>重要成果仍需由你審核</p></div></section>
 
-<section class="sec fade" id="s4"><h2>③ 5 個適合先交辦的工作</h2><p>以下是交辦範例，實際執行取決於帳號功能、已連接工具與授權</p><h3 class="sub-h">01｜訪談素材整理</h3><p><b>給它的資料</b></p><p>訪談逐字稿＋你的貼文範例</p><p><b>要求交付</b></p><ul class="bul"><li>3 個適合剪成短片的候選段落</li><li>一份訪談摘要</li><li>2 則社群貼文草稿</li></ul><p><b>驗收重點</b></p><p>保留原文依據，沒有時間碼就不要編造，發布前由你確認</p><h3 class="sub-h">02｜每週 AI 選題清單</h3><p><b>給它的資料</b></p><p>受眾描述＋指定的官方資訊來源</p><p><b>要求交付</b></p><p>5 個選題，每題附上發布日期、來源連結，以及受眾為什麼會在意</p><p><b>驗收重點</b></p><p>分清楚官方事實、推測與自己的觀點</p><h3 class="sub-h">03｜專案進度摘要</h3><p><b>給它的資料</b></p><p>任務表＋截止日期＋負責人</p><p><b>要求交付</b></p><ul class="bul"><li>已完成的工作</li><li>卡住的工作</li><li>需要你決定的事情</li></ul><p><b>驗收重點</b></p><p>缺資料就標示，不自行修改期限或對外催人</p><h3 class="sub-h">04｜客戶會議前準備</h3><p><b>給它的資料</b></p><p>會議議程＋你授權的往來紀錄</p><p><b>要求交付</b></p><p>需求摘要、待確認問題與會議提問清單</p><p><b>驗收重點</b></p><p>每項重點能回到原始紀錄，不擅自承諾報價</p><h3 class="sub-h">05｜常見問題回覆草稿</h3><p><b>給它的資料</b></p><p>已整理的客戶問題＋最新版產品說明</p><p><b>要求交付</b></p><p>問題分類、回覆草稿，以及需要人工處理的項目</p><p><b>驗收重點</b></p><p>價格與條件有依據，沒有答案就列為待確認</p></section>
+<section class="sec" id="s4"><h2>③ 5 個適合先交辦的工作</h2><p>以下是交辦範例，實際執行取決於帳號功能、已連接工具與授權</p><h3 class="sub-h">01｜訪談素材整理</h3><p><b>給它的資料</b></p><p>訪談逐字稿＋你的貼文範例</p><p><b>要求交付</b></p><ul class="bul"><li>3 個適合剪成短片的候選段落</li><li>一份訪談摘要</li><li>2 則社群貼文草稿</li></ul><p><b>驗收重點</b></p><p>保留原文依據，沒有時間碼就不要編造，發布前由你確認</p><h3 class="sub-h">02｜每週 AI 選題清單</h3><p><b>給它的資料</b></p><p>受眾描述＋指定的官方資訊來源</p><p><b>要求交付</b></p><p>5 個選題，每題附上發布日期、來源連結，以及受眾為什麼會在意</p><p><b>驗收重點</b></p><p>分清楚官方事實、推測與自己的觀點</p><h3 class="sub-h">03｜專案進度摘要</h3><p><b>給它的資料</b></p><p>任務表＋截止日期＋負責人</p><p><b>要求交付</b></p><ul class="bul"><li>已完成的工作</li><li>卡住的工作</li><li>需要你決定的事情</li></ul><p><b>驗收重點</b></p><p>缺資料就標示，不自行修改期限或對外催人</p><h3 class="sub-h">04｜客戶會議前準備</h3><p><b>給它的資料</b></p><p>會議議程＋你授權的往來紀錄</p><p><b>要求交付</b></p><p>需求摘要、待確認問題與會議提問清單</p><p><b>驗收重點</b></p><p>每項重點能回到原始紀錄，不擅自承諾報價</p><h3 class="sub-h">05｜常見問題回覆草稿</h3><p><b>給它的資料</b></p><p>已整理的客戶問題＋最新版產品說明</p><p><b>要求交付</b></p><p>問題分類、回覆草稿，以及需要人工處理的項目</p><p><b>驗收重點</b></p><p>價格與條件有依據，沒有答案就列為待確認</p></section>
 
-<section class="sec fade" id="s5"><h2>④ 可直接複製的交辦提示詞</h2><p>把 <code>[方括號]</code> 換成自己的內容，再貼給 Dot</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請協助我負責以下工作，先完成一次試作
+<section class="sec" id="s5"><h2>④ 可直接複製的交辦提示詞</h2><p>把 <code>[方括號]</code> 換成自己的內容，再貼給 Dot</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請協助我負責以下工作，先完成一次試作
 
 【工作背景】
 我的工作／業務：[填寫]
@@ -361,9 +359,9 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 這次先不要建立重複排程，
 成果由我驗收後再設定</pre></div></section>
 
-<section class="sec fade" id="s6"><h2><span class="nw">⑤ 第一次成果，</span><span class="nw">檢查這 4 件事</span></h2><div class="cklist"><label class="ck"><input type="checkbox"><span>資料範圍正確，沒有混進不相關或過期內容</span></label><label class="ck"><input type="checkbox"><span>重要資訊找得到來源，沒有編造數字或時間碼</span></label><label class="ck"><input type="checkbox"><span>格式、語氣與完成標準符合需求</span></label><label class="ck"><input type="checkbox"><span>需要核准的動作有停下來，遇到問題有清楚回報</span></label></div><h3 class="sub-h">修正時，直接指出差異</h3><div class="tipline">第 2 題太泛，請改成中小企業主能實際使用的情境</div><div class="tipline">摘要保留 3 點，每點附原文依據</div><div class="tipline">這一版符合要求，之後請沿用這個格式</div></section>
+<section class="sec" id="s6"><h2><span class="nw">⑤ 第一次成果，</span><span class="nw">檢查這 4 件事</span></h2><div class="cklist"><label class="ck"><input type="checkbox"><span>資料範圍正確，沒有混進不相關或過期內容</span></label><label class="ck"><input type="checkbox"><span>重要資訊找得到來源，沒有編造數字或時間碼</span></label><label class="ck"><input type="checkbox"><span>格式、語氣與完成標準符合需求</span></label><label class="ck"><input type="checkbox"><span>需要核准的動作有停下來，遇到問題有清楚回報</span></label></div><h3 class="sub-h">修正時，直接指出差異</h3><div class="tipline">第 2 題太泛，請改成中小企業主能實際使用的情境</div><div class="tipline">摘要保留 3 點，每點附原文依據</div><div class="tipline">這一版符合要求，之後請沿用這個格式</div></section>
 
-<section class="sec fade" id="s7"><h2><span class="nw">⑥ 驗收後，</span><span class="nw">設定固定回報</span></h2><p>確認第一次成果可用，再貼這段：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>這次格式已確認，
+<section class="sec" id="s7"><h2><span class="nw">⑥ 驗收後，</span><span class="nw">設定固定回報</span></h2><p>確認第一次成果可用，再貼這段：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>這次格式已確認，
 請將同一項工作設定為 [頻率]
 
 執行時間：[時間]
@@ -382,60 +380,17 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 請說明缺少的功能或授權，
 不要只口頭答應</pre></div></section>
 
-<section class="sec fade" id="s8"><h2>官方資料</h2><ul class="bul"><li><a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener">Dots 官方介紹</a></li><li><a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener">Dots 開始使用說明</a></li></ul><p>本指南由 Jason 整理，功能與方案以官方最新說明及帳號畫面為準</p></section>
+<section class="sec" id="s8"><h2>官方資料</h2><ul class="bul"><li><a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener">Dots 官方介紹</a></li><li><a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener">Dots 開始使用說明</a></li></ul><p>本指南由 Jason 整理，功能與方案以官方最新說明及帳號畫面為準</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

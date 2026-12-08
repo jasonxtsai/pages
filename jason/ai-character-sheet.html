@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>角色定下來了<br><span class="g">接著讓它出現在貼文裡</span></h4>
-    <p>一個角色撐起一整個帳號，我們把內容流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHARACTER · 角色設定表</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>AI角色設定表<br><span class="g">一百張圖都是同一張臉</span></h1>
     <div class="h-sub"><span class="nw">設定表做一次，</span><span class="nw">用一整年</span></div>
     <p class="hero-sub">七個欄位講清楚、可以直接複製的提示詞、四個生圖工具的實際操作，到崩壞情境對照和三十分鐘上手流程。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s3"><b>7</b>個設定欄位<i>↓</i></a></li>
-        <li><a href="#s4">可複製的提示詞<i>↓</i></a></li>
-        <li><a href="#s9"><b>30</b>分鐘上手<i>↓</i></a></li>
+        <li><a href="#s3"><b>7</b>個設定欄位<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">可複製的提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s9"><b>30</b>分鐘上手<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份文件解決什麼問題</h2><p>你用 AI 生圖，第一張人物很滿意。想生第二張換個角度，臉變了。想生第三張換個表情，人又變成另一個人。</p><p>這件事在做單張圖的時候只是煩。一旦你要做的是系列內容（IG 輪播、短影音、電商模特、虛擬 IP、品牌吉祥物），它會直接讓整套東西無法使用。</p><p>解法是影視前期用了幾十年的東西：<b>Character Sheet，角色設定表</b>。</p><p>一張圖裡面塞滿同一個角色的所有規格：四個角度、八種表情、六種姿勢、服裝特寫、色票、材質。之後每次生圖或生影片，把這張表當參考圖丟進去，AI 就有了比對基準。</p><p>過去這張表要美術組畫好幾天。現在一段提示詞，三分鐘。</p><p><b>這份文件包含：</b></p><ul class="bul"><li>角色設定表的完整欄位規格與寫法</li><li>可直接複製的中英文提示詞（含中文版排版指令）</li><li>四個主流生圖工具的實際操作差異與 SOP</li><li>從靜態設定表接到 AI 影片的完整路徑</li><li>十二種常見崩壞情境與對應修法</li><li>一套可長期累積的角色資產命名系統</li></ul></section>
+<section class="sec" id="s1"><h2>這份文件解決什麼問題</h2><p>你用 AI 生圖，第一張人物很滿意。想生第二張換個角度，臉變了。想生第三張換個表情，人又變成另一個人。</p><p>這件事在做單張圖的時候只是煩。一旦你要做的是系列內容（IG 輪播、短影音、電商模特、虛擬 IP、品牌吉祥物），它會直接讓整套東西無法使用。</p><p>解法是影視前期用了幾十年的東西：<b>Character Sheet，角色設定表</b>。</p><p>一張圖裡面塞滿同一個角色的所有規格：四個角度、八種表情、六種姿勢、服裝特寫、色票、材質。之後每次生圖或生影片，把這張表當參考圖丟進去，AI 就有了比對基準。</p><p>過去這張表要美術組畫好幾天。現在一段提示詞，三分鐘。</p><p><b>這份文件包含：</b></p><ul class="bul"><li>角色設定表的完整欄位規格與寫法</li><li>可直接複製的中英文提示詞（含中文版排版指令）</li><li>四個主流生圖工具的實際操作差異與 SOP</li><li>從靜態設定表接到 AI 影片的完整路徑</li><li>十二種常見崩壞情境與對應修法</li><li>一套可長期累積的角色資產命名系統</li></ul></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">第一章</span><h2>為什麼第二張就換臉</h2><p>理解原理之後，你才知道哪些修法有效、哪些是白花力氣。</p><h3 class="sub-h">1-1 AI 沒有「記得」這回事</h3><p>大部分生圖模型在單次生成之間沒有記憶。你第一次生的那張臉，對模型來說只是一次符合描述的隨機取樣結果。</p><p>你寫「東亞男性，三十五歲，短黑髮，戴眼鏡」，這個描述可以對應到幾百萬張不同的臉。模型每次都從這個範圍裡重新抽一張。抽中同一張的機率趨近於零。</p><p><b>所以：純文字描述永遠鎖不住臉。</b> 你寫得再細也一樣，文字的解析度不足以定義一張臉。</p><h3 class="sub-h">1-2 參考圖解決了一半</h3><p>給模型一張參考圖，等於把抽樣範圍從「幾百萬張臉」壓縮到「這一張臉附近」。這是目前所有角色一致性方案的共同基礎。</p><p>但單張參考圖有個先天限制：<b>它只有一個角度、一種光線、一種表情。</b></p><p>當你要生側面，模型必須自行推測這張臉的側面長什麼樣。推測就會出錯。當你要生「生氣」的表情，模型必須自行推測這個人生氣時哪塊肌肉會動。又是一次推測。</p><p>錯誤會累積。這就是為什麼很多人反映：前面二十張還好，第二十五張臉就開始寬了。</p><h3 class="sub-h">1-3 設定表為什麼有效</h3><p>角色設定表把「推測」變成「查表」。</p><p>當參考圖裡已經包含正面、側面、四分之三、背面，模型不需要推測側面。當表裡已經有八種表情的實際樣子，模型不需要推測生氣長什麼樣。</p><p><b>一張設定表 ≈ 二十張參考圖壓縮在同一個檔案裡。</b></p><p>這也是為什麼設定表的欄位不能隨便刪。每刪一欄，就多一個模型需要自行推測的維度。</p><h3 class="sub-h">1-4 一致性的三個層級</h3><p>做內容之前先確認你需要哪一層，不要過度投資。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>層級</th><th>定義</th><th>適用場景</th><th>需要的工具等級</th></tr></thead><tbody><tr><td data-label="層級："><b>第一層：像同一類人</b></td><td data-label="定義：">髮色、體型、穿著一致，五官細看不同</td><td data-label="適用場景：">背景人物、氛圍圖、素材庫</td><td data-label="需要的工具等級：">大多數工具都做得到</td></tr><tr><td data-label="層級："><b>第二層：像同一個人</b></td><td data-label="定義：">臉型、眼距、鼻樑在不同圖中一致</td><td data-label="適用場景：">IG 輪播、電商模特、廣告素材</td><td data-label="需要的工具等級：">需要參考圖 ＋ 設定表</td></tr><tr><td data-label="層級："><b>第三層：氣質一致</b></td><td data-label="定義：">不同情緒、不同場景下仍可辨識為同一人</td><td data-label="適用場景：">虛擬 IP、連續短劇、長期角色經營</td><td data-label="需要的工具等級：">需要設定表 ＋ 每次校正 ＋ 人工篩選</td></tr></tbody></table></div><p>自媒體內容絕大多數只需要第二層。想做虛擬 IP 或連續劇情才需要第三層，而第三層目前沒有任何工具能全自動達成，人工挑片是必要成本。</p></section>
+<section class="sec" id="s2"><span class="sec-tag">第一章</span><h2>為什麼第二張就換臉</h2><p>理解原理之後，你才知道哪些修法有效、哪些是白花力氣。</p><h3 class="sub-h">1-1 AI 沒有「記得」這回事</h3><p>大部分生圖模型在單次生成之間沒有記憶。你第一次生的那張臉，對模型來說只是一次符合描述的隨機取樣結果。</p><p>你寫「東亞男性，三十五歲，短黑髮，戴眼鏡」，這個描述可以對應到幾百萬張不同的臉。模型每次都從這個範圍裡重新抽一張。抽中同一張的機率趨近於零。</p><p><b>所以：純文字描述永遠鎖不住臉。</b> 你寫得再細也一樣，文字的解析度不足以定義一張臉。</p><h3 class="sub-h">1-2 參考圖解決了一半</h3><p>給模型一張參考圖，等於把抽樣範圍從「幾百萬張臉」壓縮到「這一張臉附近」。這是目前所有角色一致性方案的共同基礎。</p><p>但單張參考圖有個先天限制：<b>它只有一個角度、一種光線、一種表情。</b></p><p>當你要生側面，模型必須自行推測這張臉的側面長什麼樣。推測就會出錯。當你要生「生氣」的表情，模型必須自行推測這個人生氣時哪塊肌肉會動。又是一次推測。</p><p>錯誤會累積。這就是為什麼很多人反映：前面二十張還好，第二十五張臉就開始寬了。</p><h3 class="sub-h">1-3 設定表為什麼有效</h3><p>角色設定表把「推測」變成「查表」。</p><p>當參考圖裡已經包含正面、側面、四分之三、背面，模型不需要推測側面。當表裡已經有八種表情的實際樣子，模型不需要推測生氣長什麼樣。</p><p><b>一張設定表 ≈ 二十張參考圖壓縮在同一個檔案裡。</b></p><p>這也是為什麼設定表的欄位不能隨便刪。每刪一欄，就多一個模型需要自行推測的維度。</p><h3 class="sub-h">1-4 一致性的三個層級</h3><p>做內容之前先確認你需要哪一層，不要過度投資。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>層級</th><th>定義</th><th>適用場景</th><th>需要的工具等級</th></tr></thead><tbody><tr><td data-label="層級："><b>第一層：像同一類人</b></td><td data-label="定義：">髮色、體型、穿著一致，五官細看不同</td><td data-label="適用場景：">背景人物、氛圍圖、素材庫</td><td data-label="需要的工具等級：">大多數工具都做得到</td></tr><tr><td data-label="層級："><b>第二層：像同一個人</b></td><td data-label="定義：">臉型、眼距、鼻樑在不同圖中一致</td><td data-label="適用場景：">IG 輪播、電商模特、廣告素材</td><td data-label="需要的工具等級：">需要參考圖 ＋ 設定表</td></tr><tr><td data-label="層級："><b>第三層：氣質一致</b></td><td data-label="定義：">不同情緒、不同場景下仍可辨識為同一人</td><td data-label="適用場景：">虛擬 IP、連續短劇、長期角色經營</td><td data-label="需要的工具等級：">需要設定表 ＋ 每次校正 ＋ 人工篩選</td></tr></tbody></table></div><p>自媒體內容絕大多數只需要第二層。想做虛擬 IP 或連續劇情才需要第三層，而第三層目前沒有任何工具能全自動達成，人工挑片是必要成本。</p></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">第二章</span><h2>角色設定表的七個欄位</h2><p>這七欄是從影視前期的 character reference sheet 簡化來的，每一欄都對應一個 AI 容易出錯的維度。</p><h3 class="sub-h">欄位一｜角色檔案（Character Profile）</h3><p>純文字區，寫給人看，也寫給模型看。</p><p><b>必填：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>姓名：
+<section class="sec" id="s3"><span class="sec-tag">第二章</span><h2>角色設定表的七個欄位</h2><p>這七欄是從影視前期的 character reference sheet 簡化來的，每一欄都對應一個 AI 容易出錯的維度。</p><h3 class="sub-h">欄位一｜角色檔案（Character Profile）</h3><p>純文字區，寫給人看，也寫給模型看。</p><p><b>必填：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>姓名：
 定位：（主角／配角／品牌代言角色）
 年齡：
 身高：
@@ -330,7 +328,7 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 性格：三到五個形容詞</pre></div><p><b>外型特徵：四到六條，只寫「看得見」的東西</b></p><p>寫法上有個關鍵：<b>描述可辨識的物理特徵，不要描述氣質。</b></p><ul class="bul"><li>有效：<code>圓框細金屬眼鏡</code>、<code>左眼下方小痣</code>、<code>下顎線明顯</code>、<code>齊尾長直黑髮</code></li><li>無效：<code>眼神沉穩</code>、<code>氣質溫和</code>、<code>有領袖魅力</code></li></ul><p>模型畫不出「氣質溫和」。它畫得出「嘴角微微上揚、眉毛平直」。</p><p><b>代表色：五到六個色票</b></p><p>這欄常被忽略，但它是後續服裝、場景、調色的統一基準。至少包含：膚色、髮色、主要服裝色、配件色。</p><h3 class="sub-h">欄位二｜全身四視角（Full-Body Turnaround）</h3><p><b>正面／四分之三／側面／背面</b>，四張，白底棚拍，全身入鏡，站姿統一。</p><p>這是整張表最重要的一欄。四個角度是模型推測三維結構的最低資料量。</p><p><b>注意事項：</b></p><ul class="bul"><li>四張的服裝必須完全相同，包含鞋子</li><li>站姿要中性（雙手自然垂放），不要擺姿勢</li><li>白底、無陰影、平光，避免光影干擾模型判讀輪廓</li><li>全身入鏡，不要裁切腳</li></ul><h3 class="sub-h">欄位三｜五官與識別（Face &amp; Identity）</h3><p>三張頭部特寫：<b>正面／側面／四分之三</b>，加一行規格文字。</p><p>規格文字寫法：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>眼睛：深棕，杏眼｜眉型：柔和弧線｜鼻型：秀氣挺直
 唇型：自然厚度｜髮色：黑，長直齊尾｜膚色：白皙中性調</pre></div><p>這行文字在後續每次生圖時都要複製貼上。它是文字層的鎖，跟參考圖的視覺層互相校正。</p><h3 class="sub-h">欄位四｜表情組（Expression Sheet）</h3><p>八種：<b>平靜、開心、生氣、難過、驚訝、擔憂、自信、堅定</b></p><p>四乘二排列，頭肩構圖。</p><p>為什麼是這八種：它們涵蓋了臉部肌肉的主要運動方向。有了這八種，模型可以內插出中間狀態（例如「有點無奈」介於難過與平靜之間）。</p><p>如果你的內容偏向特定情緒（例如教學帳號幾乎只需要自信與平靜），可以把八種換成你常用的八種，但數量不要低於六種。</p><h3 class="sub-h">欄位五｜姿勢與肢體（Pose &amp; Body Language）</h3><p>六種：<b>站姿、行走、坐姿、放鬆、緊繃、備戰</b></p><p>全身構圖。這欄解決的是肢體比例漂移，特別是手部與肩膀寬度。</p><p>如果你的內容有固定場景（例如永遠是坐著口播），把「備戰」換成「坐姿側面」這類你實際會用到的姿勢。</p><h3 class="sub-h">欄位六｜服裝細節（Costume Details）</h3><p>四張微距特寫。選擇原則：<b>挑會影響辨識的細節。</b></p><p>常用組合：</p><ul class="bul"><li>上衣：領口、肩線、袖口、下擺</li><li>外套：領片、扣子、口袋、背面開衩</li><li>配件：眼鏡、手錶、耳環、鞋款</li></ul><p>這欄是很多人省略的，但它決定了你的角色「穿的是不是同一件衣服」。沒有這欄，模型每次都會自行重新設計一件「類似的」衣服。</p><h3 class="sub-h">欄位七｜色彩與材質（Color &amp; Material）</h3><p>兩組：</p><ul class="bul"><li><b>色票：</b> 五到六個實色方塊，附色碼</li><li><b>材質：</b> 膚質、髮質、布料、皮革、金屬的微距貼圖</li></ul><p>這欄的作用是讓模型在不同光線下仍能還原正確的顏色與質感。做電商或品牌內容時特別重要，因為商品顏色偏差是客訴來源。</p></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">第三章</span><h2>可直接複製的提示詞</h2><p>以下提示詞可直接貼上使用。<code>[方括號]</code> 的部分換成你自己的內容。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">3-1 生成角色設定表</span><span class="ch-t">英文版（通用，建議優先使用）</span><span class="ch-mk"></span></summary><div class="ch-body"><p>英文版在所有工具上的表現都比中文版穩定。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Create a complete AI VIDEO PRODUCTION — CHARACTER REFERENCE SHEET,
+<section class="sec" id="s4"><span class="sec-tag">第三章</span><h2>可直接複製的提示詞</h2><p>以下提示詞可直接貼上使用。<code>[方括號]</code> 的部分換成你自己的內容。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">3-1 生成角色設定表</span><span class="ch-t">英文版（通用，建議優先使用）</span><span class="ch-mk"></span></summary><div class="ch-body"><p>英文版在所有工具上的表現都比中文版穩定。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Create a complete AI VIDEO PRODUCTION — CHARACTER REFERENCE SHEET,
 laid out as a clean editorial production document on a pure white background,
 thin 1px black dividing lines, small bold uppercase sans-serif labels.
 All photography is full color, studio lighting on white seamless.
@@ -393,9 +391,9 @@ Scene: [場景]
 
 The face must be recognizably the same person. Do not restyle the face.</pre></div><p>換裝之後建議<b>另存一張新的設定表</b>（只做欄位二與欄位六），當作這套服裝的專屬參考。</p></div></details></div></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">第四章</span><h2>四個生圖工具的實際操作</h2><p>不同工具的角色鎖定機制不一樣，操作方式也不同。以下是實際差異。</p><h3 class="sub-h">4-1 Google Gemini（Nano Banana 系列）</h3><p><b>連結：</b> <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a><b>模型：</b> Nano Banana Pro / Nano Banana 2（底層為 Gemini 影像模型）<br><b>費用：</b> 免費版有每日額度；付費版額度較高</p><p><b>強項：</b></p><ul class="bul"><li>多圖融合能力強，可以同時丟入多張參考圖做交叉比對</li><li>連續生成的一致性衰減慢，適合一次做整套系列</li><li>有完整繁體中文介面，直接用中文對話就能改圖</li><li>支援局部修改（「把她的表情換成微笑，其他不動」），不用整張重生</li></ul><p><b>操作 SOP：</b></p><ol class="steps"><li>先用 3-1 的提示詞生出設定表</li><li>設定表滿意之後，<b>把它下載存檔</b>，這是你的母版</li><li>每次生新圖：上傳設定表 → 貼 3-3 的句型</li><li>局部要調整就直接用中文說：「這張的手不對，只修手，其他保持」</li></ol><p><b>注意：</b> 涉及真實名人、換臉、去浮水印的請求會被安全機制直接攔截。虛構角色、風格化人物、插畫類人物都正常。</p><h3 class="sub-h">4-2 ChatGPT（GPT Image）</h3><p><b>連結：</b> <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a><b>費用：</b> 免費版有限額；Plus 方案 $20 美元／月</p><p><b>強項：</b></p><ul class="bul"><li><b>畫面內文字準確率是目前最高的一批</b>，做有大標題的排版圖首選</li><li>對複雜排版指令的理解好，適合生「像設計稿」的圖（設定表本身就屬於這類）</li><li>對話式修改流暢，記得前面講過的設定</li></ul><p><b>弱項：</b></p><ul class="bul"><li>連續生成的臉部漂移比 Gemini 明顯，超過十張建議重新上傳設定表校正</li><li>寫實人像的細節質感略遜</li></ul><p><b>操作 SOP：</b></p><ol class="steps"><li>用 3-1 生設定表（GPT 對「七個 Panel 的排版」理解特別好）</li><li><b>每五到十張就重新上傳一次設定表</b>，不要靠對話記憶</li><li>需要畫面內有中文大標題時，優先用這個工具</li></ol><h3 class="sub-h">4-3 Midjourney</h3><p><b>連結：</b> <a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a><b>費用：</b> 約 $10 美元／月起</p><p><b>強項：</b></p><ul class="bul"><li>美術質感最強，光影與氛圍是其他工具追不上的</li><li>適合做風格化、藝術感強的角色</li></ul><p><b>弱項與關鍵限制：</b></p><ul class="bul"><li>角色參考（<code>-cref</code>）在<b>連續生成約二十張之後會開始漂移</b>，臉會逐漸變寬、眼睛變小</li><li>跨風格能力弱（用寫實參考圖生動畫風，容易變成四不像）</li><li>不支援對話式局部修改</li></ul><p><b>操作 SOP：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>[你的場景描述] --cref [設定表圖片網址] --cw 100 --ar 4:5</pre></div><ul class="bul"><li><code>-cref</code>：角色參考圖網址</li><li><code>-cw</code>：參考強度，<code>100</code> 表示連臉帶服裝全部參考，<code>0</code> 表示只參考臉</li><li><b>做角色一致性時 </b><code><b>-cw</b></code><b> 設 100，換裝時設 0</b></li></ul><p><b>防漂移做法：</b> 每生二十張，回頭比對第一張，發現不對就重新開一組。不要在同一個 session 裡連續跑五十張。</p><h3 class="sub-h">4-4 Adobe Firefly</h3><p><b>連結：</b> <a href="https://firefly.adobe.com/" target="_blank" rel="noopener">firefly.adobe.com</a><b>費用：</b> 有免費額度；含在 Creative Cloud 訂閱內</p><p><b>強項：</b></p><ul class="bul"><li><b>訓練資料來源明確，商用授權最乾淨</b>，接品牌客戶時這點是決定性的</li><li>與 Photoshop 整合，可以直接在設計流程裡接續處理</li></ul><p><b>弱項：</b></p><ul class="bul"><li>角色一致性能力相對弱，適合做素材而非主角</li><li>人像寫實度不如前三者</li></ul><p><b>什麼時候用它：</b> 客戶要求商用授權證明、或需要與現有 Adobe 流程接軌的時候。</p><h3 class="sub-h">4-5 四工具選擇對照</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>需求</th><th>建議工具</th></tr></thead><tbody><tr><td data-label="需求：">一次做整套系列，要求一致性最穩</td><td data-label="建議工具：">Gemini（Nano Banana Pro）</td></tr><tr><td data-label="需求：">畫面內要有準確的中文或英文大字</td><td data-label="建議工具：">ChatGPT（GPT Image）</td></tr><tr><td data-label="需求：">要美術質感、風格化角色</td><td data-label="建議工具：">Midjourney</td></tr><tr><td data-label="需求：">商用授權需要交代來源</td><td data-label="建議工具：">Adobe Firefly</td></tr><tr><td data-label="需求：">完全免費、每天練手</td><td data-label="建議工具：">Gemini 免費額度</td></tr></tbody></table></div><p><b>實務建議：</b> 不要只用一個。設定表用 Gemini 生、排版圖用 GPT 生、封面美術圖用 MJ 生，是目前效率最高的組合。</p></section>
+<section class="sec" id="s5"><span class="sec-tag">第四章</span><h2>四個生圖工具的實際操作</h2><p>不同工具的角色鎖定機制不一樣，操作方式也不同。以下是實際差異。</p><h3 class="sub-h">4-1 Google Gemini（Nano Banana 系列）</h3><p><b>連結：</b> <a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a><b>模型：</b> Nano Banana Pro / Nano Banana 2（底層為 Gemini 影像模型）<br><b>費用：</b> 免費版有每日額度；付費版額度較高</p><p><b>強項：</b></p><ul class="bul"><li>多圖融合能力強，可以同時丟入多張參考圖做交叉比對</li><li>連續生成的一致性衰減慢，適合一次做整套系列</li><li>有完整繁體中文介面，直接用中文對話就能改圖</li><li>支援局部修改（「把她的表情換成微笑，其他不動」），不用整張重生</li></ul><p><b>操作 SOP：</b></p><ol class="steps"><li>先用 3-1 的提示詞生出設定表</li><li>設定表滿意之後，<b>把它下載存檔</b>，這是你的母版</li><li>每次生新圖：上傳設定表 → 貼 3-3 的句型</li><li>局部要調整就直接用中文說：「這張的手不對，只修手，其他保持」</li></ol><p><b>注意：</b> 涉及真實名人、換臉、去浮水印的請求會被安全機制直接攔截。虛構角色、風格化人物、插畫類人物都正常。</p><h3 class="sub-h">4-2 ChatGPT（GPT Image）</h3><p><b>連結：</b> <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a><b>費用：</b> 免費版有限額；Plus 方案 $20 美元／月</p><p><b>強項：</b></p><ul class="bul"><li><b>畫面內文字準確率是目前最高的一批</b>，做有大標題的排版圖首選</li><li>對複雜排版指令的理解好，適合生「像設計稿」的圖（設定表本身就屬於這類）</li><li>對話式修改流暢，記得前面講過的設定</li></ul><p><b>弱項：</b></p><ul class="bul"><li>連續生成的臉部漂移比 Gemini 明顯，超過十張建議重新上傳設定表校正</li><li>寫實人像的細節質感略遜</li></ul><p><b>操作 SOP：</b></p><ol class="steps"><li>用 3-1 生設定表（GPT 對「七個 Panel 的排版」理解特別好）</li><li><b>每五到十張就重新上傳一次設定表</b>，不要靠對話記憶</li><li>需要畫面內有中文大標題時，優先用這個工具</li></ol><h3 class="sub-h">4-3 Midjourney</h3><p><b>連結：</b> <a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a><b>費用：</b> 約 $10 美元／月起</p><p><b>強項：</b></p><ul class="bul"><li>美術質感最強，光影與氛圍是其他工具追不上的</li><li>適合做風格化、藝術感強的角色</li></ul><p><b>弱項與關鍵限制：</b></p><ul class="bul"><li>角色參考（<code>-cref</code>）在<b>連續生成約二十張之後會開始漂移</b>，臉會逐漸變寬、眼睛變小</li><li>跨風格能力弱（用寫實參考圖生動畫風，容易變成四不像）</li><li>不支援對話式局部修改</li></ul><p><b>操作 SOP：</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>[你的場景描述] --cref [設定表圖片網址] --cw 100 --ar 4:5</pre></div><ul class="bul"><li><code>-cref</code>：角色參考圖網址</li><li><code>-cw</code>：參考強度，<code>100</code> 表示連臉帶服裝全部參考，<code>0</code> 表示只參考臉</li><li><b>做角色一致性時 </b><code><b>-cw</b></code><b> 設 100，換裝時設 0</b></li></ul><p><b>防漂移做法：</b> 每生二十張，回頭比對第一張，發現不對就重新開一組。不要在同一個 session 裡連續跑五十張。</p><h3 class="sub-h">4-4 Adobe Firefly</h3><p><b>連結：</b> <a href="https://firefly.adobe.com/" target="_blank" rel="noopener">firefly.adobe.com</a><b>費用：</b> 有免費額度；含在 Creative Cloud 訂閱內</p><p><b>強項：</b></p><ul class="bul"><li><b>訓練資料來源明確，商用授權最乾淨</b>，接品牌客戶時這點是決定性的</li><li>與 Photoshop 整合，可以直接在設計流程裡接續處理</li></ul><p><b>弱項：</b></p><ul class="bul"><li>角色一致性能力相對弱，適合做素材而非主角</li><li>人像寫實度不如前三者</li></ul><p><b>什麼時候用它：</b> 客戶要求商用授權證明、或需要與現有 Adobe 流程接軌的時候。</p><h3 class="sub-h">4-5 四工具選擇對照</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>需求</th><th>建議工具</th></tr></thead><tbody><tr><td data-label="需求：">一次做整套系列，要求一致性最穩</td><td data-label="建議工具：">Gemini（Nano Banana Pro）</td></tr><tr><td data-label="需求：">畫面內要有準確的中文或英文大字</td><td data-label="建議工具：">ChatGPT（GPT Image）</td></tr><tr><td data-label="需求：">要美術質感、風格化角色</td><td data-label="建議工具：">Midjourney</td></tr><tr><td data-label="需求：">商用授權需要交代來源</td><td data-label="建議工具：">Adobe Firefly</td></tr><tr><td data-label="需求：">完全免費、每天練手</td><td data-label="建議工具：">Gemini 免費額度</td></tr></tbody></table></div><p><b>實務建議：</b> 不要只用一個。設定表用 Gemini 生、排版圖用 GPT 生、封面美術圖用 MJ 生，是目前效率最高的組合。</p></section>
 
-<section class="sec fade" id="s6"><span class="sec-tag">第五章</span><h2>從設定表到影片</h2><p>設定表的價值在影片上更大，因為影片會放大所有不一致。</p><h3 class="sub-h">5-1 基本路徑</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色設定表（靜態）
+<section class="sec" id="s6"><span class="sec-tag">第五章</span><h2>從設定表到影片</h2><p>設定表的價值在影片上更大，因為影片會放大所有不一致。</p><h3 class="sub-h">5-1 基本路徑</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色設定表（靜態）
     ↓ 用設定表生出「第一幀關鍵圖」
 關鍵幀圖片（靜態，已鎖定角色）
     ↓ 丟進圖生影片工具
@@ -410,11 +408,11 @@ Keep the character&#x27;s face and outfit unchanged throughout.</pre></div><p><b
 第二段：首幀 = 圖 B → 生成 → 擷取尾幀作為圖 C
 第三段：首幀 = 圖 C → ...</pre></div><p>每接一段，角色會微幅漂移。<b>每三段回頭用設定表重新生一張關鍵圖做校正</b>，不要無限接下去。</p></section>
 
-<section class="sec fade" id="s7"><span class="sec-tag">第六章</span><h2>崩壞情境對照表</h2><p>實際會遇到的十二種狀況與修法。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>症狀</th><th>原因</th><th>修法</th></tr></thead><tbody><tr><td data-label="#：">1</td><td data-label="症狀：">第二張就完全換人</td><td data-label="原因：">沒上傳參考圖，只靠文字</td><td data-label="修法：">一定要上傳設定表</td></tr><tr><td data-label="#：">2</td><td data-label="症狀：">臉有點像但不是同一個人</td><td data-label="原因：">參考強度不足</td><td data-label="修法：">MJ 設 <code>--cw 100</code>；其他工具在提示詞加「Do not alter facial structure」</td></tr><tr><td data-label="#：">3</td><td data-label="症狀：">連續生成二十張後臉變寬</td><td data-label="原因：">累積漂移</td><td data-label="修法：">重新上傳設定表，開新的 session</td></tr><tr><td data-label="#：">4</td><td data-label="症狀：">衣服每張都不一樣</td><td data-label="原因：">缺欄位六服裝細節</td><td data-label="修法：">補上服裝微距特寫，並在提示詞複製服裝描述</td></tr><tr><td data-label="#：">5</td><td data-label="症狀：">側面完全不像</td><td data-label="原因：">設定表缺側面角度</td><td data-label="修法：">欄位二四個角度不能省</td></tr><tr><td data-label="#：">6</td><td data-label="症狀：">手指崩壞</td><td data-label="原因：">通病</td><td data-label="修法：">避免手部大特寫；必要時用局部重繪修單一區域</td></tr><tr><td data-label="#：">7</td><td data-label="症狀：">換場景後膚色變了</td><td data-label="原因：">光線描述缺失</td><td data-label="修法：">提示詞明確寫光線（warm indoor / neutral daylight），並附欄位七色票</td></tr><tr><td data-label="#：">8</td><td data-label="症狀：">表情做不出來</td><td data-label="原因：">該表情不在設定表裡</td><td data-label="修法：">表情組換成你實際會用的八種</td></tr><tr><td data-label="#：">9</td><td data-label="症狀：">生成被拒絕</td><td data-label="原因：">觸發安全機制</td><td data-label="修法：">檢查是否涉及真實名人、換臉、知名版權角色、未成年人相關</td></tr><tr><td data-label="#：">10</td><td data-label="症狀：">風格轉換後變四不像</td><td data-label="原因：">跨風格參考的先天限制</td><td data-label="修法：">用目標風格重新生一張設定表，不要跨風格套用</td></tr><tr><td data-label="#：">11</td><td data-label="症狀：">畫面中文字全是亂碼</td><td data-label="原因：">中文在生圖模型的準確率限制</td><td data-label="修法：">生圖時留白，中文用 Canva 或 Figma 疊上去</td></tr><tr><td data-label="#：">12</td><td data-label="症狀：">影片中途角色變形</td><td data-label="原因：">單段時間過長或動作過多</td><td data-label="修法：">縮短到 5–8 秒，一段只寫一個動作</td></tr></tbody></table></div><h3 class="sub-h">6-11 補充：中文字的處理方式</h3><p>這是台灣創作者最常卡住的地方，單獨講清楚。</p><p><b>現況：</b> 生圖模型對中文字的準確率遠低於英文。字數越多、字體要求越特殊，出錯率越高。</p><p><b>三種可行做法：</b></p><ol class="steps"><li><b>短字優先。</b> 畫面內中文控制在八個字以內，準確率明顯提升。</li><li><b>留白後製。</b> 生圖時在提示詞寫「leave the upper third as a clean area for text overlay」，留出乾淨區域，中文用 <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> 或 Figma 疊上去。這是目前最穩的做法。</li><li><b>指定字體風格。</b> 如果一定要模型直接生中文，加上這段會提升質感：</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Chinese text set in a high-contrast Ming/Song display serif:
+<section class="sec" id="s7"><span class="sec-tag">第六章</span><h2>崩壞情境對照表</h2><p>實際會遇到的十二種狀況與修法。</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>#</th><th>症狀</th><th>原因</th><th>修法</th></tr></thead><tbody><tr><td data-label="#：">1</td><td data-label="症狀：">第二張就完全換人</td><td data-label="原因：">沒上傳參考圖，只靠文字</td><td data-label="修法：">一定要上傳設定表</td></tr><tr><td data-label="#：">2</td><td data-label="症狀：">臉有點像但不是同一個人</td><td data-label="原因：">參考強度不足</td><td data-label="修法：">MJ 設 <code>--cw 100</code>；其他工具在提示詞加「Do not alter facial structure」</td></tr><tr><td data-label="#：">3</td><td data-label="症狀：">連續生成二十張後臉變寬</td><td data-label="原因：">累積漂移</td><td data-label="修法：">重新上傳設定表，開新的 session</td></tr><tr><td data-label="#：">4</td><td data-label="症狀：">衣服每張都不一樣</td><td data-label="原因：">缺欄位六服裝細節</td><td data-label="修法：">補上服裝微距特寫，並在提示詞複製服裝描述</td></tr><tr><td data-label="#：">5</td><td data-label="症狀：">側面完全不像</td><td data-label="原因：">設定表缺側面角度</td><td data-label="修法：">欄位二四個角度不能省</td></tr><tr><td data-label="#：">6</td><td data-label="症狀：">手指崩壞</td><td data-label="原因：">通病</td><td data-label="修法：">避免手部大特寫；必要時用局部重繪修單一區域</td></tr><tr><td data-label="#：">7</td><td data-label="症狀：">換場景後膚色變了</td><td data-label="原因：">光線描述缺失</td><td data-label="修法：">提示詞明確寫光線（warm indoor / neutral daylight），並附欄位七色票</td></tr><tr><td data-label="#：">8</td><td data-label="症狀：">表情做不出來</td><td data-label="原因：">該表情不在設定表裡</td><td data-label="修法：">表情組換成你實際會用的八種</td></tr><tr><td data-label="#：">9</td><td data-label="症狀：">生成被拒絕</td><td data-label="原因：">觸發安全機制</td><td data-label="修法：">檢查是否涉及真實名人、換臉、知名版權角色、未成年人相關</td></tr><tr><td data-label="#：">10</td><td data-label="症狀：">風格轉換後變四不像</td><td data-label="原因：">跨風格參考的先天限制</td><td data-label="修法：">用目標風格重新生一張設定表，不要跨風格套用</td></tr><tr><td data-label="#：">11</td><td data-label="症狀：">畫面中文字全是亂碼</td><td data-label="原因：">中文在生圖模型的準確率限制</td><td data-label="修法：">生圖時留白，中文用 Canva 或 Figma 疊上去</td></tr><tr><td data-label="#：">12</td><td data-label="症狀：">影片中途角色變形</td><td data-label="原因：">單段時間過長或動作過多</td><td data-label="修法：">縮短到 5–8 秒，一段只寫一個動作</td></tr></tbody></table></div><h3 class="sub-h">6-11 補充：中文字的處理方式</h3><p>這是台灣創作者最常卡住的地方，單獨講清楚。</p><p><b>現況：</b> 生圖模型對中文字的準確率遠低於英文。字數越多、字體要求越特殊，出錯率越高。</p><p><b>三種可行做法：</b></p><ol class="steps"><li><b>短字優先。</b> 畫面內中文控制在八個字以內，準確率明顯提升。</li><li><b>留白後製。</b> 生圖時在提示詞寫「leave the upper third as a clean area for text overlay」，留出乾淨區域，中文用 <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> 或 Figma 疊上去。這是目前最穩的做法。</li><li><b>指定字體風格。</b> 如果一定要模型直接生中文，加上這段會提升質感：</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>Chinese text set in a high-contrast Ming/Song display serif:
 thin horizontal strokes, thick vertical strokes, sharp triangular serif terminals,
 heavy weight, tight letter spacing, poster-grade lettering.</pre></div><p>生完一定要逐字檢查。錯字率大約三到五成，多生幾張挑一張對的。</p></section>
 
-<section class="sec fade" id="s8"><span class="sec-tag">第七章</span><h2>資產管理與命名系統</h2><p>做久了會累積幾十個角色、幾百張參考圖。沒有系統的話，三個月後你會找不到當初那張母版。</p><h3 class="sub-h">7-1 資料夾結構</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色資產庫/
+<section class="sec" id="s8"><span class="sec-tag">第七章</span><h2>資產管理與命名系統</h2><p>做久了會累積幾十個角色、幾百張參考圖。沒有系統的話，三個月後你會找不到當初那張母版。</p><h3 class="sub-h">7-1 資料夾結構</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>角色資產庫/
 ├── 01_角色設定表母版/
 │   ├── CHAR-001_林承澔_設定表_v1.png
 │   ├── CHAR-001_林承澔_設定表_v2.png
@@ -428,66 +426,23 @@ heavy weight, tight letter spacing, poster-grade lettering.</pre></div><p>生完
 ├── 04_成品/
 └── 05_提示詞備份.md</pre></div><h3 class="sub-h">7-2 命名規則</h3><div class="cp"><button class="copy-btn" type="button">複製</button><pre>[角色編號]_[角色名]_[用途]_[版本].png</pre></div><p>範例：<code>CHAR-001_林承澔_設定表_v2.png</code></p><p><b>版本號很重要。</b> 你會改角色設定，舊版本要留著，因為已經發出去的內容用的是舊版。</p><h3 class="sub-h">7-3 每個角色要存的提示詞</h3><p>在 Notion 裡替每個角色開一頁，固定存這四段：</p><ol class="steps"><li><b>完整設定表提示詞</b>（第三章 3-1 填好的版本）</li><li><b>欄位三規格文字</b>（每次生圖都要複製的那行）</li><li><b>服裝描述</b>（每次生圖都要複製）</li><li><b>禁止事項</b>（Do not alter… 那段）</li></ol><p>有了這四段，三個月後你還能無痛接回這個角色。</p></section>
 
-<section class="sec fade" id="s9"><span class="sec-tag">第八章</span><h2>三十分鐘上手流程</h2><p>第一次做，照這個順序走。</p><p><b>0–5 分鐘｜決定角色</b></p><p>寫下欄位一的六個基本欄位，加四到六條外型特徵。只寫看得見的東西。</p><p><b>5–10 分鐘｜生第一版設定表</b></p><p>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>，貼上第三章 3-1 的提示詞，填好方括號，送出。</p><p><b>10–15 分鐘｜檢查與重生</b></p><p>用附錄 B 的清單逐項檢查。不對就說哪裡不對，讓它重生。通常第二到第三版可用。</p><p><b>15–20 分鐘｜存檔建檔</b></p><p>下載設定表，照第七章命名。在 Notion 開一頁，存下四段提示詞。</p><p><b>20–25 分鐘｜測試生圖</b></p><p>上傳設定表，用 3-3 的句型生三張不同場景的圖。比對三張臉是不是同一個人。</p><p><b>25–30 分鐘｜測試換裝</b></p><p>用 3-4 的句型換一套衣服。確認臉沒變。</p><p>跑完這三十分鐘，你就有一個可以長期使用的角色了。</p></section>
+<section class="sec" id="s9"><span class="sec-tag">第八章</span><h2>三十分鐘上手流程</h2><p>第一次做，照這個順序走。</p><p><b>0–5 分鐘｜決定角色</b></p><p>寫下欄位一的六個基本欄位，加四到六條外型特徵。只寫看得見的東西。</p><p><b>5–10 分鐘｜生第一版設定表</b></p><p>打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>，貼上第三章 3-1 的提示詞，填好方括號，送出。</p><p><b>10–15 分鐘｜檢查與重生</b></p><p>用附錄 B 的清單逐項檢查。不對就說哪裡不對，讓它重生。通常第二到第三版可用。</p><p><b>15–20 分鐘｜存檔建檔</b></p><p>下載設定表，照第七章命名。在 Notion 開一頁，存下四段提示詞。</p><p><b>20–25 分鐘｜測試生圖</b></p><p>上傳設定表，用 3-3 的句型生三張不同場景的圖。比對三張臉是不是同一個人。</p><p><b>25–30 分鐘｜測試換裝</b></p><p>用 3-4 的句型換一套衣服。確認臉沒變。</p><p>跑完這三十分鐘，你就有一個可以長期使用的角色了。</p></section>
 
-<section class="sec fade" id="s10"><span class="sec-tag">附錄 A</span><h2>工具連結總表</h2><h3 class="sub-h">生圖</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>定位</th></tr></thead><tbody><tr><td data-label="工具：">Google Gemini（Nano Banana）</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="定位：">一致性最穩，中文介面，有免費額度</td></tr><tr><td data-label="工具：">ChatGPT（GPT Image）</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="定位：">畫面內文字最準，排版理解最好</td></tr><tr><td data-label="工具：">Midjourney</td><td data-label="連結："><a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a></td><td data-label="定位：">美術質感最強</td></tr><tr><td data-label="工具：">Adobe Firefly</td><td data-label="連結："><a href="https://firefly.adobe.com/" target="_blank" rel="noopener">firefly.adobe.com</a></td><td data-label="定位：">商用授權最乾淨</td></tr></tbody></table></div><h3 class="sub-h">生影片</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>定位</th></tr></thead><tbody><tr><td data-label="工具：">Google Veo（Flow）</td><td data-label="連結："><a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow</a></td><td data-label="定位：">原生音訊，全能型</td></tr><tr><td data-label="工具：">Kling AI 可靈</td><td data-label="連結："><a href="https://klingai.com/" target="_blank" rel="noopener">klingai.com</a></td><td data-label="定位：">性價比最高，每日免費額度</td></tr><tr><td data-label="工具：">Runway</td><td data-label="連結："><a href="https://runwayml.com/" target="_blank" rel="noopener">runwayml.com</a></td><td data-label="定位：">專業控制最完整</td></tr><tr><td data-label="工具：">Dreamina（Seedance）</td><td data-label="連結："><a href="https://dreamina.capcut.com/" target="_blank" rel="noopener">dreamina.capcut.com</a></td><td data-label="定位：">鏡頭語言執行精準</td></tr><tr><td data-label="工具：">MiniMax 海螺</td><td data-label="連結："><a href="https://hailuoai.video/" target="_blank" rel="noopener">hailuoai.video</a></td><td data-label="定位：">物理動作自然，批量便宜</td></tr></tbody></table></div><h3 class="sub-h">後製與管理</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>用途</th></tr></thead><tbody><tr><td data-label="工具：">Canva</td><td data-label="連結："><a href="https://www.canva.com/" target="_blank" rel="noopener">canva.com</a></td><td data-label="用途：">中文字疊圖、輪播排版</td></tr><tr><td data-label="工具：">Figma</td><td data-label="連結："><a href="https://www.figma.com/" target="_blank" rel="noopener">figma.com</a></td><td data-label="用途：">精細排版、團隊協作</td></tr><tr><td data-label="工具：">Notion</td><td data-label="連結："><a href="https://www.notion.so/" target="_blank" rel="noopener">notion.so</a></td><td data-label="用途：">角色資產庫、提示詞管理</td></tr><tr><td data-label="工具：">CapCut 剪映</td><td data-label="連結："><a href="https://www.capcut.com/" target="_blank" rel="noopener">capcut.com</a></td><td data-label="用途：">影片剪輯、字幕</td></tr></tbody></table></div><div class="tipline">各工具的方案與額度變動頻繁，實際費用以官方頁面為準。</div></section>
+<section class="sec" id="s10"><span class="sec-tag">附錄 A</span><h2>工具連結總表</h2><h3 class="sub-h">生圖</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>定位</th></tr></thead><tbody><tr><td data-label="工具：">Google Gemini（Nano Banana）</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">gemini.google.com</a></td><td data-label="定位：">一致性最穩，中文介面，有免費額度</td></tr><tr><td data-label="工具：">ChatGPT（GPT Image）</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a></td><td data-label="定位：">畫面內文字最準，排版理解最好</td></tr><tr><td data-label="工具：">Midjourney</td><td data-label="連結："><a href="https://www.midjourney.com/" target="_blank" rel="noopener">midjourney.com</a></td><td data-label="定位：">美術質感最強</td></tr><tr><td data-label="工具：">Adobe Firefly</td><td data-label="連結："><a href="https://firefly.adobe.com/" target="_blank" rel="noopener">firefly.adobe.com</a></td><td data-label="定位：">商用授權最乾淨</td></tr></tbody></table></div><h3 class="sub-h">生影片</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>定位</th></tr></thead><tbody><tr><td data-label="工具：">Google Veo（Flow）</td><td data-label="連結："><a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow</a></td><td data-label="定位：">原生音訊，全能型</td></tr><tr><td data-label="工具：">Kling AI 可靈</td><td data-label="連結："><a href="https://klingai.com/" target="_blank" rel="noopener">klingai.com</a></td><td data-label="定位：">性價比最高，每日免費額度</td></tr><tr><td data-label="工具：">Runway</td><td data-label="連結："><a href="https://runwayml.com/" target="_blank" rel="noopener">runwayml.com</a></td><td data-label="定位：">專業控制最完整</td></tr><tr><td data-label="工具：">Dreamina（Seedance）</td><td data-label="連結："><a href="https://dreamina.capcut.com/" target="_blank" rel="noopener">dreamina.capcut.com</a></td><td data-label="定位：">鏡頭語言執行精準</td></tr><tr><td data-label="工具：">MiniMax 海螺</td><td data-label="連結："><a href="https://hailuoai.video/" target="_blank" rel="noopener">hailuoai.video</a></td><td data-label="定位：">物理動作自然，批量便宜</td></tr></tbody></table></div><h3 class="sub-h">後製與管理</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>用途</th></tr></thead><tbody><tr><td data-label="工具：">Canva</td><td data-label="連結："><a href="https://www.canva.com/" target="_blank" rel="noopener">canva.com</a></td><td data-label="用途：">中文字疊圖、輪播排版</td></tr><tr><td data-label="工具：">Figma</td><td data-label="連結："><a href="https://www.figma.com/" target="_blank" rel="noopener">figma.com</a></td><td data-label="用途：">精細排版、團隊協作</td></tr><tr><td data-label="工具：">Notion</td><td data-label="連結："><a href="https://www.notion.so/" target="_blank" rel="noopener">notion.so</a></td><td data-label="用途：">角色資產庫、提示詞管理</td></tr><tr><td data-label="工具：">CapCut 剪映</td><td data-label="連結："><a href="https://www.capcut.com/" target="_blank" rel="noopener">capcut.com</a></td><td data-label="用途：">影片剪輯、字幕</td></tr></tbody></table></div><div class="tipline">各工具的方案與額度變動頻繁，實際費用以官方頁面為準。</div></section>
 
-<section class="sec fade" id="s11"><span class="sec-tag">附錄 B</span><h2>出圖前檢查清單</h2><p>設定表生出來之後，逐項打勾：</p><p><b>欄位完整性</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>七個欄位都在，沒有缺漏</span></label><label class="ck"><input type="checkbox"><span>全身四視角是四張，角度正確（正／四分之三／側／背）</span></label><label class="ck"><input type="checkbox"><span>表情組至少六種，最好八種</span></label><label class="ck"><input type="checkbox"><span>姿勢組至少六種</span></label><label class="ck"><input type="checkbox"><span>服裝細節至少四張特寫</span></label><label class="ck"><input type="checkbox"><span>色票與材質都有</span></label></div><p><b>一致性檢查</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>四個視角的服裝完全相同（含鞋子）</span></label><label class="ck"><input type="checkbox"><span>四個視角的髮型相同</span></label><label class="ck"><input type="checkbox"><span>所有面板的膚色一致</span></label><label class="ck"><input type="checkbox"><span>表情組八張看起來是同一個人</span></label><label class="ck"><input type="checkbox"><span>沒有明顯的手部或肢體變形</span></label></div><p><b>可用性檢查</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>解析度足夠（至少 1024px 寬）</span></label><label class="ck"><input type="checkbox"><span>白底乾淨，沒有雜訊或陰影</span></label><label class="ck"><input type="checkbox"><span>文字標籤可辨識（或已確認要重新排版）</span></label><label class="ck"><input type="checkbox"><span>已下載存檔並照規則命名</span></label><label class="ck"><input type="checkbox"><span>四段提示詞已存進 Notion</span></label></div><p>全部打勾，這張設定表就可以進入長期使用了。</p></section>
+<section class="sec" id="s11"><span class="sec-tag">附錄 B</span><h2>出圖前檢查清單</h2><p>設定表生出來之後，逐項打勾：</p><p><b>欄位完整性</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>七個欄位都在，沒有缺漏</span></label><label class="ck"><input type="checkbox"><span>全身四視角是四張，角度正確（正／四分之三／側／背）</span></label><label class="ck"><input type="checkbox"><span>表情組至少六種，最好八種</span></label><label class="ck"><input type="checkbox"><span>姿勢組至少六種</span></label><label class="ck"><input type="checkbox"><span>服裝細節至少四張特寫</span></label><label class="ck"><input type="checkbox"><span>色票與材質都有</span></label></div><p><b>一致性檢查</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>四個視角的服裝完全相同（含鞋子）</span></label><label class="ck"><input type="checkbox"><span>四個視角的髮型相同</span></label><label class="ck"><input type="checkbox"><span>所有面板的膚色一致</span></label><label class="ck"><input type="checkbox"><span>表情組八張看起來是同一個人</span></label><label class="ck"><input type="checkbox"><span>沒有明顯的手部或肢體變形</span></label></div><p><b>可用性檢查</b></p><div class="cklist"><label class="ck"><input type="checkbox"><span>解析度足夠（至少 1024px 寬）</span></label><label class="ck"><input type="checkbox"><span>白底乾淨，沒有雜訊或陰影</span></label><label class="ck"><input type="checkbox"><span>文字標籤可辨識（或已確認要重新排版）</span></label><label class="ck"><input type="checkbox"><span>已下載存檔並照規則命名</span></label><label class="ck"><input type="checkbox"><span>四段提示詞已存進 Notion</span></label></div><p>全部打勾，這張設定表就可以進入長期使用了。</p></section>
 
-<section class="sec fade" id="s12"><h2>最後</h2><p>這套流程的價值在於：<b>設定表做一次，用一整年。</b></p><p>你真正在累積的是角色資產，不是單張圖。第一個角色可能要花你一小時，第十個角色只要十分鐘，因為流程已經固定了。</p><p>AI 工具會換，模型會迭代，介面會改版。但「先定義規格，再批量生成」這個邏輯不會變。這也是我做內容時一直在講的事情：<b>把每次的操作變成可重複的流程，你的產出速度才會複利成長。</b></p><p><i>本文件內容依 2026 年 9 月各工具實際狀況整理。AI 工具更新頻繁，使用前請以官方最新資訊為準。</i></p></section>
+<section class="sec" id="s12"><h2>最後</h2><p>這套流程的價值在於：<b>設定表做一次，用一整年。</b></p><p>你真正在累積的是角色資產，不是單張圖。第一個角色可能要花你一小時，第十個角色只要十分鐘，因為流程已經固定了。</p><p>AI 工具會換，模型會迭代，介面會改版。但「先定義規格，再批量生成」這個邏輯不會變。這也是我做內容時一直在講的事情：<b>把每次的操作變成可重複的流程，你的產出速度才會複利成長。</b></p><p><i>本文件內容依 2026 年 9 月各工具實際狀況整理。AI 工具更新頻繁，使用前請以官方最新資訊為準。</i></p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

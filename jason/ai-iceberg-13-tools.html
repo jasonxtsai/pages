@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>工具挑好了<br><span class="g">接著讓它們幫你出內容</span></h4>
-    <p>選題、寫稿到發文，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">TOOLS · 留言「工具」領取</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>AI冰山工具包<br><span class="g">13個工具一次整理</span></h1>
     <div class="h-sub"><span class="nw">每個工具附用法、</span><span class="nw">下載方式和網址</span></div>
     <p class="hero-sub">ChatGPT 只是露出水面的那一角。水面底下還有 12 個工具：做語音、架網站、跑自動化、抓網頁資料、開發客戶。最後附 3 套自媒體變現組合技。</p>
@@ -310,19 +308,19 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s2"><b>13</b>個工具總覽<i>↓</i></a></li>
-        <li><a href="#s5"><b>3</b>套變現組合技<i>↓</i></a></li>
-        <li><a href="#s6">新手學習順序<i>↓</i></a></li>
+        <li><a href="#s2"><b>13</b>個工具總覽<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5"><b>3</b>套變現組合技<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">新手學習順序<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份工具包怎麼用</h2><ol class="steps"><li>先看下方 <b>總覽表</b>，找到你現在最需要的那一類</li><li>跳到該工具的段落，照 <b>上手步驟</b> 做一次</li><li>每個工具都附 <b>可直接複製的 Prompt 或範例</b>，先照抄，再改成你自己的版本</li><li>最後一段有 <b>3 套自媒體變現組合技</b>，把工具串起來用</li></ol><div class="tipline">💡 <b>給新手的建議</b>：不要一次全部註冊。先挑 1 個水面上的工具 ＋ 1 個你最有感的水面下工具，用滿兩週再加下一個。</div></section>
+<section class="sec" id="s1"><h2>這份工具包怎麼用</h2><ol class="steps"><li>先看下方 <b>總覽表</b>，找到你現在最需要的那一類</li><li>跳到該工具的段落，照 <b>上手步驟</b> 做一次</li><li>每個工具都附 <b>可直接複製的 Prompt 或範例</b>，先照抄，再改成你自己的版本</li><li>最後一段有 <b>3 套自媒體變現組合技</b>，把工具串起來用</li></ol><div class="tipline">💡 <b>給新手的建議</b>：不要一次全部註冊。先挑 1 個水面上的工具 ＋ 1 個你最有感的水面下工具，用滿兩週再加下一個。</div></section>
 
-<section class="sec fade" id="s2"><h2>總覽表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>層級</th><th>工具</th><th>一句話</th><th>官方網址</th><th>免費可試</th><th>上手難度</th></tr></thead><tbody><tr><td data-label="層級：">水面上</td><td data-label="工具：">ChatGPT</td><td data-label="一句話：">萬用助手：寫作、問答、構思、生圖</td><td data-label="官方網址："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">Claude</td><td data-label="一句話：">長文寫作、文件分析、深度思考</td><td data-label="官方網址："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">ElevenLabs</td><td data-label="一句話：">AI 配音、聲音複製、影片翻譯配音</td><td data-label="官方網址："><a href="https://elevenlabs.io/" target="_blank" rel="noopener">https://elevenlabs.io</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">Higgsfield</td><td data-label="一句話：">AI 影片生成，運鏡質感強</td><td data-label="官方網址："><a href="https://higgsfield.ai/" target="_blank" rel="noopener">https://higgsfield.ai</a></td><td data-label="免費可試：">⚠️ 有限</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜產品</td><td data-label="工具：">Lovable</td><td data-label="一句話：">用打字的方式做出網站與 App</td><td data-label="官方網址："><a href="https://lovable.dev/" target="_blank" rel="noopener">https://lovable.dev</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜產品</td><td data-label="工具：">Stripe</td><td data-label="一句話：">線上收款、訂閱制、付款連結</td><td data-label="官方網址："><a href="https://stripe.com/" target="_blank" rel="noopener">https://stripe.com</a></td><td data-label="免費可試：">✅ 免月費</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜程式</td><td data-label="工具：">Codex</td><td data-label="一句話：">OpenAI 的 AI 程式碼助手</td><td data-label="官方網址："><a href="https://chatgpt.com/codex" target="_blank" rel="noopener">https://chatgpt.com/codex</a></td><td data-label="免費可試：">⚠️ 依方案</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜程式</td><td data-label="工具：">Claude Code</td><td data-label="一句話：">Anthropic 的 AI 程式碼助手</td><td data-label="官方網址："><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">https://claude.com/product/claude-code</a></td><td data-label="免費可試：">❌ 需付費方案</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">Manus</td><td data-label="一句話：">交代任務，AI 代理自己跑完</td><td data-label="官方網址："><a href="https://manus.im/" target="_blank" rel="noopener">https://manus.im</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">n8n</td><td data-label="一句話：">自動化工作流程，把工具串起來</td><td data-label="官方網址："><a href="https://n8n.io/" target="_blank" rel="noopener">https://n8n.io</a></td><td data-label="免費可試：">✅ 自架免費</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">MCP</td><td data-label="一句話：">讓 AI 直接連上你其他工具的通訊協定</td><td data-label="官方網址："><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">https://modelcontextprotocol.io</a></td><td data-label="免費可試：">✅ 開源</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜獲客</td><td data-label="工具：">Clay</td><td data-label="一句話：">名單拓展、補齊客戶資料</td><td data-label="官方網址："><a href="https://www.clay.com/" target="_blank" rel="noopener">https://www.clay.com</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜獲客</td><td data-label="工具：">Apify</td><td data-label="一句話：">網頁資料擷取（爬蟲市集）</td><td data-label="官方網址："><a href="https://apify.com/" target="_blank" rel="noopener">https://apify.com</a></td><td data-label="免費可試：">✅ 每月額度</td><td data-label="上手難度：">⭐⭐</td></tr></tbody></table></div><div class="tipline">⚠️ 各工具的方案與價格更新很快，付費前請以官網定價頁為準。</div></section>
+<section class="sec" id="s2"><h2>總覽表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>層級</th><th>工具</th><th>一句話</th><th>官方網址</th><th>免費可試</th><th>上手難度</th></tr></thead><tbody><tr><td data-label="層級：">水面上</td><td data-label="工具：">ChatGPT</td><td data-label="一句話：">萬用助手：寫作、問答、構思、生圖</td><td data-label="官方網址："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">Claude</td><td data-label="一句話：">長文寫作、文件分析、深度思考</td><td data-label="官方網址："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">ElevenLabs</td><td data-label="一句話：">AI 配音、聲音複製、影片翻譯配音</td><td data-label="官方網址："><a href="https://elevenlabs.io/" target="_blank" rel="noopener">https://elevenlabs.io</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜內容</td><td data-label="工具：">Higgsfield</td><td data-label="一句話：">AI 影片生成，運鏡質感強</td><td data-label="官方網址："><a href="https://higgsfield.ai/" target="_blank" rel="noopener">https://higgsfield.ai</a></td><td data-label="免費可試：">⚠️ 有限</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜產品</td><td data-label="工具：">Lovable</td><td data-label="一句話：">用打字的方式做出網站與 App</td><td data-label="官方網址："><a href="https://lovable.dev/" target="_blank" rel="noopener">https://lovable.dev</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜產品</td><td data-label="工具：">Stripe</td><td data-label="一句話：">線上收款、訂閱制、付款連結</td><td data-label="官方網址："><a href="https://stripe.com/" target="_blank" rel="noopener">https://stripe.com</a></td><td data-label="免費可試：">✅ 免月費</td><td data-label="上手難度：">⭐⭐</td></tr><tr><td data-label="層級：">水面下｜程式</td><td data-label="工具：">Codex</td><td data-label="一句話：">OpenAI 的 AI 程式碼助手</td><td data-label="官方網址："><a href="https://chatgpt.com/codex" target="_blank" rel="noopener">https://chatgpt.com/codex</a></td><td data-label="免費可試：">⚠️ 依方案</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜程式</td><td data-label="工具：">Claude Code</td><td data-label="一句話：">Anthropic 的 AI 程式碼助手</td><td data-label="官方網址："><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">https://claude.com/product/claude-code</a></td><td data-label="免費可試：">❌ 需付費方案</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">Manus</td><td data-label="一句話：">交代任務，AI 代理自己跑完</td><td data-label="官方網址："><a href="https://manus.im/" target="_blank" rel="noopener">https://manus.im</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">n8n</td><td data-label="一句話：">自動化工作流程，把工具串起來</td><td data-label="官方網址："><a href="https://n8n.io/" target="_blank" rel="noopener">https://n8n.io</a></td><td data-label="免費可試：">✅ 自架免費</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜自動化</td><td data-label="工具：">MCP</td><td data-label="一句話：">讓 AI 直接連上你其他工具的通訊協定</td><td data-label="官方網址："><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">https://modelcontextprotocol.io</a></td><td data-label="免費可試：">✅ 開源</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜獲客</td><td data-label="工具：">Clay</td><td data-label="一句話：">名單拓展、補齊客戶資料</td><td data-label="官方網址："><a href="https://www.clay.com/" target="_blank" rel="noopener">https://www.clay.com</a></td><td data-label="免費可試：">✅</td><td data-label="上手難度：">⭐⭐⭐</td></tr><tr><td data-label="層級：">水面下｜獲客</td><td data-label="工具：">Apify</td><td data-label="一句話：">網頁資料擷取（爬蟲市集）</td><td data-label="官方網址："><a href="https://apify.com/" target="_blank" rel="noopener">https://apify.com</a></td><td data-label="免費可試：">✅ 每月額度</td><td data-label="上手難度：">⭐⭐</td></tr></tbody></table></div><div class="tipline">⚠️ 各工具的方案與價格更新很快，付費前請以官網定價頁為準。</div></section>
 
-<section class="sec fade" id="s3"><h2><span class="nw">水面上：</span><span class="nw">大家都在用的那一個</span></h2><h3 class="sub-h">1. ChatGPT</h3><p><b>一句話</b>：最多人用的 AI 助手，寫作、問答、構思、生圖、語音對話全包。</p><p><b>適合誰</b>：所有人。第一個 AI 工具就從這裡開始。</p><p><b>網址與下載</b></p><ul class="bul"><li>網頁版：<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>手機 App：App Store / Google Play 搜尋「ChatGPT」（開發商 OpenAI，認明官方）</li><li>電腦版：<a href="https://chatgpt.com/download%EF%BC%88macOS" target="_blank" rel="noopener">https://chatgpt.com/download（macOS</a> / Windows）</li></ul><p><b>上手步驟</b></p><ol class="steps"><li>用 Google 或 Email 註冊帳號</li><li>左下角頭像 → <b>設定 → 個人化 → 自訂指令</b>，寫下你是誰、你在做什麼帳號、你希望它怎麼回答</li><li>開一個 <b>專案（Projects）</b>，例如「我的 IG 帳號」，把帳號定位、過往爆文丟進去當資料</li><li>之後所有跟帳號有關的對話都在這個專案裡開，它會記得脈絡</li></ol><p><b>自媒體實用 Prompt（直接複製）</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位熟悉台灣 IG 生態的內容策略師。
+<section class="sec" id="s3"><h2><span class="nw">水面上：</span><span class="nw">大家都在用的那一個</span></h2><h3 class="sub-h">1. ChatGPT</h3><p><b>一句話</b>：最多人用的 AI 助手，寫作、問答、構思、生圖、語音對話全包。</p><p><b>適合誰</b>：所有人。第一個 AI 工具就從這裡開始。</p><p><b>網址與下載</b></p><ul class="bul"><li>網頁版：<a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li>手機 App：App Store / Google Play 搜尋「ChatGPT」（開發商 OpenAI，認明官方）</li><li>電腦版：<a href="https://chatgpt.com/download%EF%BC%88macOS" target="_blank" rel="noopener">https://chatgpt.com/download（macOS</a> / Windows）</li></ul><p><b>上手步驟</b></p><ol class="steps"><li>用 Google 或 Email 註冊帳號</li><li>左下角頭像 → <b>設定 → 個人化 → 自訂指令</b>，寫下你是誰、你在做什麼帳號、你希望它怎麼回答</li><li>開一個 <b>專案（Projects）</b>，例如「我的 IG 帳號」，把帳號定位、過往爆文丟進去當資料</li><li>之後所有跟帳號有關的對話都在這個專案裡開，它會記得脈絡</li></ol><p><b>自媒體實用 Prompt（直接複製）</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位熟悉台灣 IG 生態的內容策略師。
 我的帳號定位：【填入你的定位，例如：上班族理財入門】
 我的目標受眾：【填入，例如：25-35 歲剛開始存錢的上班族】
 
@@ -331,7 +329,7 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 2. 這篇解決受眾的什麼問題
 3. 建議的 CTA 留言關鍵字</pre></div><p><b>進階用法</b></p><ul class="bul"><li><b>GPTs</b>：把常用的 Prompt 做成專屬機器人，例如「我的標題產生器」</li><li><b>生圖</b>：直接在對話裡要求生成封面圖、示意圖</li><li><b>語音模式</b>：通勤時用講的發想點子</li></ul><p><b>注意事項</b></p><ul class="bul"><li>免費版有使用上限，重度使用建議升級</li><li>事實、數據類內容一定要自己查證</li></ul></section>
 
-<section class="sec fade" id="s4"><h2><span class="nw">水面下：</span><span class="nw">更強大的專業工具</span></h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">內容產出類</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">2. Claude</h4><p><b>一句話</b>：寫長文、讀長文件、做深度分析特別強的 AI 助手。</p><p><b>適合誰</b>：寫電子報、腳本、課程講義、需要分析大量資料的人。</p><p><b>網址與下載</b></p><ul class="bul"><li>網頁版：<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></li><li>電腦版 / 手機版：<a href="https://claude.com/download" target="_blank" rel="noopener">https://claude.com/download</a></li></ul><p><b>上手步驟</b></p><ol class="steps"><li>註冊帳號（免費版即可開始）</li><li>建立 <b>Project（專案）</b>，在專案說明裡寫好「你的身份、語氣、禁用句型」</li><li>把參考資料（PDF、逐字稿、過往文案）上傳到專案知識庫</li><li>在專案裡開新對話，所有輸出都會照你的設定走</li></ol><p><b>跟 ChatGPT 怎麼分工</b><br>| 任務 | 建議用誰 |<br>|—|—|<br>| 快速發想、生圖、日常問答 | ChatGPT |<br>| 長篇文案、腳本、讀 50 頁 PDF、整理會議逐字稿 | Claude |<br>| 兩邊都試，挑比較像你的 | 兩個都開 |</p><p><b>自媒體實用 Prompt（直接複製）</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>以下是我一支影片的逐字稿。請幫我：
+<section class="sec" id="s4"><h2><span class="nw">水面下：</span><span class="nw">更強大的專業工具</span></h2><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">內容產出類</span><span class="ch-mk"></span></summary><div class="ch-body"><h4 class="h4">2. Claude</h4><p><b>一句話</b>：寫長文、讀長文件、做深度分析特別強的 AI 助手。</p><p><b>適合誰</b>：寫電子報、腳本、課程講義、需要分析大量資料的人。</p><p><b>網址與下載</b></p><ul class="bul"><li>網頁版：<a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></li><li>電腦版 / 手機版：<a href="https://claude.com/download" target="_blank" rel="noopener">https://claude.com/download</a></li></ul><p><b>上手步驟</b></p><ol class="steps"><li>註冊帳號（免費版即可開始）</li><li>建立 <b>Project（專案）</b>，在專案說明裡寫好「你的身份、語氣、禁用句型」</li><li>把參考資料（PDF、逐字稿、過往文案）上傳到專案知識庫</li><li>在專案裡開新對話，所有輸出都會照你的設定走</li></ol><p><b>跟 ChatGPT 怎麼分工</b><br>| 任務 | 建議用誰 |<br>|—|—|<br>| 快速發想、生圖、日常問答 | ChatGPT |<br>| 長篇文案、腳本、讀 50 頁 PDF、整理會議逐字稿 | Claude |<br>| 兩邊都試，挑比較像你的 | 兩個都開 |</p><p><b>自媒體實用 Prompt（直接複製）</b></p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>以下是我一支影片的逐字稿。請幫我：
 1. 拆成一篇 IG 輪播貼文（7 張，每張標題 + 正文）
 2. 寫一篇 150 字內的 IG 說明文案
 3. 寫一篇 80 字內的 Threads 文案
@@ -360,62 +358,19 @@ shallow depth of field, warm tones.</pre></div><div class="tipline">💡 英文�
 寫一句 30 字內的開發信開場白，
 點出他們最近在做的事，語氣自然，不要恭維。</pre></div><p><b>注意事項</b></p><ul class="bul"><li>介面偏英文、功能多，建議先看官方教學影片</li><li>寄送開發信要遵守當地法規，對方表示不需要就停止聯繫</li></ul><h4 class="h4">13. Apify</h4><p><b>一句話</b>：網頁資料擷取平台，有上千個現成的「爬蟲小程式」可以直接用。</p><p><b>適合誰</b>：要抓競品貼文數據、Google 地圖店家名單、電商商品資料的人。</p><p><b>網址</b>：<a href="https://apify.com/" target="_blank" rel="noopener">https://apify.com</a></p><p><b>上手步驟</b></p><ol class="steps"><li>註冊帳號，免費方案每月有使用額度</li><li>進入 <b>Apify Store</b>，搜尋你要的資料來源，例如：<ul class="bul"><li><code>Instagram Scraper</code>：抓公開帳號的貼文、互動數</li><li><code>Google Maps Scraper</code>：抓特定地區、特定類型的店家資訊</li><li><code>TikTok Scraper</code>：抓公開影片數據</li></ul></li><li>填入目標（帳號名稱、關鍵字、網址），設定要抓幾筆</li><li>按 <b>Start</b>，跑完後下載成 Excel / CSV / JSON</li></ol><p><b>自媒體實用情境</b></p><ul class="bul"><li>抓 5 個對標帳號最近 50 篇貼文 → 丟給 Claude 分析「哪類主題互動最高」</li><li>抓「台北 咖啡廳」Google 地圖名單 → 做在地業配開發清單</li></ul><p><b>注意事項</b></p><ul class="bul"><li>只抓公開資料，遵守各平台使用條款</li><li>涉及個人資料（姓名、電話、Email）要遵守個資法規範，不要拿去濫發訊息</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s5"><h2>3 套自媒體變現組合技</h2><p>單一工具省時間。串起來，才會變成生意。</p><h3 class="sub-h">組合 1｜一份內容，產出 5 個平台的素材</h3><p><b>用到</b>：Claude ＋ ElevenLabs ＋ Higgsfield ＋ ChatGPT</p><ol class="steps"><li><b>Claude</b>：把一篇長文 / 逐字稿改寫成短影音腳本、輪播文案、Threads 文案</li><li><b>ElevenLabs</b>：短影音腳本轉成配音</li><li><b>Higgsfield</b>：產出配合腳本的 B-roll 畫面</li><li><b>ChatGPT</b>：生成輪播封面圖</li><li>剪映 / CapCut 合成，排程發佈</li></ol><p><b>省下的時間</b>：原本一整天的工作，壓到 2–3 小時。</p><h3 class="sub-h">組合 2｜24 小時做出一個能收錢的數位商品</h3><p><b>用到</b>：Claude ＋ Lovable ＋ Stripe（或本地金流）＋ n8n</p><ol class="steps"><li><b>Claude</b>：整理你的專業知識，寫成電子書或模板包</li><li><b>Lovable</b>：做一頁式銷售頁</li><li><b>Stripe Payment Links</b>（或綠界、藍新）：產生付款連結放上銷售頁</li><li><b>n8n</b>：付款成功 → 自動寄出商品連結 → 把買家存進名單</li></ol><p><b>重點</b>：第一個商品定價低一點，目的是驗證「有人願意付錢」。</p><h3 class="sub-h">組合 3｜主動找業配與合作對象</h3><p><b>用到</b>：Apify ＋ Clay ＋ Claude ＋ Manus</p><ol class="steps"><li><b>Manus</b>：研究你這個領域常下廣告的品牌有哪些</li><li><b>Apify</b>：抓這些品牌近期合作過的創作者、貼文數據</li><li><b>Clay</b>：補齊品牌行銷窗口的聯絡資訊</li><li><b>Claude</b>：根據每個品牌的狀況，寫個人化的合作提案信</li></ol><p><b>重點</b>：提案信附上你的數據與 1 個具體企劃點子，回覆率會高很多。</p></section>
+<section class="sec" id="s5"><h2>3 套自媒體變現組合技</h2><p>單一工具省時間。串起來，才會變成生意。</p><h3 class="sub-h">組合 1｜一份內容，產出 5 個平台的素材</h3><p><b>用到</b>：Claude ＋ ElevenLabs ＋ Higgsfield ＋ ChatGPT</p><ol class="steps"><li><b>Claude</b>：把一篇長文 / 逐字稿改寫成短影音腳本、輪播文案、Threads 文案</li><li><b>ElevenLabs</b>：短影音腳本轉成配音</li><li><b>Higgsfield</b>：產出配合腳本的 B-roll 畫面</li><li><b>ChatGPT</b>：生成輪播封面圖</li><li>剪映 / CapCut 合成，排程發佈</li></ol><p><b>省下的時間</b>：原本一整天的工作，壓到 2–3 小時。</p><h3 class="sub-h">組合 2｜24 小時做出一個能收錢的數位商品</h3><p><b>用到</b>：Claude ＋ Lovable ＋ Stripe（或本地金流）＋ n8n</p><ol class="steps"><li><b>Claude</b>：整理你的專業知識，寫成電子書或模板包</li><li><b>Lovable</b>：做一頁式銷售頁</li><li><b>Stripe Payment Links</b>（或綠界、藍新）：產生付款連結放上銷售頁</li><li><b>n8n</b>：付款成功 → 自動寄出商品連結 → 把買家存進名單</li></ol><p><b>重點</b>：第一個商品定價低一點，目的是驗證「有人願意付錢」。</p><h3 class="sub-h">組合 3｜主動找業配與合作對象</h3><p><b>用到</b>：Apify ＋ Clay ＋ Claude ＋ Manus</p><ol class="steps"><li><b>Manus</b>：研究你這個領域常下廣告的品牌有哪些</li><li><b>Apify</b>：抓這些品牌近期合作過的創作者、貼文數據</li><li><b>Clay</b>：補齊品牌行銷窗口的聯絡資訊</li><li><b>Claude</b>：根據每個品牌的狀況，寫個人化的合作提案信</li></ol><p><b>重點</b>：提案信附上你的數據與 1 個具體企劃點子，回覆率會高很多。</p></section>
 
-<section class="sec fade" id="s6"><h2>新手學習順序建議</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>階段</th><th>學什麼</th><th>目標</th></tr></thead><tbody><tr><td data-label="階段：">第 1–2 週</td><td data-label="學什麼：">ChatGPT ＋ Claude</td><td data-label="目標：">每天用 AI 產出內容，建立自己的 Prompt 庫</td></tr><tr><td data-label="階段：">第 3–4 週</td><td data-label="學什麼：">ElevenLabs 或 Higgsfield（擇一）</td><td data-label="目標：">做出第一支 AI 輔助的短影音</td></tr><tr><td data-label="階段：">第 2 個月</td><td data-label="學什麼：">Lovable ＋ 金流</td><td data-label="目標：">做出第一個可以收錢的頁面</td></tr><tr><td data-label="階段：">第 3 個月</td><td data-label="學什麼：">n8n 或 Manus</td><td data-label="目標：">把每週重複的工作自動化</td></tr><tr><td data-label="階段：">之後</td><td data-label="學什麼：">Codex / Claude Code、MCP、Clay、Apify</td><td data-label="目標：">依需求加入，打造自己的 AI 工作系統</td></tr></tbody></table></div><div class="tipline">💡 工具會一直換。會「拆解任務、交代清楚、檢查成果」的人，換什麼工具都上手得很快。</div><h3 class="sub-h">最後</h3><p>這份工具包會持續更新。</p><p>我每週都在測新的 AI 工具，把實際能拿來 <b>做內容、省時間、變現</b> 的用法整理成貼文和教學。</p><p>想知道更多 AI 和自媒體的實戰方法：</p><p><i>本文件工具資訊整理於 2026 年 11 月，各工具功能、方案與價格以官方網站最新公告為準。</i></p></section>
+<section class="sec" id="s6"><h2>新手學習順序建議</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>階段</th><th>學什麼</th><th>目標</th></tr></thead><tbody><tr><td data-label="階段：">第 1–2 週</td><td data-label="學什麼：">ChatGPT ＋ Claude</td><td data-label="目標：">每天用 AI 產出內容，建立自己的 Prompt 庫</td></tr><tr><td data-label="階段：">第 3–4 週</td><td data-label="學什麼：">ElevenLabs 或 Higgsfield（擇一）</td><td data-label="目標：">做出第一支 AI 輔助的短影音</td></tr><tr><td data-label="階段：">第 2 個月</td><td data-label="學什麼：">Lovable ＋ 金流</td><td data-label="目標：">做出第一個可以收錢的頁面</td></tr><tr><td data-label="階段：">第 3 個月</td><td data-label="學什麼：">n8n 或 Manus</td><td data-label="目標：">把每週重複的工作自動化</td></tr><tr><td data-label="階段：">之後</td><td data-label="學什麼：">Codex / Claude Code、MCP、Clay、Apify</td><td data-label="目標：">依需求加入，打造自己的 AI 工作系統</td></tr></tbody></table></div><div class="tipline">💡 工具會一直換。會「拆解任務、交代清楚、檢查成果」的人，換什麼工具都上手得很快。</div><h3 class="sub-h">最後</h3><p>這份工具包會持續更新。</p><p>我每週都在測新的 AI 工具，把實際能拿來 <b>做內容、省時間、變現</b> 的用法整理成貼文和教學。</p><p>想知道更多 AI 和自媒體的實戰方法：</p><p><i>本文件工具資訊整理於 2026 年 11 月，各工具功能、方案與價格以官方網站最新公告為準。</i></p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

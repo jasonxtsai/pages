@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>孩子顧好了<br><span class="g">也留點時間給自己</span></h4>
-    <p>想用 AI 把工作做快一點，我們把整套流程做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">PARENTING · 情緒崩潰應對清單</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>2–4歲情緒崩潰<br><span class="g">應對清單</span></h1>
     <div class="h-sub"><span class="nw">崩潰之前、</span><span class="nw">當下、</span><span class="nw">之後，</span><span class="nw">各該怎麼做</span></div>
     <p class="hero-sub">給每天早上8:17就已經想回床上的爸媽。7個預防動作、當下5個步驟、事後修復，加上常見場景速查表和用 AI 當育兒助理的做法。</p>
@@ -310,27 +308,27 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s4">當下<b>5</b>個步驟<i>↓</i></a></li>
-        <li><a href="#s6">常見場景速查表<i>↓</i></a></li>
-        <li><a href="#s10">一頁速記版<i>↓</i></a></li>
+        <li><a href="#s4">當下<b>5</b>個步驟<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">常見場景速查表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s10">一頁速記版<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><h2>這份清單怎麼用</h2><ul class="bul"><li><b>第一次看</b>：從頭讀到尾，大概 15 分鐘。</li><li><b>之後</b>：直接跳到「崩潰當下 5 步驟」和「一頁速記版」，截圖存在手機裡。</li><li><b>想更省力</b>：用第六部分的 AI Prompt，讓 AI 幫你針對自己家的狀況量身調整。</li></ul></section>
+<section class="sec" id="s1"><h2>這份清單怎麼用</h2><ul class="bul"><li><b>第一次看</b>：從頭讀到尾，大概 15 分鐘。</li><li><b>之後</b>：直接跳到「崩潰當下 5 步驟」和「一頁速記版」，截圖存在手機裡。</li><li><b>想更省力</b>：用第六部分的 AI Prompt，讓 AI 幫你針對自己家的狀況量身調整。</li></ul></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">Part 1</span><h2><span class="nw">先搞懂：</span><span class="nw">他為什麼會崩潰</span></h2><h3 class="sub-h">1. 大腦的煞車還沒裝好</h3><p>大腦前方負責「思考、計畫、控制衝動」的區域（前額葉皮質），是整顆大腦最晚發育完成的部分，要到二十幾歲才算成熟。</p><p>負責「感覺、情緒反應」的區域，則很早就很活躍。</p><p>所以 2–4 歲的孩子，油門很大，煞車很小。<br>你叫他「冷靜一點」，他是真的不知道該怎麼做。</p><h3 class="sub-h">2. 想要獨立，能力還跟不上</h3><p>這個年紀的孩子開始意識到「我是一個人，我可以自己決定」。</p><p>他想自己倒牛奶、自己選衣服、自己開門。可是手的控制力、語言能力、耐心都還不夠。<br>想做的事做不到，挫折感一下就滿了，結果就是崩潰。</p><h3 class="sub-h">3. 他還說不出自己怎麼了</h3><p>大人難過可以說「我今天很累」。<br>3 歲的孩子只會用身體表達：哭、尖叫、躺地上、丟東西。</p><p>崩潰是他目前唯一會的溝通方式。</p><h3 class="sub-h">4. 常見的崩潰引爆點</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>引爆點</th><th>典型狀況</th></tr></thead><tbody><tr><td data-label="引爆點：">餓</td><td data-label="典型狀況：">接近吃飯時間、點心太晚給</td></tr><tr><td data-label="引爆點：">累</td><td data-label="典型狀況：">沒睡午覺、晚睡、出門太久</td></tr><tr><td data-label="引爆點：">刺激過多</td><td data-label="典型狀況：">賣場、聚會、人多吵雜的地方</td></tr><tr><td data-label="引爆點：">轉換</td><td data-label="典型狀況：">從玩到吃飯、從公園到回家、從醒到睡</td></tr><tr><td data-label="引爆點：">失去控制感</td><td data-label="典型狀況：">一整天都被大人安排、被說「不行」很多次</td></tr><tr><td data-label="引爆點：">期待落空</td><td data-label="典型狀況：">香蕉切「錯」、杯子顏色不對、想要的東西沒有</td></tr></tbody></table></div><p><b>重點：</b> 大部分崩潰都有前兆。先看是不是餓了、累了、玩太久了，往往比處理哭鬧本身更有效。</p></section>
+<section class="sec" id="s2"><span class="sec-tag">Part 1</span><h2><span class="nw">先搞懂：</span><span class="nw">他為什麼會崩潰</span></h2><h3 class="sub-h">1. 大腦的煞車還沒裝好</h3><p>大腦前方負責「思考、計畫、控制衝動」的區域（前額葉皮質），是整顆大腦最晚發育完成的部分，要到二十幾歲才算成熟。</p><p>負責「感覺、情緒反應」的區域，則很早就很活躍。</p><p>所以 2–4 歲的孩子，油門很大，煞車很小。<br>你叫他「冷靜一點」，他是真的不知道該怎麼做。</p><h3 class="sub-h">2. 想要獨立，能力還跟不上</h3><p>這個年紀的孩子開始意識到「我是一個人，我可以自己決定」。</p><p>他想自己倒牛奶、自己選衣服、自己開門。可是手的控制力、語言能力、耐心都還不夠。<br>想做的事做不到，挫折感一下就滿了，結果就是崩潰。</p><h3 class="sub-h">3. 他還說不出自己怎麼了</h3><p>大人難過可以說「我今天很累」。<br>3 歲的孩子只會用身體表達：哭、尖叫、躺地上、丟東西。</p><p>崩潰是他目前唯一會的溝通方式。</p><h3 class="sub-h">4. 常見的崩潰引爆點</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>引爆點</th><th>典型狀況</th></tr></thead><tbody><tr><td data-label="引爆點：">餓</td><td data-label="典型狀況：">接近吃飯時間、點心太晚給</td></tr><tr><td data-label="引爆點：">累</td><td data-label="典型狀況：">沒睡午覺、晚睡、出門太久</td></tr><tr><td data-label="引爆點：">刺激過多</td><td data-label="典型狀況：">賣場、聚會、人多吵雜的地方</td></tr><tr><td data-label="引爆點：">轉換</td><td data-label="典型狀況：">從玩到吃飯、從公園到回家、從醒到睡</td></tr><tr><td data-label="引爆點：">失去控制感</td><td data-label="典型狀況：">一整天都被大人安排、被說「不行」很多次</td></tr><tr><td data-label="引爆點：">期待落空</td><td data-label="典型狀況：">香蕉切「錯」、杯子顏色不對、想要的東西沒有</td></tr></tbody></table></div><p><b>重點：</b> 大部分崩潰都有前兆。先看是不是餓了、累了、玩太久了，往往比處理哭鬧本身更有效。</p></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">Part 2</span><h2><span class="nw">崩潰之前：</span><span class="nw">7 個預防動作</span></h2><p>預防一次，比處理一次省力十倍。</p><h3 class="sub-h">① 顧好基本盤：吃、睡、動</h3><p>固定的點心時間、固定的午睡時間、每天有放電的時間。這三件事穩了，崩潰次數會明顯下降。</p><h3 class="sub-h">② 轉換前先預告</h3><p>孩子最怕突然被打斷。<br>&gt; 「再溜兩次滑梯，我們就要回家囉。」<br>&gt; 「計時器響了，就要去洗澡。」</p><p>用計時器很有效，因為「時間到」是計時器說的，不是你說的。</p><h3 class="sub-h">③ 給兩個簡單的選擇</h3><p>讓他有「我可以決定」的感覺，選項都是你能接受的。<br>&gt; 「你要穿黃色還是藍色的衣服？」<br>&gt; 「你要自己走去浴室，還是爸爸抱你去？」</p><p>選項控制在 <b>2 個</b>。太多選項反而會讓他卡住。</p><h3 class="sub-h">④ 讓他「真的」做得到</h3><p>想自己倒牛奶？給他小水壺、只裝一點點、下面墊托盤。<br>想自己穿鞋？先買魔鬼氈的。</p><p>把環境調整到他做得到，挫折就少一半。</p><h3 class="sub-h">⑤ 提早說好規則</h3><p>進賣場之前先講：<br>&gt; 「今天我們來買牛奶和衛生紙，不買玩具喔。你可以幫忙推車。」</p><p>規則在冷靜時講，比在崩潰中講有用很多。</p><h3 class="sub-h">⑥ 每天 10 分鐘「他主導」的專屬時間</h3><p>放下手機，讓他決定玩什麼、怎麼玩，你只負責跟隨。<br>被充分關注的孩子，比較不需要用崩潰來討注意力。</p><h3 class="sub-h">⑦ 平常就幫情緒取名字</h3><p>孩子開心、生氣、失望的時候，幫他說出來：<br>&gt; 「你好開心喔，因為阿嬤來了。」<br>&gt; 「積木倒了，你好失望。」</p><p>他累積的情緒詞彙越多，越早能用說的代替用哭的。</p></section>
+<section class="sec" id="s3"><span class="sec-tag">Part 2</span><h2><span class="nw">崩潰之前：</span><span class="nw">7 個預防動作</span></h2><p>預防一次，比處理一次省力十倍。</p><h3 class="sub-h">① 顧好基本盤：吃、睡、動</h3><p>固定的點心時間、固定的午睡時間、每天有放電的時間。這三件事穩了，崩潰次數會明顯下降。</p><h3 class="sub-h">② 轉換前先預告</h3><p>孩子最怕突然被打斷。<br>&gt; 「再溜兩次滑梯，我們就要回家囉。」<br>&gt; 「計時器響了，就要去洗澡。」</p><p>用計時器很有效，因為「時間到」是計時器說的，不是你說的。</p><h3 class="sub-h">③ 給兩個簡單的選擇</h3><p>讓他有「我可以決定」的感覺，選項都是你能接受的。<br>&gt; 「你要穿黃色還是藍色的衣服？」<br>&gt; 「你要自己走去浴室，還是爸爸抱你去？」</p><p>選項控制在 <b>2 個</b>。太多選項反而會讓他卡住。</p><h3 class="sub-h">④ 讓他「真的」做得到</h3><p>想自己倒牛奶？給他小水壺、只裝一點點、下面墊托盤。<br>想自己穿鞋？先買魔鬼氈的。</p><p>把環境調整到他做得到，挫折就少一半。</p><h3 class="sub-h">⑤ 提早說好規則</h3><p>進賣場之前先講：<br>&gt; 「今天我們來買牛奶和衛生紙，不買玩具喔。你可以幫忙推車。」</p><p>規則在冷靜時講，比在崩潰中講有用很多。</p><h3 class="sub-h">⑥ 每天 10 分鐘「他主導」的專屬時間</h3><p>放下手機，讓他決定玩什麼、怎麼玩，你只負責跟隨。<br>被充分關注的孩子，比較不需要用崩潰來討注意力。</p><h3 class="sub-h">⑦ 平常就幫情緒取名字</h3><p>孩子開心、生氣、失望的時候，幫他說出來：<br>&gt; 「你好開心喔，因為阿嬤來了。」<br>&gt; 「積木倒了，你好失望。」</p><p>他累積的情緒詞彙越多，越早能用說的代替用哭的。</p></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">Part 3</span><h2><span class="nw">崩潰當下：</span><span class="nw">5 個步驟</span></h2><p>崩潰已經發生了，目標只有一個：<b>陪他度過，而且不要讓情況更糟。</b><br>這時候講道理、說教、問為什麼，都沒有用。他的大腦現在聽不進去。</p><h3 class="sub-h">Step 1｜確認安全</h3><p>先看周圍：有沒有尖銳物品、會不會撞到、會不會跑到馬路上。<br>有危險就先把他移開，其他都可以等。</p><h3 class="sub-h">Step 2｜先穩住你自己</h3><p>這一步最難，也最重要。</p><ul class="bul"><li>深呼吸 3 次，吐氣比吸氣長。</li><li>心裡默念一句：「他不是在跟我作對，他是遇到困難。」</li><li>允許自己先離開 10 秒（在安全的前提下），喝口水再回來。</li></ul><p>孩子會「借用」你的情緒狀態。你穩，他才有機會穩下來。</p><h3 class="sub-h">Step 3｜降低音量，蹲到他的高度</h3><p>想讓他小聲，你先小聲。<br>蹲下來，讓視線跟他差不多高，語速放慢，句子變短。</p><h3 class="sub-h">Step 4｜說出他的感受</h3><p>用一句話描述他現在的狀態，不加評價：<br>&gt; 「你很生氣，因為你想自己切香蕉。」<br>&gt; 「你好難過，你還想繼續玩。」</p><p>被說中的那一刻，很多孩子的哭聲會明顯降下來。</p><h3 class="sub-h">Step 5｜守住界線，陪他等</h3><p>感受可以接納，行為的界線要守住。<br>&gt; 「你可以生氣。打人不可以。」<br>&gt; 「我知道你很想要。今天不買，我們可以把它拍下來。」</p><p>說完之後，<b>等</b>。不用一直講話。<br>在他旁邊，讓他知道你在。他願意的話，就抱抱他。</p><h3 class="sub-h">當下說的話：少說 vs. 改說</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>少說這句</th><th>改說這句</th></tr></thead><tbody><tr><td data-label="少說這句：">冷靜一點！</td><td data-label="改說這句：">我在這裡，我們一起深呼吸。</td></tr><tr><td data-label="少說這句：">你再哭我就不理你了。</td><td data-label="改說這句：">你可以哭，我等你。</td></tr><tr><td data-label="少說這句：">這有什麼好哭的？</td><td data-label="改說這句：">這件事讓你很難過。</td></tr><tr><td data-label="少說這句：">你為什麼要這樣？</td><td data-label="改說這句：">你很生氣，對不對？</td></tr><tr><td data-label="少說這句：">再不走我就丟下你了。</td><td data-label="改說這句：">時間到了，你要自己走還是我抱你？</td></tr><tr><td data-label="少說這句：">不准哭！</td><td data-label="改說這句：">哭完了跟我說，我想知道發生什麼事。</td></tr></tbody></table></div></section>
+<section class="sec" id="s4"><span class="sec-tag">Part 3</span><h2><span class="nw">崩潰當下：</span><span class="nw">5 個步驟</span></h2><p>崩潰已經發生了，目標只有一個：<b>陪他度過，而且不要讓情況更糟。</b><br>這時候講道理、說教、問為什麼，都沒有用。他的大腦現在聽不進去。</p><h3 class="sub-h">Step 1｜確認安全</h3><p>先看周圍：有沒有尖銳物品、會不會撞到、會不會跑到馬路上。<br>有危險就先把他移開，其他都可以等。</p><h3 class="sub-h">Step 2｜先穩住你自己</h3><p>這一步最難，也最重要。</p><ul class="bul"><li>深呼吸 3 次，吐氣比吸氣長。</li><li>心裡默念一句：「他不是在跟我作對，他是遇到困難。」</li><li>允許自己先離開 10 秒（在安全的前提下），喝口水再回來。</li></ul><p>孩子會「借用」你的情緒狀態。你穩，他才有機會穩下來。</p><h3 class="sub-h">Step 3｜降低音量，蹲到他的高度</h3><p>想讓他小聲，你先小聲。<br>蹲下來，讓視線跟他差不多高，語速放慢，句子變短。</p><h3 class="sub-h">Step 4｜說出他的感受</h3><p>用一句話描述他現在的狀態，不加評價：<br>&gt; 「你很生氣，因為你想自己切香蕉。」<br>&gt; 「你好難過，你還想繼續玩。」</p><p>被說中的那一刻，很多孩子的哭聲會明顯降下來。</p><h3 class="sub-h">Step 5｜守住界線，陪他等</h3><p>感受可以接納，行為的界線要守住。<br>&gt; 「你可以生氣。打人不可以。」<br>&gt; 「我知道你很想要。今天不買，我們可以把它拍下來。」</p><p>說完之後，<b>等</b>。不用一直講話。<br>在他旁邊，讓他知道你在。他願意的話，就抱抱他。</p><h3 class="sub-h">當下說的話：少說 vs. 改說</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>少說這句</th><th>改說這句</th></tr></thead><tbody><tr><td data-label="少說這句：">冷靜一點！</td><td data-label="改說這句：">我在這裡，我們一起深呼吸。</td></tr><tr><td data-label="少說這句：">你再哭我就不理你了。</td><td data-label="改說這句：">你可以哭，我等你。</td></tr><tr><td data-label="少說這句：">這有什麼好哭的？</td><td data-label="改說這句：">這件事讓你很難過。</td></tr><tr><td data-label="少說這句：">你為什麼要這樣？</td><td data-label="改說這句：">你很生氣，對不對？</td></tr><tr><td data-label="少說這句：">再不走我就丟下你了。</td><td data-label="改說這句：">時間到了，你要自己走還是我抱你？</td></tr><tr><td data-label="少說這句：">不准哭！</td><td data-label="改說這句：">哭完了跟我說，我想知道發生什麼事。</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">Part 4</span><h2><span class="nw">崩潰之後：</span><span class="nw">修復比處理更重要</span></h2><h3 class="sub-h">等他平靜後，簡單聊一下</h3><p>不用長篇大論，3 句以內就好：</p><ol class="steps"><li>說發生什麼事：「剛剛你很想自己倒牛奶，結果灑出來了。」</li><li>說他的感受：「你那時候好生氣。」</li><li>說下次可以怎麼做：「下次可以說『爸爸幫我』。」</li></ol><h3 class="sub-h">如果爆炸的是你</h3><p>忍了 19 次，第 20 次吼出來，這很正常。每個爸媽都會。</p><p>重點在事後的修復：<br>&gt; 「爸爸剛剛太大聲了，對不起。我那時候很生氣，可是吼你是不對的。」</p><p>孩子從這裡學到兩件事：大人也會犯錯；犯錯之後可以修補。<br>這比「完美不生氣的爸媽」更有教育意義。</p><h3 class="sub-h">晚上睡不著，在想「我是不是很糟的爸媽？」</h3><p>會這樣問的人，通常已經是很在乎孩子的爸媽了。<br>寫下今天一件做得不錯的事，然後去睡覺。明天再試一次。</p></section>
+<section class="sec" id="s5"><span class="sec-tag">Part 4</span><h2><span class="nw">崩潰之後：</span><span class="nw">修復比處理更重要</span></h2><h3 class="sub-h">等他平靜後，簡單聊一下</h3><p>不用長篇大論，3 句以內就好：</p><ol class="steps"><li>說發生什麼事：「剛剛你很想自己倒牛奶，結果灑出來了。」</li><li>說他的感受：「你那時候好生氣。」</li><li>說下次可以怎麼做：「下次可以說『爸爸幫我』。」</li></ol><h3 class="sub-h">如果爆炸的是你</h3><p>忍了 19 次，第 20 次吼出來，這很正常。每個爸媽都會。</p><p>重點在事後的修復：<br>&gt; 「爸爸剛剛太大聲了，對不起。我那時候很生氣，可是吼你是不對的。」</p><p>孩子從這裡學到兩件事：大人也會犯錯；犯錯之後可以修補。<br>這比「完美不生氣的爸媽」更有教育意義。</p><h3 class="sub-h">晚上睡不著，在想「我是不是很糟的爸媽？」</h3><p>會這樣問的人，通常已經是很在乎孩子的爸媽了。<br>寫下今天一件做得不錯的事，然後去睡覺。明天再試一次。</p></section>
 
-<section class="sec fade" id="s6"><span class="sec-tag">Part 5</span><h2>常見場景速查表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>場景</th><th>預防</th><th>當下怎麼說</th></tr></thead><tbody><tr><td data-label="場景：">香蕉切「錯」</td><td data-label="預防：">切之前問：「要切圓圓的還是長長的？」</td><td data-label="當下怎麼說：">「你想要長長的。這個已經切好了，下一根給你決定。」</td></tr><tr><td data-label="場景：">不肯穿衣服</td><td data-label="預防：">前一晚讓他挑好兩套</td><td data-label="當下怎麼說：">「你要穿恐龍的還是星星的？」</td></tr><tr><td data-label="場景：">公園不想回家</td><td data-label="預防：">提前 5 分鐘預告＋計時器</td><td data-label="當下怎麼說：">「計時器響了。你要跑回車上還是像企鵝走回去？」</td></tr><tr><td data-label="場景：">賣場要買玩具</td><td data-label="預防：">出門前說好今天買什麼</td><td data-label="當下怎麼說：">「你好想要喔。我們拍照放進願望清單。」</td></tr><tr><td data-label="場景：">不肯刷牙</td><td data-label="預防：">讓他先幫娃娃刷</td><td data-label="當下怎麼說：">「你先刷，還是我先刷？」</td></tr><tr><td data-label="場景：">睡前不想睡</td><td data-label="預防：">固定睡前流程：洗澡→刷牙→故事→關燈</td><td data-label="當下怎麼說：">「再一本故事，然後跟小熊說晚安。」</td></tr><tr><td data-label="場景：">想自己做但做不到</td><td data-label="預防：">調整工具和環境</td><td data-label="當下怎麼說：">「這個好難喔。要我幫一點點，還是你再試一次？」</td></tr><tr><td data-label="場景：">兄弟姊妹搶玩具</td><td data-label="預防：">準備計時器輪流</td><td data-label="當下怎麼說：">「你們都想玩。計時 3 分鐘，時間到換人。」</td></tr></tbody></table></div></section>
+<section class="sec" id="s6"><span class="sec-tag">Part 5</span><h2>常見場景速查表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>場景</th><th>預防</th><th>當下怎麼說</th></tr></thead><tbody><tr><td data-label="場景：">香蕉切「錯」</td><td data-label="預防：">切之前問：「要切圓圓的還是長長的？」</td><td data-label="當下怎麼說：">「你想要長長的。這個已經切好了，下一根給你決定。」</td></tr><tr><td data-label="場景：">不肯穿衣服</td><td data-label="預防：">前一晚讓他挑好兩套</td><td data-label="當下怎麼說：">「你要穿恐龍的還是星星的？」</td></tr><tr><td data-label="場景：">公園不想回家</td><td data-label="預防：">提前 5 分鐘預告＋計時器</td><td data-label="當下怎麼說：">「計時器響了。你要跑回車上還是像企鵝走回去？」</td></tr><tr><td data-label="場景：">賣場要買玩具</td><td data-label="預防：">出門前說好今天買什麼</td><td data-label="當下怎麼說：">「你好想要喔。我們拍照放進願望清單。」</td></tr><tr><td data-label="場景：">不肯刷牙</td><td data-label="預防：">讓他先幫娃娃刷</td><td data-label="當下怎麼說：">「你先刷，還是我先刷？」</td></tr><tr><td data-label="場景：">睡前不想睡</td><td data-label="預防：">固定睡前流程：洗澡→刷牙→故事→關燈</td><td data-label="當下怎麼說：">「再一本故事，然後跟小熊說晚安。」</td></tr><tr><td data-label="場景：">想自己做但做不到</td><td data-label="預防：">調整工具和環境</td><td data-label="當下怎麼說：">「這個好難喔。要我幫一點點，還是你再試一次？」</td></tr><tr><td data-label="場景：">兄弟姊妹搶玩具</td><td data-label="預防：">準備計時器輪流</td><td data-label="當下怎麼說：">「你們都想玩。計時 3 分鐘，時間到換人。」</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s7"><span class="sec-tag">Part 6</span><h2>用 AI 當你的育兒助理</h2><p>這一段是傑森所長的老本行。<br>下面這幾個 AI 工具，我自己在帶小孩這件事上都實際用過。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">工具總覽</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>育兒上最好用的地方</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="育兒上最好用的地方：">情境拆解、生成說話句庫、做情緒圖卡</td></tr><tr><td data-label="工具：">Claude</td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="育兒上最好用的地方：">寫客製化繪本故事、語氣溫柔細膩的對話腳本</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="育兒上最好用的地方：">整理崩潰紀錄、搭配 Google 文件與試算表</td></tr><tr><td data-label="工具：">NotebookLM</td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="育兒上最好用的地方：">把育兒書、文章丟進去，變成你的專屬育兒顧問</td></tr><tr><td data-label="工具：">Perplexity</td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="育兒上最好用的地方：">查研究、查資料，附上來源方便你自己核對</td></tr></tbody></table></div><p>以上工具都有免費版本可以先試用，用手機瀏覽器或下載 App 都可以。</p></div></details><details class="ch"><summary><span class="ch-n">工具 1</span><span class="ch-t">ChatGPT：崩潰情境拆解</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>適合：</b> 某個崩潰情況一直重複發生，你想知道原因和對策。</p><p><b>使用方式：</b></p><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a> ，登入帳號。</li><li>複製下面的 Prompt，把【】裡的內容換成你家的情況。</li><li>送出後，可以接著追問：「如果他還是不停，下一步怎麼做？」</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位熟悉 2–4 歲兒童發展的育兒顧問，說話溫和、具體、不說教。
+<section class="sec" id="s7"><span class="sec-tag">Part 6</span><h2>用 AI 當你的育兒助理</h2><p>這一段是傑森所長的老本行。<br>下面這幾個 AI 工具，我自己在帶小孩這件事上都實際用過。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">工具總覽</span><span class="ch-mk"></span></summary><div class="ch-body"><div class="tblwrap"><table class="tbl gen"><thead><tr><th>工具</th><th>連結</th><th>育兒上最好用的地方</th></tr></thead><tbody><tr><td data-label="工具：">ChatGPT</td><td data-label="連結："><a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></td><td data-label="育兒上最好用的地方：">情境拆解、生成說話句庫、做情緒圖卡</td></tr><tr><td data-label="工具：">Claude</td><td data-label="連結："><a href="https://claude.ai/" target="_blank" rel="noopener">https://claude.ai</a></td><td data-label="育兒上最好用的地方：">寫客製化繪本故事、語氣溫柔細膩的對話腳本</td></tr><tr><td data-label="工具：">Gemini</td><td data-label="連結："><a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></td><td data-label="育兒上最好用的地方：">整理崩潰紀錄、搭配 Google 文件與試算表</td></tr><tr><td data-label="工具：">NotebookLM</td><td data-label="連結："><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">https://notebooklm.google.com</a></td><td data-label="育兒上最好用的地方：">把育兒書、文章丟進去，變成你的專屬育兒顧問</td></tr><tr><td data-label="工具：">Perplexity</td><td data-label="連結："><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a></td><td data-label="育兒上最好用的地方：">查研究、查資料，附上來源方便你自己核對</td></tr></tbody></table></div><p>以上工具都有免費版本可以先試用，用手機瀏覽器或下載 App 都可以。</p></div></details><details class="ch"><summary><span class="ch-n">工具 1</span><span class="ch-t">ChatGPT：崩潰情境拆解</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>適合：</b> 某個崩潰情況一直重複發生，你想知道原因和對策。</p><p><b>使用方式：</b></p><ol class="steps"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a> ，登入帳號。</li><li>複製下面的 Prompt，把【】裡的內容換成你家的情況。</li><li>送出後，可以接著追問：「如果他還是不停，下一步怎麼做？」</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>你是一位熟悉 2–4 歲兒童發展的育兒顧問，說話溫和、具體、不說教。
 
 我的孩子【年齡】歲，最近常常在【情境，例如：早上出門前】崩潰。
 崩潰時的表現是：【例如：躺在地上大哭、踢腳】
@@ -377,64 +375,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 請列出原文出處。</pre></div><div class="cp"><button class="copy-btn" type="button">複製</button><pre>把這些資料裡提到的「情緒引導句子」全部整理出來，做成一張表。</pre></div><p>NotebookLM 還能把資料轉成「語音摘要」，通勤或做家事的時候聽。</p></div></details><details class="ch"><summary><span class="ch-n">工具 7</span><span class="ch-t">Perplexity：查證你聽到的育兒說法</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>適合：</b> 在網路上、長輩那裡聽到某個育兒說法，想知道到底有沒有根據。</p><p><b>使用方式：</b> 打開 <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">https://www.perplexity.ai</a> ，直接問。它會附上參考來源，你可以點進去自己看。</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>「孩子哭就抱會寵壞」這個說法有研究支持嗎？
 請用繁體中文回答，並附上研究或專業機構的來源。</pre></div></div></details><details class="ch"><summary><span class="ch-n">9</span><span class="ch-t">用 AI 育兒的 4 個原則</span><span class="ch-mk"></span></summary><div class="ch-body"><ol class="steps"><li><b>AI 是助理，你才是爸媽。</b> 它給的建議，用你對孩子的了解再篩一次。</li><li><b>不上傳孩子的臉、全名、學校、住址。</b> 描述情境就夠了。</li><li><b>健康與發展問題，問醫生。</b> AI 可以幫你整理問題，診斷交給兒科醫師或專業人員。</li><li><b>重要資訊自己核對來源。</b> 尤其是數據和研究結論。</li></ol></div></details></div></section>
 
-<section class="sec fade" id="s8"><span class="sec-tag">Part 7</span><h2>爸媽的自救清單</h2><p>孩子需要借你的冷靜。你的冷靜也需要補充。</p><ul class="bul"><li><b>找一個「交班暗號」</b>：夫妻約好一句話，例如「我需要喝水」，代表「我快爆了，換你上」。</li><li><b>每天留 15 分鐘給自己</b>：不滑育兒文、不回工作訊息，單純休息。</li><li><b>降低標準</b>：家裡亂一點、晚餐簡單一點都沒關係。</li><li><b>跟其他爸媽聊聊</b>：你會發現大家家裡都一樣崩潰，心裡會輕鬆很多。</li><li><b>睡飽</b>：疲憊的大人，跟疲憊的孩子一樣容易爆炸。</li></ul></section>
+<section class="sec" id="s8"><span class="sec-tag">Part 7</span><h2>爸媽的自救清單</h2><p>孩子需要借你的冷靜。你的冷靜也需要補充。</p><ul class="bul"><li><b>找一個「交班暗號」</b>：夫妻約好一句話，例如「我需要喝水」，代表「我快爆了，換你上」。</li><li><b>每天留 15 分鐘給自己</b>：不滑育兒文、不回工作訊息，單純休息。</li><li><b>降低標準</b>：家裡亂一點、晚餐簡單一點都沒關係。</li><li><b>跟其他爸媽聊聊</b>：你會發現大家家裡都一樣崩潰，心裡會輕鬆很多。</li><li><b>睡飽</b>：疲憊的大人，跟疲憊的孩子一樣容易爆炸。</li></ul></section>
 
-<section class="sec fade" id="s9"><h2>什麼時候該找專業協助</h2><p>2–4 歲有情緒崩潰非常正常。但如果出現以下情況，建議跟兒科醫師或兒童心智科討論：</p><ul class="bul"><li>崩潰時經常傷害自己（撞頭、咬自己、抓自己）</li><li>經常攻擊他人或破壞物品</li><li>一天崩潰很多次，而且持續好幾週</li><li>每次崩潰都很久（例如超過 25 分鐘），而且很難安撫下來</li><li>4–5 歲以後頻率和強度沒有減少，反而增加</li><li>你自己長期情緒低落、睡不著、覺得撐不下去</li></ul><p>求助是在幫孩子，也是在幫自己。</p></section>
+<section class="sec" id="s9"><h2>什麼時候該找專業協助</h2><p>2–4 歲有情緒崩潰非常正常。但如果出現以下情況，建議跟兒科醫師或兒童心智科討論：</p><ul class="bul"><li>崩潰時經常傷害自己（撞頭、咬自己、抓自己）</li><li>經常攻擊他人或破壞物品</li><li>一天崩潰很多次，而且持續好幾週</li><li>每次崩潰都很久（例如超過 25 分鐘），而且很難安撫下來</li><li>4–5 歲以後頻率和強度沒有減少，反而增加</li><li>你自己長期情緒低落、睡不著、覺得撐不下去</li></ul><p>求助是在幫孩子，也是在幫自己。</p></section>
 
-<section class="sec fade" id="s10"><h2>一頁速記版（建議截圖）</h2><p><b>崩潰前</b></p><ul class="bul"><li>吃飽、睡飽、有放電</li><li>轉換前預告＋計時器</li><li>給兩個選擇</li><li>調整環境，讓他做得到</li></ul><p><b>崩潰當下</b></p><ol class="steps"><li>確認安全</li><li>先穩住自己，深呼吸 3 次</li><li>蹲低、降音量</li><li>說出他的感受</li><li>守住界線，陪他等</li></ol><p><b>崩潰之後</b></p><ul class="bul"><li>3 句話回顧：發生什麼、你的感受、下次怎麼做</li><li>自己爆了，就道歉修復</li></ul><p><b>記住這句</b><br>&gt; 他要先借你的冷靜，才慢慢長出自己的。</p></section>
+<section class="sec" id="s10"><h2>一頁速記版（建議截圖）</h2><p><b>崩潰前</b></p><ul class="bul"><li>吃飽、睡飽、有放電</li><li>轉換前預告＋計時器</li><li>給兩個選擇</li><li>調整環境，讓他做得到</li></ul><p><b>崩潰當下</b></p><ol class="steps"><li>確認安全</li><li>先穩住自己，深呼吸 3 次</li><li>蹲低、降音量</li><li>說出他的感受</li><li>守住界線，陪他等</li></ol><p><b>崩潰之後</b></p><ul class="bul"><li>3 句話回顧：發生什麼、你的感受、下次怎麼做</li><li>自己爆了，就道歉修復</li></ul><p><b>記住這句</b><br>&gt; 他要先借你的冷靜，才慢慢長出自己的。</p></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 

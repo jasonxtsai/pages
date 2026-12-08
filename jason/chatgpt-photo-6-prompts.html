@@ -29,7 +29,7 @@
   --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
   --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
   --r-md:16px; --r-lg:22px; --pill:50px;
-  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,7 +65,7 @@ a{color:var(--gold-tx);text-decoration:none;}
   .float-cta.hide{transform:translateX(16px);}
   .fc-pill{display:none;}
   .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
-  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
   .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
   .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
   .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
@@ -74,7 +74,7 @@ a{color:var(--gold-tx);text-decoration:none;}
 
 /* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
 .hero{position:relative;z-index:1;padding:60px 30px 36px;}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
 .hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
 /* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
@@ -89,7 +89,9 @@ a{color:var(--gold-tx);text-decoration:none;}
 .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
 .toc a:hover{border-color:var(--gold);}
 .toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
-.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
 /* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
 .mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
 .mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
@@ -127,7 +129,7 @@ details.ch{background:var(--card);border:1px solid var(--line);border-radius:var
 details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
 details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
 details.ch summary::-webkit-details-marker{display:none;}
-.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
 .ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
 .ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
@@ -187,17 +189,15 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 .qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
 .qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
 .fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
-.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
 .btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
 .skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
 .skbtn:hover{transform:translateY(-3px);}
-.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
-@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
 .btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
 
 .footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
 .footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
-.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
 
 /* ── 手機版 ── */
 @media(max-width:600px){
@@ -228,7 +228,6 @@ details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .js .fade{opacity:1;transform:none;transition:none;}
-  .skbtn::after{animation:none;}
 }
 
 /* ── 產生器補充：Notion 內容常見的格式 ── */
@@ -242,7 +241,7 @@ ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
 ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
 .bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
-.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
 .pos p{margin:0 0 6px;font-size:13.8px;}
 .pos p:last-child{margin-bottom:0;}
 .tipline p{margin:0;}
@@ -275,22 +274,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 
 <!-- ═════ ① 懸浮按鈕（全站固定，只換卡片上的兩句話） ═════ -->
 <div class="float-cta" id="float-cta">
-  <a class="fc-pill" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 <span class="ar">→</span></a>
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
     <!-- 【換】這兩句跟著當篇乾貨改：「你拿到的是一小塊 → 完整的在研究所」 -->
     <h4>照片修好了<br><span class="g">接著讓它變成貼文</span></h4>
-    <p>從選題到每張圖講什麼，我們把輪播貼文做成工具放在研究所裡。</p>
-    <a href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11</a>
+    <p>新的指令、工具和我們自己試過的做法，都會先丟進 LINE 社群，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
   </div>
 </div>
 
 <div class="wrap">
 
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
-  <header class="hero">
-    <!-- 【換】kicker／標題／副標／說明／這頁有什麼 -->
-    <div class="kicker">CHATGPT · 修圖提示詞完整包</div>
+  <header class="hero fade">
+    <!-- 【換】標題／副標／說明／這頁有什麼（標題上那行英文小標 2026-11-30 拿掉了：標題自己講得清楚就不放） -->
     <h1>一張自拍<br><span class="g">變成6種專業寫真</span></h1>
     <div class="h-sub"><span class="nw">ChatGPT 修圖6大提示詞，</span><span class="nw">照著做就能用</span></div>
     <p class="hero-sub">完整提示詞、工具連結、操作步驟、攝影參數速查表，加上出圖不滿意時的修正指令庫。</p>
@@ -310,23 +308,23 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s5"><b>6</b>大修圖提示詞<i>↓</i></a></li>
-        <li><a href="#s4">攝影參數速查表<i>↓</i></a></li>
-        <li><a href="#s6">出圖不滿意怎麼救<i>↓</i></a></li>
+        <li><a href="#s5"><b>6</b>大修圖提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s4">攝影參數速查表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s6">出圖不滿意怎麼救<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區（由 Notion 自動轉出） ═════ -->
-<section class="sec fade" id="s1"><span class="sec-tag">1</span><h2><span class="nw">開始前：</span><span class="nw">工具、</span><span class="nw">連結與操作步驟</span></h2><h3 class="sub-h">ChatGPT（主要推薦）</h3><ul class="bul"><li><b>連結：</b> <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li><b>App：</b> App Store／Google Play 搜尋「ChatGPT」</li><li><b>使用模型：</b> ChatGPT Images（2026 年 9 月 8 日已更新到 Images 2.5，所有方案都能使用；免費方案有生成次數限制，實際額度以官方公告為準）</li></ul><p><b>操作步驟：</b></p><ol class="steps"><li>打開 ChatGPT 網頁或 App，登入帳號。</li><li>點輸入框左側的「＋」，上傳你的照片。</li><li>複製本文件中的提示詞，貼進輸入框。</li><li>把所有 <b>［　］</b> 裡的內容換成你要的設定。</li><li>送出，等待生成。</li><li>不滿意的地方，用第 6 章的「修正指令庫」在同一個對話中追加修改。</li><li>點開圖片，選擇下載儲存。</li></ol><div class="tipline">💡 同一張照片的所有修改，都留在同一個對話裡進行。ChatGPT 會記得前面的設定，人物也比較不容易跑掉。</div><h3 class="sub-h">Gemini（備用選擇）</h3><ul class="bul"><li><b>連結：</b> <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li><b>App：</b> App Store／Google Play 搜尋「Gemini」</li><li><b>使用模型：</b> Nano Banana 2（Gemini 內建的生圖與修圖模型）</li></ul><p><b>操作步驟：</b></p><ol class="steps"><li>打開 Gemini 網頁或 App，登入 Google 帳號。</li><li>點輸入框旁的「＋」上傳照片，或從工具中選擇「建立圖片」（🍌 圖示）。</li><li>貼上提示詞，替換 <b>［　］</b> 內容。</li><li>送出後，可以直接用文字追加修改。</li><li>滿意後下載儲存。</li></ol><h3 class="sub-h">兩個工具怎麼選</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>情境</th><th>建議工具</th><th>原因</th></tr></thead><tbody><tr><td data-label="情境：">提示詞很長、條件很多</td><td data-label="建議工具：">ChatGPT</td><td data-label="原因：">長提示詞的遵循度高，分欄條件會逐項執行</td></tr><tr><td data-label="情境：">需要多輪修改、保持人物一致</td><td data-label="建議工具：">ChatGPT</td><td data-label="原因：">多輪編輯時比較能保留人物特徵</td></tr><tr><td data-label="情境：">想快速試很多版本</td><td data-label="建議工具：">Gemini</td><td data-label="原因：">出圖速度快，適合先試方向</td></tr><tr><td data-label="情境：">一個工具額度用完</td><td data-label="建議工具：">另一個</td><td data-label="原因：">本文件的提示詞兩邊都能用</td></tr></tbody></table></div><div class="tipline">⚠️ AI 工具的介面與額度更新很快，按鈕位置如果和上面描述不同，以你看到的畫面為準。</div></section>
+<section class="sec" id="s1"><span class="sec-tag">1</span><h2><span class="nw">開始前：</span><span class="nw">工具、</span><span class="nw">連結與操作步驟</span></h2><h3 class="sub-h">ChatGPT（主要推薦）</h3><ul class="bul"><li><b>連結：</b> <a href="https://chatgpt.com/" target="_blank" rel="noopener">https://chatgpt.com</a></li><li><b>App：</b> App Store／Google Play 搜尋「ChatGPT」</li><li><b>使用模型：</b> ChatGPT Images（2026 年 9 月 8 日已更新到 Images 2.5，所有方案都能使用；免費方案有生成次數限制，實際額度以官方公告為準）</li></ul><p><b>操作步驟：</b></p><ol class="steps"><li>打開 ChatGPT 網頁或 App，登入帳號。</li><li>點輸入框左側的「＋」，上傳你的照片。</li><li>複製本文件中的提示詞，貼進輸入框。</li><li>把所有 <b>［　］</b> 裡的內容換成你要的設定。</li><li>送出，等待生成。</li><li>不滿意的地方，用第 6 章的「修正指令庫」在同一個對話中追加修改。</li><li>點開圖片，選擇下載儲存。</li></ol><div class="tipline">💡 同一張照片的所有修改，都留在同一個對話裡進行。ChatGPT 會記得前面的設定，人物也比較不容易跑掉。</div><h3 class="sub-h">Gemini（備用選擇）</h3><ul class="bul"><li><b>連結：</b> <a href="https://gemini.google.com/" target="_blank" rel="noopener">https://gemini.google.com</a></li><li><b>App：</b> App Store／Google Play 搜尋「Gemini」</li><li><b>使用模型：</b> Nano Banana 2（Gemini 內建的生圖與修圖模型）</li></ul><p><b>操作步驟：</b></p><ol class="steps"><li>打開 Gemini 網頁或 App，登入 Google 帳號。</li><li>點輸入框旁的「＋」上傳照片，或從工具中選擇「建立圖片」（🍌 圖示）。</li><li>貼上提示詞，替換 <b>［　］</b> 內容。</li><li>送出後，可以直接用文字追加修改。</li><li>滿意後下載儲存。</li></ol><h3 class="sub-h">兩個工具怎麼選</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>情境</th><th>建議工具</th><th>原因</th></tr></thead><tbody><tr><td data-label="情境：">提示詞很長、條件很多</td><td data-label="建議工具：">ChatGPT</td><td data-label="原因：">長提示詞的遵循度高，分欄條件會逐項執行</td></tr><tr><td data-label="情境：">需要多輪修改、保持人物一致</td><td data-label="建議工具：">ChatGPT</td><td data-label="原因：">多輪編輯時比較能保留人物特徵</td></tr><tr><td data-label="情境：">想快速試很多版本</td><td data-label="建議工具：">Gemini</td><td data-label="原因：">出圖速度快，適合先試方向</td></tr><tr><td data-label="情境：">一個工具額度用完</td><td data-label="建議工具：">另一個</td><td data-label="原因：">本文件的提示詞兩邊都能用</td></tr></tbody></table></div><div class="tipline">⚠️ AI 工具的介面與額度更新很快，按鈕位置如果和上面描述不同，以你看到的畫面為準。</div></section>
 
-<section class="sec fade" id="s2"><span class="sec-tag">2</span><h2>上傳照片的 6 個原則</h2><p>出圖品質有一半取決於你上傳的照片。AI 只能根據照片裡的資訊還原你的長相，資訊越完整，成品越像你。</p><ol class="steps"><li><b>正臉清楚：</b> 臉部佔照片比例大一點，五官清楚可見。</li><li><b>光線均勻：</b> 避免半邊臉全黑、強烈逆光或頂光造成的深陰影。</li><li><b>解析度夠高：</b> 用原始檔，避免截圖或多次轉傳壓縮過的照片。</li><li><b>不要遮擋：</b> 不戴墨鏡、口罩，頭髮不要遮住眼睛。</li><li><b>單人照最穩：</b> 多人照片 AI 容易混淆臉部特徵；要處理多人照，在提示詞中說明「照片中有 X 個人，每個人的臉都要保留」。</li><li><b>可以多上傳幾張：</b> 同一個人上傳 2–3 張不同角度的照片，並加一句「這幾張都是我本人，請綜合參考我的五官特徵」，還原度會明顯提升。</li></ol></section>
+<section class="sec" id="s2"><span class="sec-tag">2</span><h2>上傳照片的 6 個原則</h2><p>出圖品質有一半取決於你上傳的照片。AI 只能根據照片裡的資訊還原你的長相，資訊越完整，成品越像你。</p><ol class="steps"><li><b>正臉清楚：</b> 臉部佔照片比例大一點，五官清楚可見。</li><li><b>光線均勻：</b> 避免半邊臉全黑、強烈逆光或頂光造成的深陰影。</li><li><b>解析度夠高：</b> 用原始檔，避免截圖或多次轉傳壓縮過的照片。</li><li><b>不要遮擋：</b> 不戴墨鏡、口罩，頭髮不要遮住眼睛。</li><li><b>單人照最穩：</b> 多人照片 AI 容易混淆臉部特徵；要處理多人照，在提示詞中說明「照片中有 X 個人，每個人的臉都要保留」。</li><li><b>可以多上傳幾張：</b> 同一個人上傳 2–3 張不同角度的照片，並加一句「這幾張都是我本人，請綜合參考我的五官特徵」，還原度會明顯提升。</li></ol></section>
 
-<section class="sec fade" id="s3"><span class="sec-tag">3</span><h2><span class="nw">提示詞的結構：</span><span class="nw">為什麼這樣寫</span></h2><p>網路上常見的修圖提示詞，多半是一整段描述。AI 讀完之後，常常漏掉幾個條件。</p><p>這份文件的提示詞全部改成<b>分欄結構</b>，每一欄負責一件事：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>欄位</th><th>負責什麼</th><th>沒寫會怎樣</th></tr></thead><tbody><tr><td data-label="欄位：">【身分鎖定】</td><td data-label="負責什麼：">保留你的五官與臉型</td><td data-label="沒寫會怎樣：">臉被美化、變成另一個人</td></tr><tr><td data-label="欄位：">【場景】</td><td data-label="負責什麼：">地點、姿勢、視線</td><td data-label="沒寫會怎樣：">AI 自己亂選背景</td></tr><tr><td data-label="欄位：">【光線】</td><td data-label="負責什麼：">光源方向、色溫、氣氛</td><td data-label="沒寫會怎樣：">光線平淡，或人和背景光線不一致</td></tr><tr><td data-label="欄位：">【鏡頭】</td><td data-label="負責什麼：">焦段、光圈、景深</td><td data-label="沒寫會怎樣：">看起來像手機照，沒有專業感</td></tr><tr><td data-label="欄位：">【構圖】</td><td data-label="負責什麼：">人物位置、取景範圍</td><td data-label="沒寫會怎樣：">人物被裁切、比例奇怪</td></tr><tr><td data-label="欄位：">【質感】</td><td data-label="負責什麼：">膚質、顆粒、色彩</td><td data-label="沒寫會怎樣：">塑膠皮膚、過度修圖</td></tr><tr><td data-label="欄位：">【避免】</td><td data-label="負責什麼：">列出常見翻車</td><td data-label="沒寫會怎樣：">AI 重複犯同樣的錯</td></tr></tbody></table></div><p><b>三個關鍵觀念：</b></p><ul class="bul"><li><b>身分鎖定寫越具體越好。</b> 寫「保留我的臉」太模糊。寫出「臉型、眼睛、鼻子、嘴巴、五官比例、膚色、髮型」，AI 才知道每一項都不能動。</li><li><b>用攝影術語取代形容詞。</b> 「很美的背景虛化」不如「85mm、f/1.8、淺景深」精準。AI 看得懂攝影參數，會照著模擬。</li><li><b>【避免】欄位很有用。</b> 把你不想要的結果直接列出來，出錯率會明顯下降。</li></ul></section>
+<section class="sec" id="s3"><span class="sec-tag">3</span><h2><span class="nw">提示詞的結構：</span><span class="nw">為什麼這樣寫</span></h2><p>網路上常見的修圖提示詞，多半是一整段描述。AI 讀完之後，常常漏掉幾個條件。</p><p>這份文件的提示詞全部改成<b>分欄結構</b>，每一欄負責一件事：</p><div class="tblwrap"><table class="tbl gen"><thead><tr><th>欄位</th><th>負責什麼</th><th>沒寫會怎樣</th></tr></thead><tbody><tr><td data-label="欄位：">【身分鎖定】</td><td data-label="負責什麼：">保留你的五官與臉型</td><td data-label="沒寫會怎樣：">臉被美化、變成另一個人</td></tr><tr><td data-label="欄位：">【場景】</td><td data-label="負責什麼：">地點、姿勢、視線</td><td data-label="沒寫會怎樣：">AI 自己亂選背景</td></tr><tr><td data-label="欄位：">【光線】</td><td data-label="負責什麼：">光源方向、色溫、氣氛</td><td data-label="沒寫會怎樣：">光線平淡，或人和背景光線不一致</td></tr><tr><td data-label="欄位：">【鏡頭】</td><td data-label="負責什麼：">焦段、光圈、景深</td><td data-label="沒寫會怎樣：">看起來像手機照，沒有專業感</td></tr><tr><td data-label="欄位：">【構圖】</td><td data-label="負責什麼：">人物位置、取景範圍</td><td data-label="沒寫會怎樣：">人物被裁切、比例奇怪</td></tr><tr><td data-label="欄位：">【質感】</td><td data-label="負責什麼：">膚質、顆粒、色彩</td><td data-label="沒寫會怎樣：">塑膠皮膚、過度修圖</td></tr><tr><td data-label="欄位：">【避免】</td><td data-label="負責什麼：">列出常見翻車</td><td data-label="沒寫會怎樣：">AI 重複犯同樣的錯</td></tr></tbody></table></div><p><b>三個關鍵觀念：</b></p><ul class="bul"><li><b>身分鎖定寫越具體越好。</b> 寫「保留我的臉」太模糊。寫出「臉型、眼睛、鼻子、嘴巴、五官比例、膚色、髮型」，AI 才知道每一項都不能動。</li><li><b>用攝影術語取代形容詞。</b> 「很美的背景虛化」不如「85mm、f/1.8、淺景深」精準。AI 看得懂攝影參數，會照著模擬。</li><li><b>【避免】欄位很有用。</b> 把你不想要的結果直接列出來，出錯率會明顯下降。</li></ul></section>
 
-<section class="sec fade" id="s4"><span class="sec-tag">4</span><h2>攝影參數速查表</h2><p>想自己調整提示詞時，直接從這裡挑詞替換。</p><h3 class="sub-h">焦段（鏡頭）</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>焦段</th><th>畫面效果</th><th>適合用在</th></tr></thead><tbody><tr><td data-label="焦段：">24mm</td><td data-label="畫面效果：">廣角，環境多，有空間感</td><td data-label="適合用在：">風景、大場景旅遊照</td></tr><tr><td data-label="焦段：">35mm</td><td data-label="畫面效果：">人文感，人和環境比例平衡</td><td data-label="適合用在：">街拍、旅遊抓拍</td></tr><tr><td data-label="焦段：">50mm</td><td data-label="畫面效果：">接近人眼視角，自然</td><td data-label="適合用在：">生活照、IG 質感照、電影感</td></tr><tr><td data-label="焦段：">85mm</td><td data-label="畫面效果：">人像經典焦段，臉型好看，背景虛化強</td><td data-label="適合用在：">人像、大頭照</td></tr><tr><td data-label="焦段：">105–135mm</td><td data-label="畫面效果：">壓縮背景，畫面乾淨高級</td><td data-label="適合用在：">時尚照、雜誌風</td></tr></tbody></table></div><h3 class="sub-h">光圈（景深）</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>光圈</th><th>效果</th><th>適合用在</th></tr></thead><tbody><tr><td data-label="光圈：">f/1.4–f/1.8</td><td data-label="效果：">背景強烈虛化，焦點集中在人</td><td data-label="適合用在：">唯美人像</td></tr><tr><td data-label="光圈：">f/2–f/2.8</td><td data-label="效果：">虛化明顯，保留部分環境</td><td data-label="適合用在：">電影感、生活照</td></tr><tr><td data-label="光圈：">f/4–f/5.6</td><td data-label="效果：">人物與背景都清楚</td><td data-label="適合用在：">旅遊照、需要看見地標</td></tr><tr><td data-label="光圈：">f/8 以上</td><td data-label="效果：">全畫面清晰</td><td data-label="適合用在：">團體照、建築</td></tr></tbody></table></div><h3 class="sub-h">光線詞彙</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>詞彙</th><th>效果</th></tr></thead><tbody><tr><td data-label="詞彙：">黃金時刻（golden hour）</td><td data-label="效果：">日出後、日落前的暖金色低角度光，最唯美</td></tr><tr><td data-label="詞彙：">藍調時刻（blue hour）</td><td data-label="效果：">日落後的藍色天光，安靜、有氛圍</td></tr><tr><td data-label="詞彙：">陰天散射光</td><td data-label="效果：">柔和無硬影，皮膚最乾淨</td></tr><tr><td data-label="詞彙：">窗光</td><td data-label="效果：">單側柔光，生活感強</td></tr><tr><td data-label="詞彙：">側逆光＋輪廓光</td><td data-label="效果：">髮絲與肩膀邊緣發光，立體感強</td></tr><tr><td data-label="詞彙：">棚拍三點打光</td><td data-label="效果：">主光＋補光＋背景光，專業頭像標準配置</td></tr><tr><td data-label="詞彙：">單一主光源側光</td><td data-label="效果：">明暗對比強，電影感</td></tr></tbody></table></div><h3 class="sub-h">調色詞彙</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>詞彙</th><th>效果</th></tr></thead><tbody><tr><td data-label="詞彙：">青橙色調（teal and orange）</td><td data-label="效果：">好萊塢電影感</td></tr><tr><td data-label="詞彙：">低飽和暖中性色調</td><td data-label="效果：">IG 高級感、日系生活感</td></tr><tr><td data-label="詞彙：">輕微底片顆粒</td><td data-label="效果：">降低 AI 感，像底片拍攝</td></tr><tr><td data-label="詞彙：">自然色彩</td><td data-label="效果：">最保險，適合頭像與修復</td></tr></tbody></table></div></section>
+<section class="sec" id="s4"><span class="sec-tag">4</span><h2>攝影參數速查表</h2><p>想自己調整提示詞時，直接從這裡挑詞替換。</p><h3 class="sub-h">焦段（鏡頭）</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>焦段</th><th>畫面效果</th><th>適合用在</th></tr></thead><tbody><tr><td data-label="焦段：">24mm</td><td data-label="畫面效果：">廣角，環境多，有空間感</td><td data-label="適合用在：">風景、大場景旅遊照</td></tr><tr><td data-label="焦段：">35mm</td><td data-label="畫面效果：">人文感，人和環境比例平衡</td><td data-label="適合用在：">街拍、旅遊抓拍</td></tr><tr><td data-label="焦段：">50mm</td><td data-label="畫面效果：">接近人眼視角，自然</td><td data-label="適合用在：">生活照、IG 質感照、電影感</td></tr><tr><td data-label="焦段：">85mm</td><td data-label="畫面效果：">人像經典焦段，臉型好看，背景虛化強</td><td data-label="適合用在：">人像、大頭照</td></tr><tr><td data-label="焦段：">105–135mm</td><td data-label="畫面效果：">壓縮背景，畫面乾淨高級</td><td data-label="適合用在：">時尚照、雜誌風</td></tr></tbody></table></div><h3 class="sub-h">光圈（景深）</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>光圈</th><th>效果</th><th>適合用在</th></tr></thead><tbody><tr><td data-label="光圈：">f/1.4–f/1.8</td><td data-label="效果：">背景強烈虛化，焦點集中在人</td><td data-label="適合用在：">唯美人像</td></tr><tr><td data-label="光圈：">f/2–f/2.8</td><td data-label="效果：">虛化明顯，保留部分環境</td><td data-label="適合用在：">電影感、生活照</td></tr><tr><td data-label="光圈：">f/4–f/5.6</td><td data-label="效果：">人物與背景都清楚</td><td data-label="適合用在：">旅遊照、需要看見地標</td></tr><tr><td data-label="光圈：">f/8 以上</td><td data-label="效果：">全畫面清晰</td><td data-label="適合用在：">團體照、建築</td></tr></tbody></table></div><h3 class="sub-h">光線詞彙</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>詞彙</th><th>效果</th></tr></thead><tbody><tr><td data-label="詞彙：">黃金時刻（golden hour）</td><td data-label="效果：">日出後、日落前的暖金色低角度光，最唯美</td></tr><tr><td data-label="詞彙：">藍調時刻（blue hour）</td><td data-label="效果：">日落後的藍色天光，安靜、有氛圍</td></tr><tr><td data-label="詞彙：">陰天散射光</td><td data-label="效果：">柔和無硬影，皮膚最乾淨</td></tr><tr><td data-label="詞彙：">窗光</td><td data-label="效果：">單側柔光，生活感強</td></tr><tr><td data-label="詞彙：">側逆光＋輪廓光</td><td data-label="效果：">髮絲與肩膀邊緣發光，立體感強</td></tr><tr><td data-label="詞彙：">棚拍三點打光</td><td data-label="效果：">主光＋補光＋背景光，專業頭像標準配置</td></tr><tr><td data-label="詞彙：">單一主光源側光</td><td data-label="效果：">明暗對比強，電影感</td></tr></tbody></table></div><h3 class="sub-h">調色詞彙</h3><div class="tblwrap"><table class="tbl gen"><thead><tr><th>詞彙</th><th>效果</th></tr></thead><tbody><tr><td data-label="詞彙：">青橙色調（teal and orange）</td><td data-label="效果：">好萊塢電影感</td></tr><tr><td data-label="詞彙：">低飽和暖中性色調</td><td data-label="效果：">IG 高級感、日系生活感</td></tr><tr><td data-label="詞彙：">輕微底片顆粒</td><td data-label="效果：">降低 AI 感，像底片拍攝</td></tr><tr><td data-label="詞彙：">自然色彩</td><td data-label="效果：">最保險，適合頭像與修復</td></tr></tbody></table></div></section>
 
-<section class="sec fade" id="s5"><span class="sec-tag">5</span><h2>6 大修圖提示詞（完整版）</h2><p>每個提示詞都附上：適合情境、可直接複製的提示詞、變數填寫範例、進階技巧。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">① 專業單眼人像</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>適合：</b> 個人形象照、社群大頭貼、自我介紹用照片</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請將我上傳的照片，重製成一張專業單眼相機拍攝的人像照。
+<section class="sec" id="s5"><span class="sec-tag">5</span><h2>6 大修圖提示詞（完整版）</h2><p>每個提示詞都附上：適合情境、可直接複製的提示詞、變數填寫範例、進階技巧。</p><div class="acc"><details class="ch" open><summary><span class="ch-n">1</span><span class="ch-t">① 專業單眼人像</span><span class="ch-mk"></span></summary><div class="ch-body"><p><b>適合：</b> 個人形象照、社群大頭貼、自我介紹用照片</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>請將我上傳的照片，重製成一張專業單眼相機拍攝的人像照。
 【身分鎖定】完整保留我的臉型、眼睛、鼻子、嘴巴、五官比例、膚色、髮型與髮際線。不美化、不瘦臉、不改變年齡。
 【場景】將我放在［地點］，姿勢自然放鬆，視線［看鏡頭／看向遠方］。
 【光線】［柔和陰天散射光／黃金時刻暖色側逆光］，臉部明暗自然過渡，髮絲邊緣帶輕微輪廓光。
@@ -377,64 +375,21 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 【避免】臉部過度平滑、五官被重繪走樣、出現現代化物件或服裝。
 輸出比例：與原照片相同。</pre></div><p><b>變數填寫範例：</b></p><ul class="bul"><li>想保留原本的年代感：選「保留黑白並提升層次」</li><li>想看見當年的顏色：選「依照片年代自然上色」，可以補一句「這是 1970 年代台灣拍的照片」，上色會更貼近時代</li></ul><p><b>進階技巧：</b></p><ul class="bul"><li>實體老照片用手機翻拍時，關掉閃光燈，在光線均勻的地方拍，並且讓手機和照片保持平行，避免反光和變形。</li><li>修復長輩照片時，先做「保留黑白」版本確認臉部沒走樣，再做上色版本。</li><li>臉部很小或很模糊的團體照，AI 補出來的五官可能和本人有落差，請找家人一起確認。</li></ul></div></details></div></section>
 
-<section class="sec fade" id="s6"><span class="sec-tag">6</span><h2><span class="nw">修正指令庫：</span><span class="nw">出圖不滿意怎麼救</span></h2><p>第一次出圖不完美很正常。<b>不要重新開對話</b>，直接在同一個對話裡貼上對應的修正指令。</p><div class="tipline">💡 一次只修一個問題。同時修五個地方，AI 容易顧此失彼。</div><div class="tblwrap"><table class="tbl gen"><thead><tr><th>問題</th><th>直接複製這段</th></tr></thead><tbody><tr><td data-label="問題：">臉不像本人</td><td data-label="直接複製這段：">五官和我的原照片不一致。請以我上傳的原照片為準，重新對齊眼睛形狀、鼻樑、嘴型與臉型比例，其他設定維持不變。</td></tr><tr><td data-label="問題：">皮膚太假、太光滑</td><td data-label="直接複製這段：">皮膚太光滑了。請恢復真實皮膚紋理、毛孔與細微瑕疵，降低磨皮程度，其他不變。</td></tr><tr><td data-label="問題：">整體太像 AI 圖</td><td data-label="直接複製這段：">畫面太乾淨完美。請加入輕微底片顆粒、自然的鏡頭暗角，以及一些不完美的髮絲細節，讓畫面更像真實拍攝，其他不變。</td></tr><tr><td data-label="問題：">人物光線和背景不搭</td><td data-label="直接複製這段：">人物身上的光線方向和背景不一致。背景主光來自［左後方］，請調整人物的受光面、陰影與輪廓光，讓兩者一致。</td></tr><tr><td data-label="問題：">手指怪怪的</td><td data-label="直接複製這段：">修正雙手，每隻手五根手指，關節與比例自然，其他不變。</td></tr><tr><td data-label="問題：">表情不自然</td><td data-label="直接複製這段：">表情改成自然淺笑，嘴角微微上揚，眼神放鬆，五官結構不變。</td></tr><tr><td data-label="問題：">背景太搶戲</td><td data-label="直接複製這段：">背景再虛化一點，模擬 f/1.4 光圈，讓人物更突出，其他不變。</td></tr><tr><td data-label="問題：">顏色太濃</td><td data-label="直接複製這段：">整體飽和度降低 20%，色調改成更自然柔和的版本，其他不變。</td></tr><tr><td data-label="問題：">需要其他比例</td><td data-label="直接複製這段：">同一張照片，重新輸出 9:16 直式版本，人物與內容不變，構圖依新比例調整。</td></tr><tr><td data-label="問題：">想換衣服</td><td data-label="直接複製這段：">只把服裝換成［新服裝］，臉部、髮型、姿勢、背景與光線全部不變。</td></tr></tbody></table></div><p><b>連續修改都救不回來時：</b> 開一個新對話，重新上傳原照片，並在提示詞最前面加上你前一次發現的問題，例如「特別注意：鼻樑形狀要和原照一致」。</p></section>
+<section class="sec" id="s6"><span class="sec-tag">6</span><h2><span class="nw">修正指令庫：</span><span class="nw">出圖不滿意怎麼救</span></h2><p>第一次出圖不完美很正常。<b>不要重新開對話</b>，直接在同一個對話裡貼上對應的修正指令。</p><div class="tipline">💡 一次只修一個問題。同時修五個地方，AI 容易顧此失彼。</div><div class="tblwrap"><table class="tbl gen"><thead><tr><th>問題</th><th>直接複製這段</th></tr></thead><tbody><tr><td data-label="問題：">臉不像本人</td><td data-label="直接複製這段：">五官和我的原照片不一致。請以我上傳的原照片為準，重新對齊眼睛形狀、鼻樑、嘴型與臉型比例，其他設定維持不變。</td></tr><tr><td data-label="問題：">皮膚太假、太光滑</td><td data-label="直接複製這段：">皮膚太光滑了。請恢復真實皮膚紋理、毛孔與細微瑕疵，降低磨皮程度，其他不變。</td></tr><tr><td data-label="問題：">整體太像 AI 圖</td><td data-label="直接複製這段：">畫面太乾淨完美。請加入輕微底片顆粒、自然的鏡頭暗角，以及一些不完美的髮絲細節，讓畫面更像真實拍攝，其他不變。</td></tr><tr><td data-label="問題：">人物光線和背景不搭</td><td data-label="直接複製這段：">人物身上的光線方向和背景不一致。背景主光來自［左後方］，請調整人物的受光面、陰影與輪廓光，讓兩者一致。</td></tr><tr><td data-label="問題：">手指怪怪的</td><td data-label="直接複製這段：">修正雙手，每隻手五根手指，關節與比例自然，其他不變。</td></tr><tr><td data-label="問題：">表情不自然</td><td data-label="直接複製這段：">表情改成自然淺笑，嘴角微微上揚，眼神放鬆，五官結構不變。</td></tr><tr><td data-label="問題：">背景太搶戲</td><td data-label="直接複製這段：">背景再虛化一點，模擬 f/1.4 光圈，讓人物更突出，其他不變。</td></tr><tr><td data-label="問題：">顏色太濃</td><td data-label="直接複製這段：">整體飽和度降低 20%，色調改成更自然柔和的版本，其他不變。</td></tr><tr><td data-label="問題：">需要其他比例</td><td data-label="直接複製這段：">同一張照片，重新輸出 9:16 直式版本，人物與內容不變，構圖依新比例調整。</td></tr><tr><td data-label="問題：">想換衣服</td><td data-label="直接複製這段：">只把服裝換成［新服裝］，臉部、髮型、姿勢、背景與光線全部不變。</td></tr></tbody></table></div><p><b>連續修改都救不回來時：</b> 開一個新對話，重新上傳原照片，並在提示詞最前面加上你前一次發現的問題，例如「特別注意：鼻樑形狀要和原照一致」。</p></section>
 
-<section class="sec fade" id="s7"><span class="sec-tag">7</span><h2>延伸玩法</h2><p><b>① 一次做出一整組 IG 版面</b><br>用同一張照片，依序跑「專業單眼人像」「IG 高級質感寫真」「電影感寫真」，並在每次提示詞最後加上「調色與前一張保持一致」，就能得到一組色調統一的個人形象照。</p><p><b>② 同一套穿搭，換 3 個地點</b><br>先用「更換拍攝地點」跑出第一張，接著只替換［新地點］連續生成，就能做出同一套衣服在不同城市的系列照。</p><p><b>③ 做成內容素材</b><br>修復老照片的前後對比，很適合做成短影音或輪播貼文。家人看到修復成果的反應，本身就是好故事。</p><p><b>④ 自己組合新的提示詞</b><br>學會分欄結構之後，可以自由替換任何一欄。例如把「電影感寫真」的【光線】換成「黃金時刻」，就變成溫暖版的電影感。第 4 章的速查表就是你的零件庫。</p></section>
+<section class="sec" id="s7"><span class="sec-tag">7</span><h2>延伸玩法</h2><p><b>① 一次做出一整組 IG 版面</b><br>用同一張照片，依序跑「專業單眼人像」「IG 高級質感寫真」「電影感寫真」，並在每次提示詞最後加上「調色與前一張保持一致」，就能得到一組色調統一的個人形象照。</p><p><b>② 同一套穿搭，換 3 個地點</b><br>先用「更換拍攝地點」跑出第一張，接著只替換［新地點］連續生成，就能做出同一套衣服在不同城市的系列照。</p><p><b>③ 做成內容素材</b><br>修復老照片的前後對比，很適合做成短影音或輪播貼文。家人看到修復成果的反應，本身就是好故事。</p><p><b>④ 自己組合新的提示詞</b><br>學會分欄結構之後，可以自由替換任何一欄。例如把「電影感寫真」的【光線】換成「黃金時刻」，就變成溫暖版的電影感。第 4 章的速查表就是你的零件庫。</p></section>
 
-<section class="sec fade" id="s8"><span class="sec-tag">8</span><h2>使用注意事項</h2><ul class="bul"><li><b>只處理你自己，或已取得本人同意的照片。</b> 拿別人的照片生成、特別是公開發布，可能侵犯肖像權。</li><li><b>AI 修圖照片請勿用於證件。</b> 身分證、護照、簽證等證件照規定不得修改，請使用實際拍攝的照片。</li><li><b>求職與商業用途要誠實。</b> LinkedIn 或官網頭像使用 AI 修圖很普遍，但成品應該看得出是你本人，避免過度美化造成落差。</li><li><b>商業使用前請確認平台條款。</b> 各 AI 工具對生成圖片的商業使用規範可能不同，以官方最新條款為準。</li><li><b>注意個人隱私。</b> 上傳照片前，確認照片中沒有不想被處理的資訊，例如門牌、證件、其他人的臉。</li></ul></section>
+<section class="sec" id="s8"><span class="sec-tag">8</span><h2>使用注意事項</h2><ul class="bul"><li><b>只處理你自己，或已取得本人同意的照片。</b> 拿別人的照片生成、特別是公開發布，可能侵犯肖像權。</li><li><b>AI 修圖照片請勿用於證件。</b> 身分證、護照、簽證等證件照規定不得修改，請使用實際拍攝的照片。</li><li><b>求職與商業用途要誠實。</b> LinkedIn 或官網頭像使用 AI 修圖很普遍，但成品應該看得出是你本人，避免過度美化造成落差。</li><li><b>商業使用前請確認平台條款。</b> 各 AI 工具對生成圖片的商業使用規範可能不同，以官方最新條款為準。</li><li><b>注意個人隱私。</b> 上傳照片前，確認照片中沒有不想被處理的資訊，例如門牌、證件、其他人的臉。</li></ul></section>
 
-  <!-- ═════ ③ 研究所介紹（全站固定，不跟著乾貨改） ═════ -->
+  <!-- ═════ ③ LINE 社群（2026-12-08 起全站：研究所介紹改導 LINE 社群） ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">ABOUT · 奇點研究所 × D11</div>
-    <h2>我們是一間自媒體公司<br><span class="g">正在把工作流程搬到 AI 上</span></h2>
-
-    <p class="lead">搬好一個，就放進奇點研究所，<br class="m-br">給想做自媒體、但沒時間的人直接用。</p>
-    <div class="founder">
-      <p>企劃、寫稿、做圖、剪片，以前每一步都要有人。<br>公司的產能全排給客戶，我自己的帳號卻一直沒時間經營。</p>
-      <p>後來我們把這些判斷一件一件拆開，<br class="m-br">交給 AI。一篇輪播貼文，從4小時做到20分鐘。</p>
-    </div>
-
-    <div class="big">
-      <div class="b"><div class="bn">60天</div><div class="bl">粉絲從3,000<br>到5萬</div></div>
-      <div class="b"><div class="bn">20分鐘</div><div class="bl">一篇輪播<br>原本要4小時</div></div>
-      <div class="b"><div class="bn">164萬</div><div class="bl">一篇圖文<br>的觀看人數</div></div>
-    </div>
-
-    <!-- 【預留】實戰證明：有了學員成果、外部授課紀錄再打開。放在自己的數字後面、「研究所裡有什麼」前面
-    <h3>不只我做得到</h3>
-    <div class="proof">…學員案例／授課照片…</div>
-    -->
-
-    <h3>研究所裡有什麼</h3>
-    <div class="tools">
-      <div class="tool main"><div class="tn">輪播生成器<em>主打</em></div><div class="td">丟一個題目進去，出來是可以直接發的貼文。附教學影片，跟著做一次就會。</div></div>
-      <div class="tool"><div class="tn">人設定位</div><div class="td">40分鐘，AI 一題一題問你，產出一份它認得你的人設檔。</div></div>
-      <div class="tool"><div class="tn">AI 剪輯台</div><div class="td">原始影片丟進去，自動剪空白、上字幕。Mac、Windows 都能裝。</div></div>
-      <div class="tool main"><div class="tn">每週晚上教學直播</div><div class="td">我開直播帶你跑一次工具，有重播。</div></div>
-    </div>
-
-    <h3>你可能卡在這幾件事</h3>
-    <div class="qa">
-      <div class="q">我不會剪輯。</div>
-      <div class="a">輪播、圖文、Threads，一張圖一段字就能發。</div>
-      <div class="q">我怕鏡頭。</div>
-      <div class="a">把我帳號拉起來的那些貼文，沒有一篇需要我出鏡。</div>
-      <div class="q">我有本業，沒時間。</div>
-      <div class="a">一篇20分鐘，通勤、午休就塞得進去。</div>
-      <div class="q">我試過，沒做起來。</div>
-      <div class="a">上一輪拼誰敢站到鏡頭前，這一輪拼誰先把流程換掉。</div>
-    </div>
-
-    <h3>適合這樣的人</h3>
-    <div class="fit">
-      <div class="f">已經在做自媒體，想用 AI 省時間</div>
-      <div class="f">以前做過，因為太花時間停下來，想重新開始</div>
-      <div class="f">完全沒經驗，現在想開始</div>
-    </div>
-
+    <div class="kk">LINE 社群 · 傑森所長</div>
+    <h2>我們有一個 LINE 社群<br><span class="g">專門聊 AI 做自媒體</span></h2>
+    <p class="lead">新的指令、新的工具，我們自己試過的做法，<br class="m-br">會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會在群裡開教學和分享會，<br class="m-br">時間都會在群裡公告。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://www.skool.com/d11-lab/about" target="_blank" rel="noopener">加入 奇點研究所 × D11 →</a>
-      <div class="btn-note">月費方案，詳細內容以 Skool 頁面為準</div>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
 
