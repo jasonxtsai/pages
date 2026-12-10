@@ -287,6 +287,7 @@ button.fc-pill{border:none;font-family:var(--sans);cursor:pointer;}
 .judge ol.steps{margin:6px 0 2px;color:var(--text);}
 .test{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px;}
 .test img{width:46%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);flex-shrink:0;}
+.test+.test{margin-top:12px;}
 .test-t p{font-size:14.5px;line-height:1.8;margin:0 0 10px;}
 @media(max-width:600px){
   .hero-mascot{width:88px;}
@@ -406,14 +407,26 @@ button.fc-pill{border:none;font-family:var(--sans);cursor:pointer;}
 <div class="test">
 <img src="assets/muse/test-google-photos.jpg" alt="傑森問 Muse 能不能連 Google 相簿的對話截圖" width="588" height="880" loading="lazy">
 <div class="test-t">
-<p>我問我們家實習生小寶：「你能連谷歌相簿嗎？」</p>
+<p>我問我們家實習生小蜜：「你能連谷歌相簿嗎？」</p>
 <p>它說目前還沒有內建的 Google 相簿連接器，接著給了 3 個替代做法：</p>
 <ol class="steps">
 <li>直接把照片上傳給它</li>
 <li>連接 Google Drive</li>
 <li>幫你建一個自訂連接</li>
 </ol>
-<p>想用的服務還沒接上時，直接問它，它會告訴你能怎麼繞過去。</p>
+</div></div>
+<div class="test">
+<img src="assets/muse/test-google-photos-2.jpg" alt="小蜜自己更正說法的對話截圖" width="588" height="955" loading="lazy">
+<div class="test-t">
+<p>我沒再問，它過一陣子自己傳來更正：第 3 個「建自訂連接」其實走不通。Google 在 2025 年 3 月 31 日拿掉了 photoslibrary.readonly 這類權限，現在 Library API 只能列出那個 App 自己上傳的內容，搜不到你原本整個相簿。</p>
+<p>它改給的做法：</p>
+<ol class="steps">
+<li>直接把照片上傳給它</li>
+<li>連接 Google Drive</li>
+<li>用 Google Photos Picker 挑特定幾張</li>
+<li>要整理整個相簿，先用 Google Takeout 匯出</li>
+</ol>
+<p><b class="g">第一個答案不要全信，它自己會回頭查。</b></p>
 </div></div>
 </section>
 
