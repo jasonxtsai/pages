@@ -352,6 +352,28 @@ ol.notice>li{font-size:14.5px;line-height:1.8;}
 <div class="wrap">
 
   <header class="hero fade">
+    <!-- 邀請碼：最上面（2026-12-12 Jason） -->
+    <div class="invite invite-top" id="invite">
+      <div class="iv-k">Muse 邀請碼｜點一下就複製</div>
+      <div class="iv-row">
+        <div class="iv-code">IABWSO</div>
+        <button class="iv-copy js-copycode" type="button" data-label="複製">複製</button>
+      </div>
+      <p class="iv-note">加入 Muse 後 48 小時內，到「設定」兌換邀請碼，你我各得 10 億枚 Muse 代幣。</p>
+      <div class="iv-dl">
+        <a class="dlb" href="https://apps.apple.com/tw/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">App Store<small>下載 iPhone 版</small></a>
+        <a class="dlb" href="https://play.google.com/store/apps/details?id=com.facebook.aura&amp;hl=zh_TW" target="_blank" rel="noopener">Google Play<small>下載 Android 版</small></a>
+        <a class="dlb web" href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai<small>開網頁版</small></a>
+      </div>
+      <div class="iv-st">兌換步驟</div>
+      <ol class="steps">
+        <li>下載 Muse App（或開 muse.ai）並登入<!-- 之後放步驟截圖 1 --></li>
+        <li>進入「設定」<!-- 之後放步驟截圖 2 --></li>
+        <li>在設定裡找到「兌換邀請碼」<!-- 之後放步驟截圖 3 --></li>
+        <li>輸入 <b>IABWSO</b> → 確認（加入後 48 小時內）<!-- 之後放步驟截圖 4 --></li>
+      </ol>
+    </div>
+
     <img class="hero-mascot" src="assets/muse/mascot.png" alt="Muse 的吉祥物（圖：Meta 官方）" width="237" height="222">
     <h1><span class="nw">Meta Muse</span><br><span class="g"><span class="nw">今天就能交給它的</span> <span class="nw">100 件事</span></span></h1>
     <div class="h-sub"><span class="nw">完整清單，分成 7 類，</span><span class="nw">每一條都能單獨複製</span></div>
@@ -617,5 +639,13 @@ setTimeout(function(){ document.querySelectorAll('.fade').forEach(function(el){ 
 2026-12-12 「Meta Muse 今天就能交給它的 100 件事」輪播的完整清單頁
 條目文字來源：影片專案/百事清單-2026-12-11/成品/_src/data-muse.js
 -->
+<script>
+document.querySelectorAll('.js-copycode').forEach(function(btn){btn.addEventListener('click',function(){
+  var t='IABWSO',l=btn.getAttribute('data-label')||'複製';
+  function ok(){btn.textContent='已複製';setTimeout(function(){btn.textContent=l;},1500);}
+  function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(x);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+});});
+</script>
 </body>
 </html>
