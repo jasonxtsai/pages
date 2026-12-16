@@ -34,6 +34,9 @@
 | `salary-day-quiz.html` | 發薪日心理測驗解析（留言 A／B／C／D） | cn91135 |
 | `cash-handout-2027.html` | 普發3萬 最新進度與領取時間（留言「普發」） | vincent781022 |
 | `salary-day-quiz.html` | 發薪日心理測驗解析（留言 A／B／C／D） | vincent781022 |
+| `etf-0050-00878-0056.html` | 0050／00878／0056 三檔比較表（留言「ETF」） | vincent781022 |
+| `grace-period-calculator.html` | 寬限期月付試算＋到期前檢查表（留言「想了解」） | vincent781022 |
+| `parents-house-checklist.html` | 爸媽的房子：要問會計師的清單（留言「過戶」） | vincent781022 |
 | `childcare-subsidy-0-18.html` | 0到18歲育兒補助對照表（留言「津貼表」） | lovekaren0316 |
 | `claude-code-starter-pack.html` | 用 Claude 前先裝的 5 個 GitHub repo（留言「repo」） | jason |
 | `claude-code-hidden-uses.html` | 9 個值得為 Claude 裝的 GitHub repo（留言「repo」） | jason |
