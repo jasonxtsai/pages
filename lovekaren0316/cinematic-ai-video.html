@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>電影感AI影片，我是怎麼做的｜美麗K媽</title>
+<meta name="description" content="先做角色九宮格、先想好鏡頭和光、再寫出人物怎麼演。K媽 把影片裡的 3 步整理成一頁，提示詞可以直接複製。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="電影感AI影片，我是怎麼做的｜美麗K媽">
+<meta property="og:description" content="先做角色九宮格、先想好鏡頭和光、再寫出人物怎麼演。K媽 把影片裡的 3 步整理成一頁，提示詞可以直接複製。">
+<meta property="og:url" content="https://jasonxtsai.github.io/pages/lovekaren0316/cinematic-ai-video.html">
+<meta property="og:image" content="https://jasonxtsai.github.io/pages/lovekaren0316/og/cinematic-ai-video-b4e54a64.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── 版型：沿用 2026-08-06-chatgpt-setup／2026-10-01-7-habits 的米色＋金橘 ── */
+:root{
+  --gold:#D4902A; --gold-bright:#E8A94A; --gold-dim:rgba(212,144,42,0.30);
+  /* 金色當「字」用時太淡（米色底上對比只有2.4）：小字用 gold-tx、大標用 gold-hd（2026-10-15） */
+  --gold-tx:#9A5F14; --gold-hd:#A8691A;
+  --bg:#F4F1EA; --bg2:#FBF8F2; --card:#FFFFFF; --card2:#FAF6EE;
+  --code:#12161f; --code-tx:#e6eaf2;
+  --text:#2c2a26; --dim:#6d6a62; --faint:#a8a39a; --ink:#2a2620;
+  --line:rgba(0,0,0,0.12);
+  --ok:#4a7c3f; --ok-bg:rgba(74,124,63,0.07); --ok-line:rgba(74,124,63,0.25);
+  --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
+  --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
+  --r-md:16px; --r-lg:22px; --pill:50px;
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);line-height:1.85;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(118% 54% at 50% 0%, rgba(212,144,42,0.16) 0%, rgba(212,144,42,0.05) 34%, rgba(244,241,234,0) 62%);
+  background-attachment:fixed;}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.g1{position:absolute;width:min(60vw,680px);height:min(60vw,680px);border-radius:50%;background:radial-gradient(circle, rgba(212,144,42,0.13), rgba(212,144,42,0));top:-18%;right:-14%;filter:blur(20px);}
+.g2{position:absolute;width:min(50vw,560px);height:min(50vw,560px);border-radius:50%;background:radial-gradient(circle, rgba(212,178,120,0.12), rgba(212,178,120,0));bottom:-14%;left:-12%;filter:blur(22px);}
+.wrap{max-width:720px;margin:0 auto;position:relative;}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+a{color:var(--gold-tx);text-decoration:none;}
+.g{color:var(--gold-tx);}
+
+/* ═════ ① 懸浮按鈕：電腦版掛右側、手機版浮在底部；滑到研究所介紹時自動收起 ═════ */
+.float-cta{position:fixed;z-index:40;transition:opacity .3s ease,transform .3s ease;}
+.float-cta.hide{opacity:0;pointer-events:none;}
+.fc-card{display:none;}
+.fc-pill{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(212,144,42,0.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#1a1406;font-weight:900;font-size:15px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 10px 28px rgba(120,80,20,0.32);white-space:nowrap;}
+.fc-pill .ar{transition:transform .2s;}
+.fc-pill:hover .ar{transform:translateX(3px);}
+/* 手機／平板：底部置中 */
+@media(max-width:1119px){
+  .float-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);}
+  .float-cta.hide{transform:translate(-50%,20px);}
+  body{padding-bottom:84px;}
+}
+/* 電腦：右側卡片 */
+@media(min-width:1120px){
+  .float-cta{top:120px;right:max(24px,calc((100vw - 720px)/2 - 272px));width:240px;}
+  .float-cta.hide{transform:translateX(16px);}
+  .fc-pill{display:none;}
+  .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
+  .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
+  .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
+  .fc-card a:hover{transform:translateY(-2px);}
+}
+
+/* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
+.hero{position:relative;z-index:1;padding:60px 30px 36px;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
+.hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
+/* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
+.nw{display:inline-block;}
+.hero-sub,.sec>p,.ch-body p,.tipline{text-wrap:pretty;}
+.hero .h-sub{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-tx);margin-bottom:14px;}
+.hero-sub{font-size:15px;color:var(--dim);line-height:1.85;margin-bottom:24px;}
+/* 這頁有什麼：數字跟單位寫在一起，點了直接跳到那一段 */
+.toc{margin-bottom:24px;}
+.toc .tt{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0.05em;margin-bottom:8px;}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+.toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
+.toc a:hover{border-color:var(--gold);}
+.toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
+/* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
+.mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
+.mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
+
+.mid-intro .who{display:flex;align-items:center;gap:14px;}
+.mid-intro .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.mid-intro .nm{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);}
+.mid-intro .tt2{font-size:12px;color:var(--dim);line-height:1.4;}
+.mid-intro .proof{display:flex;align-items:flex-end;gap:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:11px;}
+.mid-intro .num{flex-shrink:0;line-height:1.2;}
+.mid-intro .num .d{font-size:11px;color:var(--dim);}
+.mid-intro .num .v{font-family:"Inter";font-weight:800;font-size:18px;color:var(--gold-hd);white-space:nowrap;}
+.mid-intro .txt{font-size:14.5px;line-height:1.6;color:var(--text);padding-left:14px;border-left:1px solid var(--line);}
+.mid-intro .txt b{color:var(--ink);}
+.m-br{display:none;}
+
+/* ═════ ② 乾貨區 ═════ */
+.sec{position:relative;z-index:1;padding:38px 30px;border-top:1px solid var(--line);}
+.sec-tag{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:14px;color:var(--ink);}
+.sec>p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:14px;}
+.tipline{font-size:13.5px;color:var(--dim);line-height:1.75;border-left:2px solid var(--gold-dim);padding-left:14px;margin:13px 0 2px;}
+.tipline b{color:var(--gold-tx);}
+
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{background:rgba(212,144,42,0.12);color:var(--gold-tx);font-weight:700;text-align:left;padding:10px 13px;border-bottom:2px solid var(--gold-dim);white-space:nowrap;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;}
+.tbl td:first-child{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.tbl td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+.tbl tr:last-child td{border-bottom:none;}
+
+.acc{display:flex;flex-direction:column;gap:10px;}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
+details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
+details.ch summary::-webkit-details-marker{display:none;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
+.ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
+.ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
+.ch-mk::before,.ch-mk::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s ease,opacity .25s;}
+.ch-mk::before{top:10px;left:4px;width:14px;height:2px;}
+.ch-mk::after{top:4px;left:10px;width:2px;height:14px;}
+details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
+.ch-body{padding:6px 18px 18px;border-top:1px solid var(--line);}
+.ch-body p{font-size:14px;line-height:1.82;margin:10px 0;}
+.pos{background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin:10px 0 2px;font-size:13.6px;line-height:1.72;}
+.pos b{color:var(--gold-tx);}
+.judge{border-radius:12px;padding:11px 14px;margin:7px 0;font-size:13.6px;line-height:1.72;}
+.judge.no{background:var(--no-bg);border:1px solid var(--no-line);color:#7a3320;}
+.judge.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.judge .jl{font-weight:700;font-size:12.5px;letter-spacing:0.05em;display:block;margin-bottom:2px;}
+.judge.no .jl{color:var(--no);}
+.judge.ok .jl{color:var(--ok);}
+
+.cp{background:var(--code);border:2px solid var(--gold);border-radius:var(--r-md);padding:16px;margin:12px 0 2px;position:relative;box-shadow:0 10px 34px rgba(120,90,30,0.16);}
+.cp .pl{min-height:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.08em;color:var(--gold-bright);margin-bottom:11px;max-width:calc(100% - 96px);}
+.cp pre{font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--code-tx);white-space:pre-wrap;word-break:break-word;}
+.cp .ph{color:var(--gold-bright);}
+.copy-btn{position:absolute;top:8px;right:8px;min-height:44px;background:var(--gold);border:1px solid var(--gold);color:#1a1406;font-family:var(--sans);font-size:13.5px;font-weight:700;padding:0 18px;border-radius:50px;cursor:pointer;}
+
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dashed var(--line);}
+.ck:last-of-type{border-bottom:none;}
+.ck input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:19px;height:19px;margin-top:4px;border:2px solid var(--gold-dim);border-radius:5px;background:var(--bg2);cursor:pointer;position:relative;transition:all .18s;}
+.ck input:checked{background:var(--gold);border-color:var(--gold);}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #1a1406;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ck span{font-size:14.5px;line-height:1.7;}
+.ck input:checked + span{color:var(--faint);text-decoration:line-through;}
+.cklist{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:8px 18px;}
+
+/* ═════ ③ 研究所介紹：跟上面同一套米色＋白卡，不另外換成深色 ═════ */
+.inst{position:relative;z-index:1;padding:44px 30px 40px;border-top:1px solid var(--line);}
+.inst .kk{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.inst h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:16px;color:var(--ink);}
+.inst h2 .g{color:var(--gold-hd);}
+.inst .lead{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.7;color:var(--ink);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--gold);}
+.founder{margin-bottom:24px;}
+.founder p{font-size:14.5px;line-height:1.9;color:var(--text);margin-bottom:10px;}
+.founder p b{color:var(--gold-tx);}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px;}
+.big .b{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 10px;text-align:center;}
+.big .bn{font-family:"Inter";font-weight:800;font-size:24px;color:var(--gold-hd);line-height:1.1;}
+.big .bl{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.inst h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:6px 0 14px;color:var(--ink);}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;}
+.tool.main{grid-column:1 / -1;border-color:var(--gold-dim);border-left:3px solid var(--gold);background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);}
+.tool .tn{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.tool .tn em{font-style:normal;font-size:11px;font-weight:700;color:#1a1406;background:var(--gold);border-radius:50px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+.tool .tn em.soon{background:rgba(0,0,0,0.08);color:var(--dim);}
+.tool .td{font-size:13px;color:var(--dim);line-height:1.7;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:30px;}
+.qa .q{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:14px 0 4px;}
+.qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
+.qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
+.fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
+.btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
+.skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
+.skbtn:hover{transform:translateY(-3px);}
+.btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
+
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
+.footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
+
+/* ── 手機版 ── */
+@media(max-width:600px){
+  .hero{padding:40px 20px 28px;}
+  .hero h1{font-size:28px;}
+  .sec{padding:32px 20px;}
+  .sec h2{font-size:21px;}
+  .mid-intro .proof{flex-direction:column;align-items:flex-start;gap:6px;}
+  .mid-intro .num{display:flex;align-items:baseline;gap:8px;}
+  .mid-intro .num .d{font-size:13px;}
+  .mid-intro .txt{padding-left:0;border-left:none;}
+  .m-br{display:inline;}
+  .tbl{font-size:13px;}
+  .tbl th,.tbl td{padding:10px 10px;}
+  details.ch summary{padding:15px 16px;align-items:flex-start;}
+  .ch-t .en{display:block;margin-top:3px;}
+  .ch-mk{margin-top:4px;}
+  .inst{padding:34px 20px 32px;}
+  .inst h2{font-size:21px;}
+  .founder p{font-size:min(14.5px,calc((100vw - 40px) / 26.5));}
+  .big .bn{font-size:20px;}
+  .tools{grid-template-columns:1fr;}
+  .skbtn{font-size:16px;padding:15px 26px;white-space:nowrap;}
+  .footer{padding:20px 20px 36px;}
+}
+
+/* 手機開了「減少動態效果」：不淡入、不閃光、不平滑捲動（2026-10-15） */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .fade{opacity:1;transform:none;transition:none;}
+}
+
+/* ── 產生器補充：Notion 內容常見的格式 ── */
+.sec p{font-size:15px;line-height:1.9;margin:0 0 12px;}
+.sec .sub-h{font-size:16.5px;}
+.sub-h{font-family:var(--serif);font-weight:700;color:var(--gold-tx);margin:22px 0 8px;line-height:1.5;}
+.h4{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:18px 0 6px;}
+.sec ul.bul,.ch-body ul.bul{margin:6px 0 12px;}
+.bul li ul.bul,.steps li ul.bul{margin:6px 0 2px;}
+ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
+ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
+.pos p{margin:0 0 6px;font-size:13.8px;}
+.pos p:last-child{margin-bottom:0;}
+.tipline p{margin:0;}
+code{font-family:var(--mono);font-size:.9em;background:rgba(212,144,42,0.12);border-radius:4px;padding:1px 5px;}
+.cp{padding-top:58px;}
+.cp{margin:10px 0 14px;box-shadow:none;border-width:1px;}
+.tbl.gen td:first-child{font-family:inherit;font-weight:700;color:var(--ink);}
+.tbl.gen td:nth-child(2){white-space:normal;font-weight:400;color:var(--text);}
+.tbl.gen th{white-space:normal;}
+details.mini{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;}
+details.mini summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;}
+.mini-body{padding:0 14px 12px;}
+.cklist{margin:8px 0 12px;}
+a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:11px 20px;border-radius:var(--pill);margin:4px 0 14px;box-shadow:0 6px 18px rgba(212,144,42,0.26);}
+@media(max-width:600px){
+  .sec p{font-size:14.5px;}
+  .tblwrap{overflow:visible;border:none;background:none;}
+  .tbl.gen thead{display:none;}
+  .tbl.gen,.tbl.gen tbody,.tbl.gen tr,.tbl.gen td{display:block;width:100%;}
+  .tbl.gen tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+  .tbl.gen td{border:none;padding:2px 0;font-size:13.5px;}
+  .tbl.gen td:first-child{font-size:14.5px;margin-bottom:2px;}
+  .tbl.gen td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);color:var(--dim);font-size:12px;}
+}
+/* ── K媽 這頁加的：作品圖、九宮格、老師清單 ── */
+.mid-intro .who img{width:84px;height:84px;}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px;}
+.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;}
+.fig{margin:12px 0 6px;}
+.fig img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;}
+.fig figcaption{font-size:12.5px;color:var(--dim);margin-top:6px;}
+.say{background:var(--card);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.7;color:var(--ink);}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.vs div{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65;}
+.vs .no{background:var(--no-bg);border:1px solid var(--no-line);}
+.vs .ok{background:var(--ok-bg);border:1px solid var(--ok-line);}
+.vs b{display:block;font-size:12.5px;margin-bottom:4px;}
+.vs .no b{color:var(--no);} .vs .ok b{color:var(--ok);}
+.teach{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+.teach .tt{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.teach ul{list-style:none;}
+.teach li{font-size:13.5px;line-height:1.6;padding:6px 0;border-bottom:1px solid var(--line);}
+.teach li:last-child{border-bottom:none;}
+.teach li a{font-weight:700;}
+.teach li span{display:block;color:var(--dim);font-size:12.5px;}
+.teach .note{font-size:12px;color:var(--faint);margin-top:6px;}
+@media(max-width:560px){ .shots{grid-template-columns:repeat(2,1fr);} .vs{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<div class="glow"><div class="g1"></div><div class="g2"></div></div>
+
+<!-- ═════ ① 懸浮按鈕：導 LINE 社群《奇點交流區》 ═════ -->
+<div class="float-cta" id="float-cta">
+  <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <div class="fc-card">
+    <div class="k">NEXT STEP</div>
+    <h4>3 步學會了<br><span class="g">接著跟大家一起做</span></h4>
+    <p>新的工具、大家試過的做法，都會先丟進奇點交流區，免費加入就看得到。</p>
+    <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═════ 開頭：這頁是什麼 ═════ -->
+  <header class="hero fade">
+    <h1>電影感AI影片<br><span class="g">我是怎麼做的</span></h1>
+    <div class="h-sub"><span class="nw">先做人物、先想鏡頭、</span><span class="nw">再寫怎麼演</span></div>
+    <p class="hero-sub">影片裡那段吵架的戲，是我用 AI 做出來的。這頁把影片裡講的 3 步整理好，提示詞可以直接複製去用。</p>
+
+    <div class="mid-intro">
+      <div class="who">
+        <img alt="美麗K媽" src="data:image/jpeg;base64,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">
+        <div><div class="nm">美麗K媽</div><div class="tt2">AI 影片｜@lovekaren0316</div></div>
+      </div>
+      <div class="slogan">花了百萬，<br class="m-br"><span class="g">研究、學習、拆解 AI 影片</span></div>
+      <div class="teach">
+        <div class="tt">我花時間跟著這些大師學習</div>
+        <ul>
+          <li><a href="https://www.youtube.com/@CuriousRefuge" target="_blank" rel="noopener">Curious Refuge</a><span>AI 說故事、AI 動畫和 AI 電影的完整做法</span></li>
+          <li><a href="https://www.youtube.com/@TheoreticallyMedia" target="_blank" rel="noopener">Theoretically Media</a><span>Tim 用 AI 拍短片，實測各家新的影片工具</span></li>
+          <li><a href="https://www.youtube.com/@TaoPrompts" target="_blank" rel="noopener">Tao Prompts</a><span>AI 影片、AI 動畫，角色怎麼每一幕都長一樣</span></li>
+          <li><a href="https://www.youtube.com/@DanKieft" target="_blank" rel="noopener">Dan Kieft</a><span>AI 影片工具的操作教學和比較</span></li>
+          <li><a href="https://www.youtube.com/@MattVidPro" target="_blank" rel="noopener">MattVidPro</a><span>新出的 AI 影片模型，第一時間實測</span></li>
+        </ul>
+        <div class="note">都是跟著他們的 YouTube 教學學習</div>
+      </div>
+    </div>
+
+    <nav class="toc">
+      <div class="tt">這頁有</div>
+      <ul>
+        <li><a href="#s1">3 步驟總表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s2">角色九宮格<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">完整提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═════ ② 乾貨區 ═════ -->
+<section class="sec" id="s0"><h2>像這種電影感的影片</h2><p>影片開頭那段，四個畫面都是 AI 做的：女生哭著說「我們離婚吧」、男生摔椅子、兩個人對吼、最後男生伸手摸她的頭髮。</p><div class="shots"><img src="img/cinematic-ai-video-shot1.jpg" alt="AI 做的女生哭泣特寫" loading="lazy"><img src="img/cinematic-ai-video-shot2.jpg" alt="AI 做的男生摔椅子畫面" loading="lazy"><img src="img/cinematic-ai-video-shot3.jpg" alt="AI 做的兩人側臉對吼" loading="lazy"><img src="img/cinematic-ai-video-shot4.jpg" alt="AI 做的男生安慰女生" loading="lazy"></div><p>下面是我做這段的 3 個步驟。</p></section>
+
+<section class="sec" id="s1"><h2>3 步驟總表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>要做的事</th><th>重點</th></tr></thead><tbody><tr><td data-label="步驟：">1 先做人物</td><td data-label="要做的事：">做一張角色九宮格</td><td data-label="重點：">正面、側面、身體都做好，髮型跟衣服保持一樣</td></tr><tr><td data-label="步驟：">2 先想好鏡頭</td><td data-label="要做的事：">決定拍兩個人還是表情特寫、光從哪裡打進來</td><td data-label="重點：">決定好再寫進提示詞</td></tr><tr><td data-label="步驟：">3 寫出人物要怎麼演</td><td data-label="要做的事：">寫清楚動作和台詞，再生成短鏡頭</td><td data-label="重點：">不要只寫「兩個人在吵架」</td></tr></tbody></table></div></section>
+
+<section class="sec" id="s2"><span class="sec-tag">Step 1</span><h2>先做人物：<span class="nw">角色九宮格</span></h2><p>我會先做這樣子的角色九宮格，把同一個人的正面、側面還有身體，全部都做好。</p><figure class="fig"><img src="img/cinematic-ai-video-grid.jpg" alt="K媽 做的碎花裙角色九宮格，同一個人的 9 個角度" loading="lazy"><figcaption>我做的碎花裙版九宮格：正面、側面、全身都有，每一格髮型和衣服都一樣</figcaption></figure><ol class="steps"><li>九宮格裡要有同一個人的正面、側面、身體</li><li>每一格的髮型跟衣服都要保持一樣</li><li>工具：在 Higgsfield 可以用 GPT Image 2 來做這張圖</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>幫我做一張角色九宮格。
+同一個人的正面、側面、還有身體，全部都做好。
+每一格的髮型跟衣服都保持一樣。
+
+人物：【寫你的人物長相、髮型、穿什麼衣服】</pre></div></section>
+
+<section class="sec" id="s3"><span class="sec-tag">Step 1 接著</span><h2>做影片時，<span class="nw">挑幾張當參考</span></h2><p>等到要做影片的時候，從九宮格裡挑幾張清楚的角度當參考圖。</p><div class="say">這樣角色轉頭的時候，AI 就不會只靠一張正面去猜她的側臉。</div></section>
+
+<section class="sec" id="s4"><span class="sec-tag">Step 2</span><h2>先想好鏡頭</h2><p>生成之前，下面這幾件事都要先決定好，再寫進提示詞：</p><ol class="steps"><li>要讓觀眾看到兩個人，還是直接看到一個人的表情特寫？</li><li>光要從哪裡打進來？</li></ol><div class="say">比只寫一句「我要電影感」，清楚很多。</div></section>
+
+<section class="sec" id="s5"><span class="sec-tag">Step 3</span><h2>寫出人物要怎麼演，<span class="nw">再生成短鏡頭</span></h2><p>像影片裡吵架這一幕，不可以只寫「兩個人在吵架」。</p><div class="vs"><div class="no"><b>只寫這樣</b>兩個人在吵架</div><div class="ok"><b>要寫成這樣</b>先停半秒，看著對方說：「我們離婚吧」</div></div><p>這樣子 AI 才不會亂，畫面才會比較清楚。</p><h3 class="sub-h">完整提示詞：鏡頭＋光＋怎麼演</h3><p>把第 2 步和第 3 步合在一起，填好括號就能用：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>鏡頭：【兩個人同框／一個人的表情特寫】
+光：【光從哪裡打進來】
+人物怎麼演：【誰】先【停半秒／做什麼動作】，看著【對方】說：「【台詞】」</pre></div><p>寫好再拿去生成短鏡頭，參考圖用第 1 步從九宮格挑出來的那幾張。</p></section>
+
+  <!-- ═════ ③ LINE 社群 ═════ -->
+  <section class="inst" id="institute">
+    <div class="kk">LINE 社群 · 奇點交流區</div>
+    <h2>想做更多 AI 影片<br><span class="g">來奇點交流區一起做</span></h2>
+    <p class="lead">新的工具、新的做法，大家試過的心得，<br class="m-br">會先丟在社群裡，也可以互相交流。</p>
+    <div class="founder"><p>這是傑森所長的 LINE 社群，<br class="m-br">不定期會開教學和分享會，時間都會在群裡公告。</p></div>
+    <div class="btn-wrap">
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <div class="btn-note">免費加入，用 LINE 打開</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fa">美麗K媽 @lovekaren0316</div>
+    <div class="fc">Instagram：<a href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener">@lovekaren0316</a></div>
+  </footer>
+
+</div>
+
+<script>
+// 複製：每個灰底框右上角的按鈕，複製同一框裡的文字
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var txt = btn.parentElement.querySelector('pre').innerText;
+    function done(){ btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製'; }, 1800); }
+    function fallback(){ var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done, fallback); } else { fallback(); }
+  });
+});
+
+// 頁內跳轉：不靠網址的 #，直接捲過去（預覽視窗、IG 內建瀏覽器裡 # 有時不會動）
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if(!target) return;
+    e.preventDefault();
+    target.classList.add('vis');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// 懸浮按鈕：研究所介紹出現在畫面上時收起，避免兩顆按鈕同時出現
+var fc = document.getElementById('float-cta');
+var inst = document.getElementById('institute');
+if(fc && inst && 'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    fc.classList.toggle('hide', es[0].isIntersecting);
+  }, {threshold:0.05}).observe(inst);
+}
+
+// 捲動淡入
+function reveal(){
+  var vh = window.innerHeight;
+  document.querySelectorAll('.fade:not(.vis)').forEach(function(el){
+    if(el.getBoundingClientRect().top < vh) el.classList.add('vis');
+  });
+}
+window.addEventListener('scroll', reveal, {passive:true});
+window.addEventListener('load', reveal);
+reveal();
+setTimeout(function(){ document.querySelectorAll('.fade').forEach(function(el){ el.classList.add('vis'); }); }, 2500);
+</script>
+
+</body>
+</html>
