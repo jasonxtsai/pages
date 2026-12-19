@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>電影感AI影片，我是怎麼做的｜美麗K媽</title>
-<meta name="description" content="先做角色九宮格、先想好鏡頭和光、再寫出人物怎麼演。K媽 把影片裡的 3 步整理成一頁，提示詞可以直接複製。">
+<meta name="description" content="先做角色九宮格、想好鏡頭和光、寫出人物怎麼演，用 GPT 寫成英文提示詞，再到 Higgsfield 生成。K媽 把影片裡的做法整理成 5 步，每一步用什麼工具都寫清楚，提示詞可以直接複製。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="電影感AI影片，我是怎麼做的｜美麗K媽">
-<meta property="og:description" content="先做角色九宮格、先想好鏡頭和光、再寫出人物怎麼演。K媽 把影片裡的 3 步整理成一頁，提示詞可以直接複製。">
+<meta property="og:description" content="先做角色九宮格、想好鏡頭和光、寫出人物怎麼演，用 GPT 寫成英文提示詞，再到 Higgsfield 生成。K媽 把影片裡的做法整理成 5 步，每一步用什麼工具都寫清楚，提示詞可以直接複製。">
 <meta property="og:url" content="https://jasonxtsai.github.io/pages/lovekaren0316/cinematic-ai-video.html">
-<meta property="og:image" content="https://jasonxtsai.github.io/pages/lovekaren0316/og/cinematic-ai-video-b4e54a64.png">
+<meta property="og:image" content="https://jasonxtsai.github.io/pages/lovekaren0316/og/cinematic-ai-video-f5dfb191.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -287,6 +287,8 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
 .teach li a{font-weight:700;}
 .teach li span{display:block;color:var(--dim);font-size:12.5px;}
 .teach .note{font-size:12px;color:var(--faint);margin-top:6px;}
+.hl{background:#FFF3B0;border:2px solid #E8C440;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px;line-height:1.7;color:var(--ink);}
+.hl b{color:#7a5200;}
 @media(max-width:560px){ .shots{grid-template-columns:repeat(2,1fr);} .vs{grid-template-columns:1fr;} }
 </style>
 </head>
@@ -299,8 +301,8 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
   <a class="fc-pill" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群 <span class="ar"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <div class="fc-card">
     <div class="k">NEXT STEP</div>
-    <h4>3 步學會了<br><span class="g">接著跟大家一起做</span></h4>
-    <p>新的工具、大家試過的做法，都會先丟進奇點交流區，免費加入就看得到。</p>
+    <h4>5 步學會了<br><span class="g">來我的社群一起做</span></h4>
+    <p>新的工具、我試過的做法，都會先丟進奇點交流區，免費加入就看得到。</p>
     <a href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">加入 LINE 社群</a>
   </div>
 </div>
@@ -310,8 +312,8 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
   <!-- ═════ 開頭：這頁是什麼 ═════ -->
   <header class="hero fade">
     <h1>電影感AI影片<br><span class="g">我是怎麼做的</span></h1>
-    <div class="h-sub"><span class="nw">先做人物、先想鏡頭、</span><span class="nw">再寫怎麼演</span></div>
-    <p class="hero-sub">影片裡那段吵架的戲，是我用 AI 做出來的。這頁把影片裡講的 3 步整理好，提示詞可以直接複製去用。</p>
+    <div class="h-sub"><span class="nw">先做人物、先想鏡頭、</span><span class="nw">寫好怎麼演再生成</span></div>
+    <p class="hero-sub">影片裡那段吵架的戲，是我用 AI 做出來的。這頁把影片裡講的做法整理成 5 步，每一步用什麼工具都寫清楚，提示詞可以直接複製去用。</p>
 
     <div class="mid-intro">
       <div class="who">
@@ -335,40 +337,69 @@ a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color
     <nav class="toc">
       <div class="tt">這頁有</div>
       <ul>
-        <li><a href="#s1">3 步驟總表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s1">5 步驟總表<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
         <li><a href="#s2">角色九宮格<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
-        <li><a href="#s5">完整提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
+        <li><a href="#s5">10 秒範例提示詞<i><svg class="ic" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></li>
       </ul>
     </nav>
   </header>
 
   <!-- ═════ ② 乾貨區 ═════ -->
-<section class="sec" id="s0"><h2>像這種電影感的影片</h2><p>影片開頭那段，四個畫面都是 AI 做的：女生哭著說「我們離婚吧」、男生摔椅子、兩個人對吼、最後男生伸手摸她的頭髮。</p><div class="shots"><img src="img/cinematic-ai-video-shot1.jpg" alt="AI 做的女生哭泣特寫" loading="lazy"><img src="img/cinematic-ai-video-shot2.jpg" alt="AI 做的男生摔椅子畫面" loading="lazy"><img src="img/cinematic-ai-video-shot3.jpg" alt="AI 做的兩人側臉對吼" loading="lazy"><img src="img/cinematic-ai-video-shot4.jpg" alt="AI 做的男生安慰女生" loading="lazy"></div><p>下面是我做這段的 3 個步驟。</p></section>
+<section class="sec" id="s0"><h2>像這種電影感的影片</h2><p>影片開頭那段，四個畫面都是 AI 做的：女生哭著說「我們離婚吧」、男生摔椅子、兩個人對吼、最後男生伸手摸她的頭髮。</p><div class="shots"><img src="img/cinematic-ai-video-shot1.jpg" alt="AI 做的女生哭泣特寫" loading="lazy"><img src="img/cinematic-ai-video-shot2.jpg" alt="AI 做的男生摔椅子畫面" loading="lazy"><img src="img/cinematic-ai-video-shot3.jpg" alt="AI 做的兩人側臉對吼" loading="lazy"><img src="img/cinematic-ai-video-shot4.jpg" alt="AI 做的男生安慰女生" loading="lazy"></div><p>下面是我做這段的 5 個步驟，每一步用什麼工具都寫在裡面。</p></section>
 
-<section class="sec" id="s1"><h2>3 步驟總表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>要做的事</th><th>重點</th></tr></thead><tbody><tr><td data-label="步驟：">1 先做人物</td><td data-label="要做的事：">做一張角色九宮格</td><td data-label="重點：">正面、側面、身體都做好，髮型跟衣服保持一樣</td></tr><tr><td data-label="步驟：">2 先想好鏡頭</td><td data-label="要做的事：">決定拍兩個人還是表情特寫、光從哪裡打進來</td><td data-label="重點：">決定好再寫進提示詞</td></tr><tr><td data-label="步驟：">3 寫出人物要怎麼演</td><td data-label="要做的事：">寫清楚動作和台詞，再生成短鏡頭</td><td data-label="重點：">不要只寫「兩個人在吵架」</td></tr></tbody></table></div></section>
+<section class="sec" id="s1"><h2>5 步驟總表</h2><div class="tblwrap"><table class="tbl gen"><thead><tr><th>步驟</th><th>要做的事</th><th>用什麼</th></tr></thead><tbody><tr><td data-label="步驟：">1 先做人物</td><td data-label="要做的事：">做一張角色九宮格：正面、側面、身體，髮型跟衣服都一樣</td><td data-label="用什麼：">Higgsfield 的 GPT Image 2</td></tr><tr><td data-label="步驟：">2 先想好鏡頭</td><td data-label="要做的事：">兩個人同框還是表情特寫、光從哪裡打進來</td><td data-label="用什麼：">先想好，寫下來</td></tr><tr><td data-label="步驟：">3 寫出人物要怎麼演</td><td data-label="要做的事：">寫實感＋演戲張力，用時間切段寫每一秒要發生什麼</td><td data-label="用什麼：">先用中文寫</td></tr><tr><td data-label="步驟：">4 用 GPT 寫提示詞</td><td data-label="要做的事：">請 ChatGPT 寫成影片提示詞，<b>再翻成英文</b></td><td data-label="用什麼：">ChatGPT</td></tr><tr><td data-label="步驟：">5 生成短鏡頭</td><td data-label="要做的事：">上傳九宮格挑的參考圖，貼上英文提示詞</td><td data-label="用什麼：">Higgsfield 的 Seedance 2.5</td></tr></tbody></table></div></section>
 
-<section class="sec" id="s2"><span class="sec-tag">Step 1</span><h2>先做人物：<span class="nw">角色九宮格</span></h2><p>我會先做這樣子的角色九宮格，把同一個人的正面、側面還有身體，全部都做好。</p><figure class="fig"><img src="img/cinematic-ai-video-grid.jpg" alt="K媽 做的碎花裙角色九宮格，同一個人的 9 個角度" loading="lazy"><figcaption>我做的碎花裙版九宮格：正面、側面、全身都有，每一格髮型和衣服都一樣</figcaption></figure><ol class="steps"><li>九宮格裡要有同一個人的正面、側面、身體</li><li>每一格的髮型跟衣服都要保持一樣</li><li>工具：在 Higgsfield 可以用 GPT Image 2 來做這張圖</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>幫我做一張角色九宮格。
+<section class="sec" id="s2"><span class="sec-tag">Step 1</span><h2>先做人物：<span class="nw">角色九宮格</span></h2><p>我會先做這樣子的角色九宮格，把同一個人的正面、側面還有身體，全部都做好。髮型跟衣服也要保持一樣。</p><figure class="fig"><img src="img/cinematic-ai-video-grid.jpg" alt="K媽 做的碎花裙角色九宮格，同一個人的 9 個角度" loading="lazy"><figcaption>我做的碎花裙版九宮格：正面、側面、全身都有，每一格髮型和衣服都一樣</figcaption></figure><h3 class="sub-h">在 Higgsfield 用 GPT Image 2 做</h3><ol class="steps"><li>到 Higgsfield，在模型清單選 <b>GPT Image 2</b></li><li>有人物照片可以先上傳當參考圖，沒有就直接用文字描述</li><li>貼上下面的提示詞，把【】裡換成你的人物</li><li>選設定：解析度有 1K、2K、4K，比例選 16:9（九宮格是橫的）。要扣多少點數，按生成之前畫面上就看得到</li><li>生成，滿意就下載存好，後面每一步都會用到</li></ol><div class="cp"><button class="copy-btn" type="button">複製</button><pre>幫我做一張角色九宮格，比例 16:9。
 同一個人的正面、側面、還有身體，全部都做好。
 每一格的髮型跟衣服都保持一樣。
+人物要寫實感、超高清晰度，看得到毛孔和皮膚紋路。
 
-人物：【寫你的人物長相、髮型、穿什麼衣服】</pre></div></section>
+人物：【寫你的人物長相、髮型、穿什麼衣服】</pre></div><p>等到要做影片的時候，再從九宮格挑幾張清楚的角度當參考。</p><div class="say">這樣角色轉頭的時候，AI 就不會只靠一張正面去猜她的側臉。</div></section>
 
-<section class="sec" id="s3"><span class="sec-tag">Step 1 接著</span><h2>做影片時，<span class="nw">挑幾張當參考</span></h2><p>等到要做影片的時候，從九宮格裡挑幾張清楚的角度當參考圖。</p><div class="say">這樣角色轉頭的時候，AI 就不會只靠一張正面去猜她的側臉。</div></section>
+<section class="sec" id="s3"><span class="sec-tag">Step 2</span><h2>先想好鏡頭</h2><p>生成之前，下面這幾件事都要先決定好，再寫進提示詞：</p><ol class="steps"><li>要讓觀眾看到兩個人，還是直接看到一個人的表情特寫？</li><li>光要從哪裡打進來？</li></ol><div class="say">比只寫一句「我要電影感」，清楚很多。</div></section>
 
-<section class="sec" id="s4"><span class="sec-tag">Step 2</span><h2>先想好鏡頭</h2><p>生成之前，下面這幾件事都要先決定好，再寫進提示詞：</p><ol class="steps"><li>要讓觀眾看到兩個人，還是直接看到一個人的表情特寫？</li><li>光要從哪裡打進來？</li></ol><div class="say">比只寫一句「我要電影感」，清楚很多。</div></section>
+<section class="sec" id="s4"><span class="sec-tag">Step 3</span><h2>寫出人物要怎麼演</h2><p>像影片裡吵架這一幕，不可以只寫「兩個人在吵架」。</p><div class="vs"><div class="no"><b>只寫這樣</b>兩個人在吵架</div><div class="ok"><b>要寫成這樣</b>先停半秒，看著對方說：「我們離婚吧」</div></div><p>這樣子 AI 才不會亂，才會比較清楚。</p><h3 class="sub-h">人物的電影感，我每次都會加這段</h3><p>人物要有寫實感、超高清晰度，近看要看得到毛孔和皮膚紋路。演戲要生動，像好萊塢劇本一樣有演戲張力。這段我每次都直接加在提示詞裡：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>人物寫實感，超高清晰度，看得到毛孔和皮膚紋路。
+演戲要生動，像好萊塢劇本一樣有演戲張力。
 
-<section class="sec" id="s5"><span class="sec-tag">Step 3</span><h2>寫出人物要怎麼演，<span class="nw">再生成短鏡頭</span></h2><p>像影片裡吵架這一幕，不可以只寫「兩個人在吵架」。</p><div class="vs"><div class="no"><b>只寫這樣</b>兩個人在吵架</div><div class="ok"><b>要寫成這樣</b>先停半秒，看著對方說：「我們離婚吧」</div></div><p>這樣子 AI 才不會亂，畫面才會比較清楚。</p><h3 class="sub-h">完整提示詞：鏡頭＋光＋怎麼演</h3><p>把第 2 步和第 3 步合在一起，填好括號就能用：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>鏡頭：【兩個人同框／一個人的表情特寫】
+Photorealistic characters, ultra-high definition, visible pores and skin texture.
+Vivid acting with strong dramatic tension, like a Hollywood film script.</pre></div><h3 class="sub-h">用時間切段，AI 才不會搞錯</h3><p>一段影片裡有好幾個動作，就照秒數分段寫：「0～5 秒：…」「5～10 秒：…」。每一段寫清楚這幾秒誰在畫面裡、做什麼、說什麼，AI 就不會把順序搞錯。</p></section>
+
+<section class="sec" id="s5"><span class="sec-tag">Step 4</span><h2>用 GPT 寫提示詞，<span class="nw">再翻成英文</span></h2><p>第 2、3 步想好的東西，我會先用中文跟 ChatGPT 說明我想要的畫面，請它幫我寫成影片提示詞。</p><div class="hl"><b>寫好之後，一定要請它翻成英文</b>，再把英文版貼進 Higgsfield。</div><p>把下面這段整段貼給 ChatGPT，【】換成你的畫面：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>我要用 Higgsfield 的 Seedance 2.5 做一段 10 秒的電影感短片。
+請幫我把下面的畫面寫成影片提示詞。
+
+畫面：【用中文描述你想要的畫面】
+鏡頭：【兩個人同框／一個人的表情特寫】
 光：【光從哪裡打進來】
-人物怎麼演：【誰】先【停半秒／做什麼動作】，看著【對方】說：「【台詞】」</pre></div><p>寫好再拿去生成短鏡頭，參考圖用第 1 步從九宮格挑出來的那幾張。</p></section>
+人物怎麼演：【誰先做什麼、停多久、看著誰說什麼台詞】
+
+寫的時候照這幾點：
+1. 照時間分段寫，例如「0～5 秒：…」「5～10 秒：…」
+2. 人物寫實感，超高清晰度，看得到毛孔和皮膚紋路
+3. 演戲要生動，像好萊塢劇本一樣有演戲張力
+4. 我會上傳參考圖，第 1 張寫成 @Image 1、第 2 張寫成 @Image 2，標清楚哪張是誰
+
+寫好之後，再把整段翻成英文給我。</pre></div><h3 class="sub-h">完整範例：10 秒吵架戲（中英對照）</h3><p>這是照我示範片那種吵架場景寫的，兩段時間、10 秒：</p><div class="cp"><button class="copy-btn" type="button">複製</button><pre>@Image 1 是女主角，@Image 2 是男主角。
+10 秒，直式 9:16，電影感，下雨的晚上，在客廳，光從窗外打進來。
+人物寫實感，超高清晰度，看得到毛孔和皮膚紋路。演戲要生動，像好萊塢劇本一樣有演戲張力。
+
+0～5 秒：女生的表情特寫，眼眶含淚。她先停半秒，看著男生說：「我們離婚吧。」
+5～10 秒：兩個人同框。男生用力拍桌子站起來，椅子倒在地上，兩個人側臉對吼。</pre></div><div class="hl"><b>貼進 Higgsfield 的是這段英文版</b></div><div class="cp"><button class="copy-btn" type="button">複製</button><pre>@Image 1 is the female lead. @Image 2 is the male lead.
+10 seconds, vertical 9:16, cinematic. A living room on a rainy night, light coming in through the window.
+Photorealistic characters, ultra-high definition, visible pores and skin texture. Vivid acting with strong dramatic tension, like a Hollywood film script.
+
+0-5s: Close-up of the woman's face, tears in her eyes. She pauses for half a second, looks at him and says in Mandarin: "我們離婚吧。"
+5-10s: Both in frame. The man slams the table and stands up, the chair falls to the floor. They shout at each other face to face, shown in profile.</pre></div></section>
+
+<section class="sec" id="s6"><span class="sec-tag">Step 5</span><h2>到 Higgsfield <span class="nw">用 Seedance 2.5 生成</span></h2><p>電影的部分，我是在 Higgsfield 用 Seedance 2.5 做的。</p><ol class="steps"><li>到 Higgsfield，點 <b>Video</b>，模型選 <b>Seedance 2.5</b>（要 Pro 或 Plus 以上的方案）</li><li>上傳參考圖：從第 1 步的九宮格挑清楚、光線好的角度，一張圖只管一個人</li><li>貼上第 4 步的英文提示詞。提示詞裡打 <b>@</b> 就能選圖，例如 @Image 1，同時寫清楚這張圖是誰</li><li>設定：長度可以選 4～30 秒，比例選 9:16，畫質和要不要聲音也在這裡設定</li><li>先在 Quality 選 <b>480p Draft</b> 生成草稿，整段看完再說。要改的話一次只改一個地方，提示詞或一張參考圖</li><li>畫面對了，再升級成 1080p 或 4K 出正式版。要扣多少點數，Generate 按鈕上會直接顯示</li></ol><p>Seedance 2.5 一次最長 30 秒，想更長可以用 Extend Video 接著往下生成。</p></section>
 
   <!-- ═════ ③ LINE 社群 ═════ -->
   <section class="inst" id="institute">
-    <div class="kk">LINE 社群 · 奇點交流區</div>
-    <h2>想做更多 AI 影片<br><span class="g">來奇點交流區一起做</span></h2>
-    <p class="lead">新的工具、新的做法，大家試過的心得，<br class="m-br">會先丟在社群裡，也可以互相交流。</p>
-    <div class="founder"><p>這是傑森所長的 LINE 社群，<br class="m-br">不定期會開教學和分享會，時間都會在群裡公告。</p></div>
+    <div class="kk">我的 LINE 社群 · 奇點交流區</div>
+    <h2>想做更多 AI 影片<br><span class="g">來我的 LINE 社群一起做</span></h2>
+    <p class="lead">新的工具、新的做法，我自己試過的心得，<br class="m-br">都會先丟在社群裡，大家也可以互相交流。</p>
+    <div class="founder"><p>不定期會開教學和分享會，<br class="m-br">時間都會在群裡公告，等你一起來。</p></div>
     <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入 LINE 社群</a>
+      <a class="skbtn" href="https://line.me/ti/g2/sIKuumOvP2CXKLNPVfvg7iAra8P41rxFXf6UsA" target="_blank" rel="noopener">免費加入奇點交流區</a>
       <div class="btn-note">免費加入，用 LINE 打開</div>
     </div>
   </section>
