@@ -69,4 +69,5 @@
 | `18-summers-carousel.html` | 18個夏天｜AI親子插畫輪播完整教學 | jason |
 | `claude-code-7-money.html` | Claude Code 7組賺錢指令 | jason |
 | `files/chatgpt-image-commands.md` | ChatGPT 生圖指令大全（下載用 .md） | jason |
+| `crv-pro-install.html` | crv Pro 安裝教學（Mac／Windows／接 Claude Code，給買家，底部截圖私訊 IG） | jason |
 | `landing-kit.html` | 學員落地頁工具教學頁（密碼 1014，內容與下載檔都加密） | course |
