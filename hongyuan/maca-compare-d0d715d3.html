@@ -147,7 +147,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 <label>幣別<select data-f="cur"><option value="usd">美金</option><option value="twd">台幣</option></select></label>
 <label>這次買幾公斤<input data-f="kg" type="number" inputmode="decimal" min="0" placeholder="例 25"></label>
 <label>運費＋報關（台幣，整批）<input data-f="ship" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
-<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
+<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" value="5"></label>
 <label>瑪卡醯胺 %（沒驗留空）<input data-f="act" type="number" inputmode="decimal" min="0" placeholder="例 0.6"></label>
 <label>一天吃幾克<input data-f="g" type="number" inputmode="decimal" min="0" placeholder="例 1"></label>
 <div class="out" aria-live="polite">填好報價和公斤數就會算</div></div><div class="card" data-v="B"><input class="nmi" data-f="name" value="秘魯廠商 B" aria-label="廠商名稱">
@@ -156,7 +156,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 <label>幣別<select data-f="cur"><option value="usd">美金</option><option value="twd">台幣</option></select></label>
 <label>這次買幾公斤<input data-f="kg" type="number" inputmode="decimal" min="0" placeholder="例 25"></label>
 <label>運費＋報關（台幣，整批）<input data-f="ship" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
-<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
+<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" value="5"></label>
 <label>瑪卡醯胺 %（沒驗留空）<input data-f="act" type="number" inputmode="decimal" min="0" placeholder="例 0.6"></label>
 <label>一天吃幾克<input data-f="g" type="number" inputmode="decimal" min="0" placeholder="例 1"></label>
 <div class="out" aria-live="polite">填好報價和公斤數就會算</div></div><div class="card" data-v="C"><input class="nmi" data-f="name" value="秘魯廠商 C" aria-label="廠商名稱">
@@ -165,12 +165,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 <label>幣別<select data-f="cur"><option value="usd">美金</option><option value="twd">台幣</option></select></label>
 <label>這次買幾公斤<input data-f="kg" type="number" inputmode="decimal" min="0" placeholder="例 25"></label>
 <label>運費＋報關（台幣，整批）<input data-f="ship" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
-<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" placeholder="填數字"></label>
+<label>關稅 %<input data-f="tax" type="number" inputmode="decimal" min="0" value="5"></label>
 <label>瑪卡醯胺 %（沒驗留空）<input data-f="act" type="number" inputmode="decimal" min="0" placeholder="例 0.6"></label>
 <label>一天吃幾克<input data-f="g" type="number" inputmode="decimal" min="0" placeholder="例 1"></label>
 <div class="out" aria-live="polite">填好報價和公斤數就會算</div></div></div>
 <button class="btn" id="clr" type="button">全部清空</button>
-<p class="note">沒填的運費、關稅先當 0 算，結果會偏便宜。硫配醣體跟瑪卡醯胺是不同成分，不要拿來比大小。</p></section>
+<p class="note">關稅已經先填好（2026-12-22 查海關稅則）：秘魯萃取粉 5%。原粉海關怎麼歸類還沒確定，可能 16% 或 20%，先用 20% 算。萃取粉如果加了糊精，也可能被歸到別類、最高 30%，下單前請報關行確認。關稅用「貨款＋運費」估算，另外進口要先繳 5% 營業稅，這裡沒算進去。</p><p class="note">運費沒填會先當 0 算，結果會偏便宜。硫配醣體跟瑪卡醯胺是不同成分，不要拿來比大小。</p></section>
 <section id="askp"><h2>複製這段，直接傳給秘魯廠商</h2>
 <p class="sub">不管對方怎麼介紹，都請他回這 5 題，拿回來才能比</p>
 <pre class="msg" id="msg">您好，我們在台灣做保健食品，想了解你們的瑪卡原料，麻煩幫我回這 5 題：
@@ -256,22 +256,22 @@ UMM-20：2,400（50kg↑ 2,300、100kg↑ 2,200）</dd></div><div><dt>最低量<
 </div></main>
 <footer><div class="wrap">瑪卡原料：秘魯跟台灣怎麼比｜2026-12-22｜價格一律未稅</div></footer>
 <script>
-(function(){var K='maca-peru-v1',fx=document.getElementById('fx'),cs=[].slice.call(document.querySelectorAll('[data-v]'));
+(function(){var K='maca-peru-v2',fx=document.getElementById('fx'),cs=[].slice.call(document.querySelectorAll('[data-v]'));
 var f=function(n){return Math.round(n).toLocaleString('en-US')};
 function num(c,k){var v=parseFloat(c.querySelector('[data-f='+k+']').value);return isFinite(v)&&v>=0?v:null}
 function calc(c){var o=c.querySelector('.out'),p=num(c,'price'),kg=num(c,'kg'),s=num(c,'ship'),x=num(c,'tax'),a=num(c,'act'),g=num(c,'g'),raw=c.querySelector('[data-f=type]').value==='raw',usd=c.querySelector('[data-f=cur]').value==='usd',r=parseFloat(fx.value);
 if(!p||!kg||(usd&&!(r>0))){o.textContent='填好報價和公斤數就會算';return}
-var b=usd?p*r:p,land=(b*kg*(1+(x||0)/100)+(s||0))/kg,base=raw?700:1650,who=raw?'Amazon Andes 台灣代理（700）':'新樂康（1,650）',d=land-base;
+var b=usd?p*r:p,land=(b*kg+(s||0))*(1+(x||0)/100)/kg,base=raw?700:1650,who=raw?'Amazon Andes 台灣代理（700）':'新樂康（1,650）',d=land-base;
 var h='<div>運到台灣每公斤 <b>約 '+f(land)+' 元</b></div><div class="'+(d<0?'ok':'no')+'">比'+who+(Math.round(d)===0?'一樣':(d<0?'便宜 ':'貴 ')+f(Math.abs(d))+' 元')+'</div>';
 if(g)h+='<div>一個客人吃一個月，原料約 <b>'+f(land/1000*g*30)+' 元</b></div>';
 if(a){var gg=0.63/a;h+='<div>要吃到跟新樂康 1 克一樣多的瑪卡醯胺，一天要吃 '+gg.toFixed(1)+' 克，一個月約 <b>'+f(land/1000*gg*30)+' 元</b>（新樂康約 50 元）</div>'}
 else h+='<div class="no">瑪卡醯胺沒驗，只能比價格，不能比濃度</div>';
-if(s===null||x===null)h+='<div class="no">運費或關稅還沒填，實際會更貴</div>';
+if(s===null||x===null)h+='<div class="no">'+(s===null?'運費':'關稅')+'還沒填，實際會更貴</div>';
 o.innerHTML=h}
 function all(save){cs.forEach(calc);if(save)try{localStorage.setItem(K,JSON.stringify([fx.value].concat(cs.map(function(c){return [].map.call(c.querySelectorAll('[data-f]'),function(e){return e.value})}))))}catch(e){}}
 try{var d=JSON.parse(localStorage.getItem(K));if(d){fx.value=d[0];cs.forEach(function(c,i){[].forEach.call(c.querySelectorAll('[data-f]'),function(e,j){e.value=d[i+1][j]})})}}catch(e){}
-document.getElementById('cmp').addEventListener('input',function(){all(true)});
-document.getElementById('clr').onclick=function(){if(!confirm('三家填的都會清掉，確定嗎？'))return;try{localStorage.removeItem(K)}catch(e){}fx.value='32.99';cs.forEach(function(c){[].forEach.call(c.querySelectorAll('[data-f]'),function(e){if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.dataset.f==='name'?'秘魯廠商 '+c.dataset.v:''})});all(false)};
+document.getElementById('cmp').addEventListener('input',function(e){if(e.target.dataset.f==='type')e.target.closest('[data-v]').querySelector('[data-f=tax]').value=e.target.value==='raw'?'20':'5';all(true)});
+document.getElementById('clr').onclick=function(){if(!confirm('三家填的都會清掉，確定嗎？'))return;try{localStorage.removeItem(K)}catch(e){}fx.value='32.99';cs.forEach(function(c){[].forEach.call(c.querySelectorAll('[data-f]'),function(e){if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.dataset.f==='name'?'秘魯廠商 '+c.dataset.v:e.dataset.f==='tax'?'5':''})});all(false)};
 document.getElementById('cp').onclick=function(){var b=this,t=document.getElementById('msg');function ok(){b.textContent='已複製';setTimeout(function(){b.textContent='複製這段'},1800)}
 function old(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);if(document.execCommand('copy'))ok();else b.textContent='請長按文字複製'}
 if(navigator.clipboard)navigator.clipboard.writeText(t.textContent).then(ok,old);else old()};all(false)})();
