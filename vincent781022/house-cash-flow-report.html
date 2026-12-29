@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的房子，每個月能幫你多少｜@vincent781022</title><meta property="og:url" content="https://jasonxtsai.github.io/pages/vincent781022/house-cash-flow-report.html"><meta property="og:image" content="https://jasonxtsai.github.io/pages/vincent781022/og/house-cash-flow-report.png"><meta property="og:title" content="你的房子，每個月能幫你多少｜@vincent781022"><meta property="og:description" content="填 4 個數字，看你的現金流報告"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0B">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#0A0A0B;--card:#141210;--card2:#1B1814;--line:#2C271F;--gold:#C9A04A;--gold2:#E3C27A;--ch:#F3E2B3;--tx:#F4EFE4;--mute:#A89C7E;--dim:#77705F;--red:#D8604F;--ln:#06C755}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#050505;color:var(--tx);overflow-x:clip}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(120,92,40,.28),rgba(10,10,11,0) 55%),var(--bg);box-shadow:0 0 60px rgba(0,0,0,.6)}
+.num{font-family:Montserrat,"Noto Sans TC",sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+header{padding:22px 22px 8px;text-align:center}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
+.top b{color:var(--tx)}
+.tag{margin-top:26px;font-family:Montserrat;font-size:12px;letter-spacing:.45em;color:var(--gold)}
+.codes{margin-top:10px;font-size:clamp(22px,7.2vw,34px);white-space:nowrap;line-height:1.15;letter-spacing:0;background:linear-gradient(180deg,#F6E2A8,#C9A04A 60%,#9C7A30);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:24px;font-weight:900;margin-top:10px;letter-spacing:.04em}
+.lead{font-size:15px;line-height:1.75;color:var(--mute);margin-top:10px}
+
+.pad{padding:10px 16px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.ch b{font-size:18px;font-weight:900}
+.ch span{font-size:12px;color:var(--dim);font-weight:700}
+
+.small{font-size:12px;color:var(--dim);line-height:1.7;margin-top:12px}
+
+.amt{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.amt:focus-within{border-color:var(--gold)}
+.amt label{font-size:15px;font-weight:700;color:var(--mute);flex:none}
+.amt input{flex:1;width:100%;border:0;background:none;color:var(--tx);font:inherit;font-family:Montserrat;font-size:24px;font-weight:700;text-align:right;padding:12px 0;outline:none}
+.amt span{font-size:15px;color:var(--mute);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:16px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ln);color:#fff;box-shadow:0 10px 26px rgba(6,199,85,.28)}
+.btn:active{transform:scale(.98)}
+footer{padding:18px 22px 30px;font-size:12px;color:var(--dim);text-align:center;line-height:1.8}
+
+
+.draft{background:#D8604F;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:8px}
+.story{padding:26px 22px 10px}
+.story h1{font-size:31px;line-height:1.36;letter-spacing:.01em;margin:22px 0 16px;text-wrap:balance}
+.story h1 em{font-style:normal;color:var(--gold2)}
+.story p{font-size:17px;line-height:1.8;color:#D8CFBB}
+.story p+p{margin-top:12px}
+.story p b{color:var(--tx)}
+.go{background:linear-gradient(180deg,#EBCB85,#C9A04A);color:#17120A;border:0;margin-top:20px;box-shadow:none}
+.fld{margin-top:10px}.amt input{font-size:22px}.err{color:#F0968A;font-size:14px;margin-top:10px;min-height:20px}
+#out{display:none}#out.on{display:block}
+.rep{border:1px solid rgba(201,160,74,.55);border-radius:22px;padding:24px 18px;background:linear-gradient(180deg,rgba(201,160,74,.14),rgba(201,160,74,0) 55%),var(--card);margin-bottom:14px}
+.rep .k{font-size:16px;font-weight:700;color:#D8CFBB}
+.rep .big{font-size:46px;line-height:1.15;color:var(--gold2);margin:6px 0 4px;white-space:nowrap}
+.rep .big small{font-size:20px;margin-left:6px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.ln span{color:var(--mute)}.ln b{font-weight:700;white-space:nowrap}
+.ln.sum b{color:var(--gold2)}.lns{margin-top:18px}.note{font-size:15px;color:#D8CFBB;line-height:1.6}
+.risk{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(216,96,79,.1);font-size:15px;line-height:1.7}
+.sec{background:none;border:1px solid var(--line);color:var(--tx);box-shadow:none;margin-top:10px;font-size:17px}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="app">
+<section class="story">
+<div class="top"><b>Vincent 陳博誌</b><span>@vincent781022</span></div>
+<h1>月收 20 萬、兩間房，<em>他卻不敢少賺一個月</em></h1>
+<p>他每個月固定要花掉 17 萬，少賺一個月就撐不住。錢都在房子裡，<b>戶頭裡看不到</b>。</p>
+<p>很多有房子的人都是這樣。填 4 個數字，看看你的房子每個月能幫你多少。</p>
+</section>
+<div class="pad">
+<form class="card" id="f" novalidate>
+<div class="ch"><b>換你算</b><span>單位：萬</span></div>
+<div class="amt fld"><label for="h">房子現在大概值</label><input id="h" inputmode="decimal" placeholder="1000" autocomplete="off"><span>萬</span></div>
+<div class="amt fld"><label for="l">房貸還剩</label><input id="l" inputmode="decimal" placeholder="500" autocomplete="off"><span>萬</span></div>
+<div class="amt fld"><label for="m">家裡每月收入</label><input id="m" inputmode="decimal" placeholder="10" autocomplete="off"><span>萬</span></div>
+<div class="amt fld"><label for="e">每月花掉（含房貸）</label><input id="e" inputmode="decimal" placeholder="8" autocomplete="off"><span>萬</span></div>
+<div class="err" id="er" role="alert"></div>
+<button class="btn go" type="submit">看我的報告</button>
+<p class="hint">數字只留在你的手機，不會上傳</p>
+</form>
+<div id="out" tabindex="-1">
+<div class="rep" id="rep"></div>
+<a class="btn" id="line" target="_blank" rel="noopener">拿這份報告問 Vincent</a>
+<p class="hint">會打開 LINE，數字已經幫你打好，按送出就可以。諮詢免費。</p>
+<button class="btn sec" id="save" type="button">存成圖片，晚點再問</button>
+<div class="card" style="margin-top:22px"><div class="ch"><b>這個數字怎麼來的</b></div><p class="small" id="how" style="font-size:14px;color:var(--mute);margin:0"></p></div>
+</div></div>
+<footer>以上為假設情境試算，非保證收益或核貸結果<br>@vincent781022</footer></div>
+<script>
+const A={ltv:.8,times:2,monthly:.008,line:'@bvf8998v'};
+const $=i=>document.getElementById(i),n=i=>{const v=parseFloat($(i).value.replace(/[^\d.]/g,''));return isNaN(v)?null:v};
+const w=x=>(Math.round(x*10)/10).toLocaleString('zh-TW')+' 萬';
+let R=null;
+function calc(h,l,m,e){const room=Math.max(h*A.ltv-l,0),gross=room*A.times*A.monthly;
+ return{h,l,m,e,room,gross,left:m-e}}
+function lines(r){return[['現在每月剩下',w(r.left)],['房子還有的空間',w(r.room)],['每月有機會多',w(r.gross)]]}
+$('f').onsubmit=ev=>{ev.preventDefault();const v=['h','l','m','e'].map(n);
+ if(v.some(x=>x===null)||!v[0]){$('er').textContent='4 格都要填，沒有房貸就填 0';return}
+ if(v[2]>500||v[3]>500){$('er').textContent='收入和花費的單位是萬，10 萬請填 10';return}
+ $('er').textContent='';R=calc(...v);show(R);$('out').classList.add('on');$('out').scrollIntoView({behavior:'smooth'})};
+function show(r){const ok=r.gross>=.1;
+ $('rep').innerHTML=ok?`<div class="k">你每個月有機會多</div><div class="big num">${(Math.round(r.gross*10)/10)}<small>萬元</small></div><div class="note">假設試算，還沒扣借款成本，不是保證</div><div class="lns">${lines(r).map((x,i)=>`<div class="ln ${i==2?'sum':''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`
+ :`<div class="k">你的房子現在沒有多的空間</div><div class="big num" style="font-size:34px;white-space:normal">先從每月花費看起</div><div class="lns"><div class="ln"><span>現在每月剩下</span><b>${w(r.left)}</b></div><div class="ln"><span>房貸占房價</span><b>${Math.round(r.l/r.h*100)}%</b></div></div>`;
+ $('how').textContent=ok?`房子市值先抓 8 成，扣掉還沒還的房貸，是你的房子還有的空間：${w(r.room)}。每月有機會多的錢，是用這個空間假設試算的，還沒扣借款成本。你實際能做到多少、有什麼風險，諮詢時會一筆一筆跟你算清楚。`:`房子市值先抓 8 成，扣掉還沒還的房貸，現在沒有剩。`;
+ const t=ok?`我想預約免費諮詢\n房子：${r.h} 萬\n剩餘房貸：${r.l} 萬\n每月收入：${r.m} 萬\n每月花費：${r.e} 萬\n試算每月有機會多：${w(r.gross)}（還沒扣借款成本）`:`我想預約免費諮詢\n房子：${r.h} 萬\n剩餘房貸：${r.l} 萬\n每月收入：${r.m} 萬\n每月花費：${r.e} 萬\n想看每月花費怎麼調整`;
+ $('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(A.line)+'/?'+encodeURIComponent(t)}
+$('save').onclick=async()=>{await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='"Noto Sans TC","PingFang TC",sans-serif',r=R,ok=r.gross>=.1;
+ x.fillStyle='#0A0A0B';x.fillRect(0,0,1080,1350);const g=x.createRadialGradient(540,0,0,540,0,900);g.addColorStop(0,'rgba(120,92,40,.45)');g.addColorStop(1,'rgba(10,10,11,0)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const T=(s,X,Y,z,wt,col,al='left')=>{x.font=`${wt} ${z}px ${F}`;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
+ T('我的現金流報告',80,130,44,900,'#F4EFE4');T('@vincent781022',1000,130,30,700,'#A89C7E','right');
+ T(ok?'我每個月有機會多':'房子現在沒有多的空間',80,260,40,700,'#D8CFBB');T(ok?(Math.round(r.gross*10)/10)+' 萬元':'先從每月花費看起',80,ok?400:350,ok?130:76,900,'#E3C27A');
+ const L=ok?lines(r):[['現在每月剩下',w(r.left)],['房子市值',w(r.h)],['剩餘房貸',w(r.l)]];
+ L.forEach((q,i)=>{const y=(ok?660:540)+i*140;x.fillStyle='#2C271F';x.fillRect(80,y-72,920,2);T(q[0],80,y,40,500,'#A89C7E');T(q[1],1000,y,44,900,i==2&&ok?'#E3C27A':'#F4EFE4','right')});
+ if(ok)T('假設試算，還沒扣借款成本，不是保證',80,480,34,500,'#D8CFBB');T('假設情境試算，非保證收益或核貸結果',80,1180,30,500,'#A89C7E');T('把這張圖傳給 Vincent 的 LINE，免費看一次',80,1260,36,700,'#F4EFE4');
+ c.toBlob(async b=>{const f=new File([b],'我的現金流報告.png',{type:'image/png'});window.__png=b;if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()},'image/png')};
+</script></body></html>
