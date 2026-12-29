@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>你的房子，每個月能幫你多少｜@vincent781022</title><meta property="og:url" content="https://jasonxtsai.github.io/pages/vincent781022/house-cash-flow-report.html"><meta property="og:image" content="https://jasonxtsai.github.io/pages/vincent781022/og/house-cash-flow-report.png"><meta property="og:title" content="你的房子，每個月能幫你多少｜@vincent781022"><meta property="og:description" content="填 4 個數字，看你的現金流報告"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0B">
+<title>你每個月能多多少｜@vincent781022</title><meta property="og:url" content="https://jasonxtsai.github.io/pages/vincent781022/house-cash-flow-report.html"><meta property="og:image" content="https://jasonxtsai.github.io/pages/vincent781022/og/house-cash-flow-report.png"><meta property="og:title" content="你每個月能多多少｜@vincent781022"><meta property="og:description" content="有房子、沒房子都能算，馬上看你的現金流報告"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0B">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>:root{--bg:#0A0A0B;--card:#141210;--card2:#1B1814;--line:#2C271F;--gold:#C9A04A;--gold2:#E3C27A;--ch:#F3E2B3;--tx:#F4EFE4;--mute:#A89C7E;--dim:#77705F;--red:#D8604F;--ln:#06C755}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -44,6 +44,8 @@ footer{padding:18px 22px 30px;font-size:12px;color:var(--dim);text-align:center;
 .story p{font-size:17px;line-height:1.8;color:#D8CFBB}
 .story p+p{margin-top:12px}
 .story p b{color:var(--tx)}
+.story .ask{font-size:21px;font-weight:800;color:var(--tx)}
+.story .ask+p{margin-top:4px}
 .go{background:linear-gradient(180deg,#EBCB85,#C9A04A);color:#17120A;border:0;margin-top:20px;box-shadow:none}
 .fld{margin-top:10px}.amt input{font-size:22px}.amt input::placeholder{color:#6B6455;opacity:1;font-size:17px;font-weight:500;font-family:"Noto Sans TC",sans-serif}.amt.bad{border-color:#D8604F}.err{color:#F0968A;font-size:14px;margin-top:10px;min-height:20px}
 #out{display:none}#out.on{display:block}
@@ -65,21 +67,26 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:5px solid var(--gold);margin-top:-12px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#3A342A}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--gold2)}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--gold)}
 @keyframes nud{0%,100%{transform:translateX(0)}30%{transform:translateX(9px)}65%{transform:translateX(-6px)}}#hr.nud{animation:nud 1s ease-in-out 1s 2}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}.seg button{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--mute);font-size:17px;font-weight:800}.seg button[aria-pressed=true]{border-color:var(--gold2);background:rgba(201,160,74,.18);color:var(--tx)}
+[hidden]{display:none!important}
 </style></head><body><div class="app">
 <section class="story">
 <div class="top"><b>Vincent 陳博誌</b><span>@vincent781022</span></div>
-<h1>月收 20 萬、兩間房，<em>他卻不敢少賺一個月</em></h1>
-<p>他每個月固定要花掉 17 萬，少賺一個月就撐不住。錢都在房子裡，<b>戶頭裡看不到</b>。</p>
-<p>很多有房子的人都是這樣。拉 4 個數字，看看你的房子每個月能幫你多少。</p>
+<h1>幫過上千位學員<br><em>每月現金流增加 5 萬+</em></h1>
+<p class="ask">你每個月能多多少？</p>
+<p>有房子、沒房子都能算，拉幾個數字就看到。</p>
 </section>
 <div class="pad">
 <form class="card" id="f" novalidate>
-<div class="ch" style="display:block"><b>拉一拉，換成你的數字</b><p class="tip">用手指左右拉圓點，也可以點白色格子自己打</p></div>
-<div class="row"><div class="rt"><label for="h">房子現在大概值</label><div class="box"><input id="h" inputmode="decimal" value="1000" autocomplete="off"><span>萬</span></div></div><input type="range" id="hr" min="300" max="5000" step="50" value="1000" aria-label="房子現在大概值"></div>
-<div class="row"><div class="rt"><label for="l">房貸還剩</label><div class="box"><input id="l" inputmode="decimal" value="500" autocomplete="off"><span>萬</span></div></div><input type="range" id="lr" min="0" max="4000" step="50" value="500" aria-label="房貸還剩"></div>
-<div class="row"><div class="rt"><label for="m">家裡每月收入</label><div class="box"><input id="m" inputmode="decimal" value="10" autocomplete="off"><span>萬</span></div></div><input type="range" id="mr" min="2" max="50" step="0.5" value="10" aria-label="家裡每月收入"></div>
-<div class="row"><div class="rt"><label for="e">每月花掉（含房貸）</label><div class="box"><input id="e" inputmode="decimal" value="8" autocomplete="off"><span>萬</span></div></div><input type="range" id="er" min="1" max="50" step="0.5" value="8" aria-label="每月花掉（含房貸）"></div>
-<div class="err" id="er" role="alert"></div>
+<div class="ch" style="margin-bottom:10px"><b>你有房子嗎？</b></div>
+<div class="seg"><button type="button" id="hy" aria-pressed="true">有房子</button><button type="button" id="hn" aria-pressed="false">沒有房子</button></div>
+<div class="ch" style="display:block;margin-top:20px"><b>拉一拉，換成你的數字</b><p class="tip">用手指左右拉圓點，也可以點白色格子自己打</p></div>
+<div class="row" data-m="y"><div class="rt"><label for="h">房子現在大概值</label><div class="box"><input id="h" inputmode="decimal" value="1000" autocomplete="off"><span>萬</span></div></div><input type="range" id="hr" min="300" max="5000" step="50" value="1000" aria-label="房子現在大概值"></div>
+<div class="row" data-m="y"><div class="rt"><label for="l">房貸還剩</label><div class="box"><input id="l" inputmode="decimal" value="500" autocomplete="off"><span>萬</span></div></div><input type="range" id="lr" min="0" max="4000" step="50" value="500" aria-label="房貸還剩"></div>
+<div class="row"><div class="rt"><label for="m" id="ml">家裡每月收入</label><div class="box"><input id="m" inputmode="decimal" value="10" autocomplete="off"><span>萬</span></div></div><input type="range" id="mr" min="2" max="50" step="0.5" value="10" aria-label="家裡每月收入"></div>
+<div class="row" data-m="n" hidden><div class="rt"><label for="d">信貸還欠多少</label><div class="box"><input id="d" inputmode="decimal" value="0" autocomplete="off"><span>萬</span></div></div><input type="range" id="dr" min="0" max="300" step="5" value="0" aria-label="信貸還欠多少"></div>
+<div class="row"><div class="rt"><label for="e" id="el">每月花掉（含房貸）</label><div class="box"><input id="e" inputmode="decimal" value="8" autocomplete="off"><span>萬</span></div></div><input type="range" id="er" min="1" max="50" step="0.5" value="8" aria-label="每月花掉（含房貸）"></div>
+<div class="err" id="msg" role="alert"></div>
 <button class="btn go" type="submit">看我的報告</button>
 <p class="hint">數字只留在你的手機，不會上傳</p>
 </form>
@@ -92,34 +99,47 @@ input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#3A3
 </div></div>
 <footer>以上為假設情境試算，非保證收益或核貸結果<br>@vincent781022</footer></div>
 <script>
-const A={ltv:.8,times:2,monthly:.008,line:'@bvf8998v'};
+const A={ltv:.8,pay:22,times:2,monthly:.008,line:'@bvf8998v'};
 const $=i=>document.getElementById(i),n=i=>{const v=parseFloat($(i).value.replace(/[^\d.]/g,''));return isNaN(v)?null:v};
 const w=x=>(Math.round(x*10)/10).toLocaleString('zh-TW')+' 萬';
-let R=null;
-function calc(h,l,m,e){const room=Math.max(h*A.ltv-l,0),gross=room*A.times*A.monthly;
- return{h,l,m,e,room,gross,left:m-e}}
-function lines(r){return[['現在每月剩下',w(r.left)],['房子還有的空間',w(r.room)],['每月有機會多',w(r.gross)]]}
-const K=['h','l','m','e'];let used=false;
+let R=null,mode='y',used=false;
+const KS={y:['h','l','m','e'],n:['m','d','e']},K=()=>KS[mode],must=()=>mode=='y'?'h':'m';
+function calc(){const v={};K().forEach(k=>v[k]=n(k));const room=mode=='y'?Math.max(v.h*A.ltv-v.l,0):Math.max(v.m*A.pay-v.d,0);
+ return{...v,mode,room,gross:room*A.times*A.monthly,left:v.m-v.e}}
+const cost=r=>r.mode=='y'?'假設試算，還沒扣借款成本，不是保證':'假設試算，還沒扣每月要還的信貸，不是保證';
+const spaceName=r=>r.mode=='y'?'房子還有的空間':'信貸還有的空間';
+function lines(r){return[['現在每月剩下',w(r.left)],[spaceName(r),w(r.room)],['每月有機會多',w(r.gross)]]}
+const alt=r=>[['現在每月剩下',w(r.left)],...(r.mode=='y'?[['房子市值',w(r.h)],['剩餘房貸',w(r.l)]]:[['月薪',w(r.m)],['信貸還欠',w(r.d)]])];
 const fill=k=>{const s=$(k+'r'),x=Math.min(100,Math.max(0,(s.value-s.min)/(s.max-s.min)*100));s.style.setProperty('--p',x+'%')};
-const live=()=>{used=true;$('hr').classList.remove('nud');$('er').textContent='';if($('out').classList.contains('on')){const v=K.map(n);if(v.every(x=>x!==null)&&v[0]){R=calc(...v);show(R)}}};
-K.forEach(k=>{const a=$(k),s=$(k+'r');fill(k);s.oninput=()=>{a.value=s.value;a.parentNode.classList.remove('bad');fill(k);live()};a.oninput=()=>{const v=n(k);if(v!==null)s.value=v;a.parentNode.classList.remove('bad');fill(k);live()};a.onfocus=()=>a.select()});$('hr').classList.add('nud');
-$('f').onsubmit=ev=>{ev.preventDefault();const v=['h','l','m','e'].map(n);['h','l','m','e'].forEach((k,i)=>$(k).parentNode.classList.toggle('bad',v[i]===null||(i==0&&!v[0])));const bad=document.querySelector('.box.bad input');if(bad)bad.focus();
- if(v.some(x=>x===null)||!v[0]){$('er').textContent='4 格都要填，沒有房貸就填 0';return}
- if(v[2]>500||v[3]>500){$('er').textContent='收入和花費的單位是萬，10 萬請填 10';return}
- $('er').textContent='';R=calc(...v);show(R);$('out').classList.add('on');$('out').scrollIntoView({behavior:'smooth'})};
-function show(r){const ok=r.gross>=.1;
- $('rep').innerHTML=ok?`<div class="k">${used?'你每個月有機會多':'這是範例，換成你的數字再看一次'}</div><div class="big num">${(Math.round(r.gross*10)/10)}<small>萬元</small></div><div class="note">假設試算，還沒扣借款成本，不是保證</div><div class="lns">${lines(r).map((x,i)=>`<div class="ln ${i==2?'sum':''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`
- :`<div class="k">你的房子現在沒有多的空間</div><div class="big num" style="font-size:34px;white-space:normal">先從每月花費看起</div><div class="lns"><div class="ln"><span>現在每月剩下</span><b>${w(r.left)}</b></div><div class="ln"><span>房貸占房價</span><b>${Math.round(r.l/r.h*100)}%</b></div></div>`;
- $('how').textContent=ok?`房子市值先抓 8 成，扣掉還沒還的房貸，是你的房子還有的空間：${w(r.room)}。每月有機會多的錢，是用這個空間假設試算的，還沒扣借款成本。你實際能做到多少、有什麼風險，諮詢時會一筆一筆跟你算清楚。`:`房子市值先抓 8 成，扣掉還沒還的房貸，現在沒有剩。`;
- const t=ok?`我想預約免費諮詢\n房子：${r.h} 萬\n剩餘房貸：${r.l} 萬\n每月收入：${r.m} 萬\n每月花費：${r.e} 萬\n試算每月有機會多：${w(r.gross)}（還沒扣借款成本）`:`我想預約免費諮詢\n房子：${r.h} 萬\n剩餘房貸：${r.l} 萬\n每月收入：${r.m} 萬\n每月花費：${r.e} 萬\n想看每月花費怎麼調整`;
+const ready=()=>K().every(k=>n(k)!==null)&&n(must())>0;
+const live=()=>{used=true;$('hr').classList.remove('nud');$('msg').textContent='';if($('out').classList.contains('on')&&ready()){R=calc();show(R)}};
+['h','l','m','d','e'].forEach(k=>{const a=$(k),s=$(k+'r');fill(k);s.oninput=()=>{a.value=s.value;a.parentNode.classList.remove('bad');fill(k);live()};a.oninput=()=>{const v=n(k);if(v!==null)s.value=v;a.parentNode.classList.remove('bad');fill(k);live()};a.onfocus=()=>a.select()});$('hr').classList.add('nud');
+const saved={y:{m:10,e:8},n:{m:5,e:4}};
+function pick(t){if(t==mode)return;saved[mode]={m:$('m').value,e:$('e').value};mode=t;['m','e'].forEach(k=>{$(k).value=saved[t][k];if(n(k)!==null)$(k+'r').value=n(k);fill(k)});
+ document.querySelectorAll('[data-m]').forEach(x=>x.hidden=x.dataset.m!=t);$('hy').setAttribute('aria-pressed',t=='y');$('hn').setAttribute('aria-pressed',t=='n');
+ const L=t=='y'?['家裡每月收入','每月花掉（含房貸）']:['你的月薪','每月花掉多少'];$('ml').textContent=L[0];$('el').textContent=L[1];$('mr').setAttribute('aria-label',L[0]);$('er').setAttribute('aria-label',L[1]);
+ document.querySelectorAll('.box.bad').forEach(x=>x.classList.remove('bad'));$('msg').textContent='';used=false;$('out').classList.remove('on')}
+$('hy').onclick=()=>pick('y');$('hn').onclick=()=>pick('n');
+$('f').onsubmit=ev=>{ev.preventDefault();K().forEach(k=>$(k).parentNode.classList.toggle('bad',n(k)===null||(k==must()&&!n(k))));const bad=document.querySelector('.box.bad input');if(bad)bad.focus();
+ if(!ready()){$('msg').textContent=mode=='y'?'4 格都要填，沒有房貸就填 0':'3 格都要填，沒有信貸就填 0';return}
+ if(n('m')>500||n('e')>500){$('msg').textContent='收入和花費的單位是萬，10 萬請填 10';return}
+ $('msg').textContent='';R=calc();show(R);$('out').classList.add('on');$('out').scrollIntoView({behavior:'smooth'})};
+function show(r){const ok=r.gross>=.1,Y=r.mode=='y';
+ $('rep').innerHTML=ok?`<div class="k">${used?'你每個月有機會多':'這是範例，換成你的數字再看一次'}</div><div class="big num">${(Math.round(r.gross*10)/10)}<small>萬元</small></div><div class="note">${cost(r)}</div><div class="lns">${lines(r).map((x,i)=>`<div class="ln ${i==2?'sum':''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`
+ :`<div class="k">${Y?'你的房子':'你的信貸'}現在沒有多的空間</div><div class="big num" style="font-size:34px;white-space:normal">先從每月花費看起</div><div class="lns">${alt(r).map(x=>`<div class="ln"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+ const end='每月有機會多的錢，是用這個空間假設試算的，';
+ $('how').textContent=Y?(ok?`房子市值先抓 8 成，扣掉還沒還的房貸，是你的房子還有的空間：${w(r.room)}。${end}還沒扣借款成本。你實際能做到多少、有什麼風險，諮詢時會一筆一筆跟你算清楚。`:`房子市值先抓 8 成，扣掉還沒還的房貸，現在沒有剩。`)
+ :(ok?`月薪先抓 22 倍，扣掉還沒還的信貸，是你的信貸還有的空間：${w(r.room)}。${end}還沒扣每月要還的本金和利息。銀行實際會借多少，要看你的信用和收入。你能做到多少、有什麼風險，諮詢時會一筆一筆跟你算清楚。`:`月薪先抓 22 倍，扣掉還沒還的信貸，現在沒有剩。`);
+ const base=Y?`房子：${r.h} 萬\n剩餘房貸：${r.l} 萬\n每月收入：${r.m} 萬\n每月花費：${r.e} 萬`:`沒有房子\n月薪：${r.m} 萬\n信貸還欠：${r.d} 萬\n每月花費：${r.e} 萬`;
+ const t=`我想預約免費諮詢\n${base}\n`+(ok?`試算每月有機會多：${w(r.gross)}（${Y?'還沒扣借款成本':'還沒扣每月要還的信貸'}）`:'想看每月花費怎麼調整');
  $('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(A.line)+'/?'+encodeURIComponent(t)}
 $('save').onclick=async()=>{await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='"Noto Sans TC","PingFang TC",sans-serif',r=R,ok=r.gross>=.1;
  x.fillStyle='#0A0A0B';x.fillRect(0,0,1080,1350);const g=x.createRadialGradient(540,0,0,540,0,900);g.addColorStop(0,'rgba(120,92,40,.45)');g.addColorStop(1,'rgba(10,10,11,0)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  const T=(s,X,Y,z,wt,col,al='left')=>{x.font=`${wt} ${z}px ${F}`;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
  T('我的現金流報告',80,130,44,900,'#F4EFE4');T('@vincent781022',1000,130,30,700,'#A89C7E','right');
- T(ok?'我每個月有機會多':'房子現在沒有多的空間',80,260,40,700,'#D8CFBB');T(ok?(Math.round(r.gross*10)/10)+' 萬元':'先從每月花費看起',80,ok?400:350,ok?130:76,900,'#E3C27A');
- const L=ok?lines(r):[['現在每月剩下',w(r.left)],['房子市值',w(r.h)],['剩餘房貸',w(r.l)]];
+ T(ok?'我每個月有機會多':(r.mode=='y'?'房子':'信貸')+'現在沒有多的空間',80,260,40,700,'#D8CFBB');T(ok?(Math.round(r.gross*10)/10)+' 萬元':'先從每月花費看起',80,ok?400:350,ok?130:76,900,'#E3C27A');
+ const L=ok?lines(r):alt(r);
  L.forEach((q,i)=>{const y=(ok?660:540)+i*140;x.fillStyle='#2C271F';x.fillRect(80,y-72,920,2);T(q[0],80,y,40,500,'#A89C7E');T(q[1],1000,y,44,900,i==2&&ok?'#E3C27A':'#F4EFE4','right')});
- if(ok)T('假設試算，還沒扣借款成本，不是保證',80,480,34,500,'#D8CFBB');T('假設情境試算，非保證收益或核貸結果',80,1180,30,500,'#A89C7E');T('加入官方 LINE @bvf8998v，傳這張圖安排諮詢',80,1260,36,700,'#F4EFE4');
+ if(ok)T(cost(r),80,480,34,500,'#D8CFBB');T('假設情境試算，非保證收益或核貸結果',80,1180,30,500,'#A89C7E');T('加入官方 LINE @bvf8998v，傳這張圖安排諮詢',80,1260,36,700,'#F4EFE4');
  c.toBlob(async b=>{const f=new File([b],'我的現金流報告.png',{type:'image/png'});window.__png=b;if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()},'image/png')};
 </script></body></html>
