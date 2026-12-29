@@ -109,6 +109,6 @@ $('save').onclick=async()=>{await document.fonts.ready;const c=document.createEl
  T(ok?'我每個月有機會多':'房子現在沒有多的空間',80,260,40,700,'#D8CFBB');T(ok?(Math.round(r.gross*10)/10)+' 萬元':'先從每月花費看起',80,ok?400:350,ok?130:76,900,'#E3C27A');
  const L=ok?lines(r):[['現在每月剩下',w(r.left)],['房子市值',w(r.h)],['剩餘房貸',w(r.l)]];
  L.forEach((q,i)=>{const y=(ok?660:540)+i*140;x.fillStyle='#2C271F';x.fillRect(80,y-72,920,2);T(q[0],80,y,40,500,'#A89C7E');T(q[1],1000,y,44,900,i==2&&ok?'#E3C27A':'#F4EFE4','right')});
- if(ok)T('假設試算，還沒扣借款成本，不是保證',80,480,34,500,'#D8CFBB');T('假設情境試算，非保證收益或核貸結果',80,1180,30,500,'#A89C7E');T('把這張圖傳給 Vincent 的 LINE，免費看一次',80,1260,36,700,'#F4EFE4');
+ if(ok)T('假設試算，還沒扣借款成本，不是保證',80,480,34,500,'#D8CFBB');T('假設情境試算，非保證收益或核貸結果',80,1180,30,500,'#A89C7E');T('加入官方 LINE @bvf8998v，傳這張圖安排諮詢',80,1260,36,700,'#F4EFE4');
  c.toBlob(async b=>{const f=new File([b],'我的現金流報告.png',{type:'image/png'});window.__png=b;if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()},'image/png')};
 </script></body></html>
