@@ -376,28 +376,9 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
 <p>AI 給的數字，是照你填進去的條件算出來的。實際的利率、違約金、配息，<b>以銀行、投信公告和你的合約為準</b>。算完覺得哪裡怪怪的，或不知道下一步怎麼排，就是可以找我聊的時候。</p>
 </section>
 
-  <section class="inst" id="institute">
-    <div class="kk">我在做的事</div>
-    <h2>把你每個月的現金流<br><span class="g">重新排過</span></h2>
-    <p class="lead">5 組指令算出來的，是大家都適用的那一半。<br class="m-br">你自己的條件怎麼排，是另一半。</p>
-    <div class="founder">
-      <p>我在做的事，是幫上班族和小家庭，把每個月的現金流重新排過。</p>
-      <p>薪水不算少、錢卻總是不夠用，或是<b>房貸、車貸、卡費壓得喘不過氣</b>的人，我最常幫的就是這一段。</p>
-    </div>
-    <h3>免費幫你做一次「現金流健檢」</h3>
-    <div class="fit">
-      <div class="f">看你的收入、固定支出和每月要繳的貸款</div>
-      <div class="f">找出錢卡在哪裡</div>
-      <div class="f">哪幾個地方現在就能先調</div>
-    </div>
-    <div class="founder">
-      <p>看完那天起，你會清楚知道每個月的錢要怎麼排，<b>不用再每到月底就緊張</b>。</p>
-    </div>
-    <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener">加 LINE 領一次免費現金流健檢 →</a>
-      <div class="btn-note">LINE ID：@bvf8998v</div>
-    </div>
-  </section>
+  <div id="institute" style="padding:26px 0 6px"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
 
   <footer class="footer">
     <div class="fa">Vincent（陳博誌）@vincent781022</div>
@@ -413,7 +394,7 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
   var out = document.querySelector('#ck-count b');
   function upd(){ var n=0; boxes.forEach(function(b){ if(b.checked) n++; }); out.textContent = n; }
   boxes.forEach(function(b){ b.addEventListener('change', upd); });
-  document.getElementById('ck-reset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked=false; }); upd(); });
+  var rs=document.getElementById('ck-reset'); if(rs) rs.addEventListener('click', function(){ boxes.forEach(function(b){ b.checked=false; }); upd(); });
 })();
 </script>
 <script>

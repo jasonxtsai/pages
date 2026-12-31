@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>房貸 3 題問銀行檢查表｜Vincent 陳博誌</title>
 <meta name="description" content="實際拿到幾 %、轉貸幾個月回本、寬限期能不能延。AI 查不到你自己的答案，這 3 題帶去問銀行，問到一題勾一題。">
 <meta property="og:type" content="website">
@@ -406,22 +406,9 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
     </section>
   </main>
 
-  <section class="inst" id="institute" aria-labelledby="consult">
-    <div class="kk">我在做的事</div>
-    <h2 id="consult">問到的數字<br><span class="g">放進每月收支</span></h2>
-    <p class="lead">利率和月付問清楚了，<br class="m-br">每個月的錢夠不夠繳？</p>
-    <div class="founder"><p>想找人一起看，可以把銀行寫給你的條件帶來。我陪你把每個月的收支算一次。</p></div>
-    <h3>免費幫你做一次現金流健檢</h3>
-    <div class="fit">
-      <div class="f">對照銀行給的利率和每月還款金額</div>
-      <div class="f">算算轉貸或寬限期到期後，每個月還剩多少</div>
-      <div class="f">一起看房貸和生活費怎麼安排</div>
-    </div>
-    <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener noreferrer">加 LINE 領一次免費現金流健檢 <span aria-hidden="true">→</span></a>
-      <div class="btn-note">LINE ID　@bvf8998v</div>
-    </div>
-  </section>
+  <div id="institute" style="padding:26px 0 6px"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
 
   <footer class="footer">
     <div class="fa">Vincent（陳博誌）</div>

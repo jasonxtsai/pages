@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>聯徵分數 7 個提高小技巧＋6 個注意事項｜Vincent 陳博誌</title>
 <meta name="description" content="卡費全額繳清，分數還是可能被扣。整理聯徵中心官網問答：額度使用率怎麼算、結帳日前先繳、最久的卡留著，每條附題號出處。">
 <meta property="og:type" content="website">
@@ -486,22 +486,9 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
     </section>
   </main>
 
-  <section class="inst" id="institute" aria-labelledby="consult">
-    <div class="kk">我在做的事</div>
-    <h2 id="consult">送件前的<br><span class="g">每月收支</span></h2>
-    <p class="lead">大筆支出排在哪個月刷、結帳日前要先繳多少，<br class="m-br">都要從每個月的現金流裡挪。</p>
-    <div class="founder"><p>準備買房，可以把每張卡的額度和帳單帶來。我陪你把每個月的收支排一次，看哪裡能先挪出來。</p></div>
-    <h3>免費幫你做一次現金流健檢</h3>
-    <div class="fit">
-      <div class="f">把每張卡的額度、結帳日、每月刷多少列在一起看</div>
-      <div class="f">大筆支出排在哪個月，結帳日前要準備多少</div>
-      <div class="f">把未來的房貸月付放進每月收支，看看還剩多少</div>
-    </div>
-    <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener noreferrer">加 LINE 領一次免費現金流健檢 <span aria-hidden="true">→</span></a>
-      <div class="btn-note">LINE ID　@bvf8998v</div>
-    </div>
-  </section>
+  <div id="institute" style="padding:26px 0 6px"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
 
   <footer class="footer">
     <div class="fa">Vincent（陳博誌）</div>

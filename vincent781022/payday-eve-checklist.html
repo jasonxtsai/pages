@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>發薪前檢查表｜Vincent 陳博誌</title>
 <meta name="description" content="發薪前一晚，列出下個月的扣款、算好要轉的金額、看剩多少，再找找薪水以外的固定入帳。">
 <meta property="og:type" content="website">
@@ -416,22 +416,9 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
     </section>
   </main>
 
-  <section class="inst" id="institute" aria-labelledby="consult">
-    <div class="kk">我在做的事</div>
-    <h2 id="consult">薪水以外的<br><span class="g">每月現金流</span></h2>
-    <p class="lead">薪水剛進來，房貸、卡費一扣，<br class="m-br">這個月還能花多少就差很多。</p>
-    <div class="founder"><p>你把扣款清單和每月入帳的錢列好，我陪你算算，哪幾筆得先留，剩下的錢怎麼排。</p></div>
-    <h3>免費幫你做一次現金流健檢</h3>
-    <div class="fit">
-      <div class="f">把薪水和其他固定入帳分開看</div>
-      <div class="f">算出每個月要先留給帳單的錢</div>
-      <div class="f">看看除了薪水，還能怎麼安排每月的收入</div>
-    </div>
-    <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener noreferrer">加 LINE 領一次免費現金流健檢 <span aria-hidden="true">→</span></a>
-      <div class="btn-note">LINE ID　@bvf8998v</div>
-    </div>
-  </section>
+  <div id="institute" style="padding:26px 0 6px"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
 
   <footer class="footer">
     <div class="fa">Vincent（陳博誌）</div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>房貸簽約前檢查表｜Vincent 陳博誌</title>
 <meta name="description" content="去銀行對保前，先核對合約利率、寬限期後的月付、提前還款違約金和搭配條件。對一項就勾一項。">
 <meta property="og:type" content="website">
@@ -416,22 +416,9 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
     </section>
   </main>
 
-  <section class="inst" id="institute" aria-labelledby="consult">
-    <div class="kk">我在做的事</div>
-    <h2 id="consult">寬限期前後的<br><span class="g">每月收支</span></h2>
-    <p class="lead">寬限期一到，房貸多出來的那一截，<br class="m-br">每個月得從哪裡挪？</p>
-    <div class="founder"><p>想找人一起看合約，可以把行員寫下來的月付帶來。我陪你把寬限期前後的收支各算一次。</p></div>
-    <h3>免費幫你做一次現金流健檢</h3>
-    <div class="fit">
-      <div class="f">對照合約上寫的利率和每月還款金額</div>
-      <div class="f">算算開始還本金後，每個月還能留多少</div>
-      <div class="f">一起看房貸和生活費怎麼安排</div>
-    </div>
-    <div class="btn-wrap">
-      <a class="skbtn" href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener noreferrer">加 LINE 領一次免費現金流健檢 <span aria-hidden="true">→</span></a>
-      <div class="btn-note">LINE ID　@bvf8998v</div>
-    </div>
-  </section>
+  <div id="institute" style="padding:26px 0 6px"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
 
   <footer class="footer">
     <div class="fa">Vincent（陳博誌）</div>
