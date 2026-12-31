@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每個月省一筆，放幾十年會變多少｜@vincent781022</title><meta property="og:url" content="https://jasonxtsai.github.io/pages/vincent781022/save-and-hatch.html"><meta property="og:image" content="https://jasonxtsai.github.io/pages/vincent781022/og/save-and-hatch.png"><meta property="og:title" content="每個月省一筆，放幾十年會變多少｜@vincent781022"><meta property="og:description" content="填 3 個數字，看蛋都吃掉、跟蛋拿去孵，差多少"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F6F3EC">
+<link rel="icon" href="data:,"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#0A0A0B;--card:#141210;--card2:#1B1814;--line:#2C271F;--gold:#C9A04A;--gold2:#E3C27A;--ch:#F3E2B3;--tx:#F4EFE4;--mute:#A89C7E;--dim:#77705F;--red:#D8604F;--ln:#06C755}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#050505;color:var(--tx);overflow-x:clip}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(120,92,40,.28),rgba(10,10,11,0) 55%),var(--bg);box-shadow:0 0 60px rgba(0,0,0,.6)}
+.num{font-family:Montserrat,"Noto Sans TC",sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+header{padding:22px 22px 8px;text-align:center}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
+.top b{color:var(--tx)}
+.tag{margin-top:26px;font-family:Montserrat;font-size:12px;letter-spacing:.45em;color:var(--gold)}
+.codes{margin-top:10px;font-size:clamp(22px,7.2vw,34px);white-space:nowrap;line-height:1.15;letter-spacing:0;background:linear-gradient(180deg,#F6E2A8,#C9A04A 60%,#9C7A30);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:24px;font-weight:900;margin-top:10px;letter-spacing:.04em}
+.lead{font-size:15px;line-height:1.75;color:var(--mute);margin-top:10px}
+
+.pad{padding:10px 16px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.ch b{font-size:18px;font-weight:900}
+.ch span{font-size:12px;color:var(--dim);font-weight:700}
+
+.small{font-size:12px;color:var(--dim);line-height:1.7;margin-top:12px}
+
+.amt{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.amt:focus-within{border-color:var(--gold)}
+.amt label{font-size:15px;font-weight:700;color:var(--mute);flex:none}
+.amt input{flex:1;width:100%;border:0;background:none;color:var(--tx);font:inherit;font-family:Montserrat;font-size:24px;font-weight:700;text-align:right;padding:12px 0;outline:none}
+.amt span{font-size:15px;color:var(--mute);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:16px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ln);color:#fff;box-shadow:0 10px 26px rgba(6,199,85,.28)}
+.btn:active{transform:scale(.98)}
+footer{padding:18px 22px 30px;font-size:12px;color:var(--dim);text-align:center;line-height:1.8}
+
+
+.draft{background:#D8604F;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:8px}
+.story{padding:26px 22px 10px}
+.story h1{font-size:31px;line-height:1.36;letter-spacing:.01em;margin:22px 0 16px;text-wrap:balance}
+.story h1 em{font-style:normal;color:var(--gold2)}
+.story p{font-size:17px;line-height:1.8;color:#D8CFBB}
+.story p+p{margin-top:12px}
+.story p b{color:var(--tx)}
+.story .ask{font-size:21px;font-weight:800;color:var(--tx)}
+.story .ask+p{margin-top:4px}
+.go{background:linear-gradient(180deg,#EBCB85,#C9A04A);color:#17120A;border:0;margin-top:20px;box-shadow:none}
+.fld{margin-top:10px}.amt input{font-size:22px}.amt input::placeholder{color:#6B6455;opacity:1;font-size:17px;font-weight:500;font-family:"Noto Sans TC",sans-serif}.amt.bad{border-color:#D8604F}.err{color:#F0968A;font-size:14px;margin-top:10px;min-height:20px}
+#out{display:none}#out.on{display:block}
+.rep{border:1px solid rgba(201,160,74,.55);border-radius:22px;padding:24px 18px;background:linear-gradient(180deg,rgba(201,160,74,.14),rgba(201,160,74,0) 55%),var(--card);margin-bottom:14px}
+.rep .k{font-size:16px;font-weight:700;color:#D8CFBB}
+.rep .big{font-size:46px;line-height:1.15;color:var(--gold2);margin:6px 0 4px;white-space:nowrap}
+.rep .big small{font-size:20px;margin-left:6px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.ln span{color:var(--mute)}.ln b{font-weight:700;white-space:nowrap}
+.ln.sum b{color:var(--gold2)}.lns{margin-top:18px}.note{font-size:15px;color:#D8CFBB;line-height:1.6}
+.risk{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(216,96,79,.1);font-size:15px;line-height:1.7}
+.sec{background:none;border:1px solid var(--line);color:var(--tx);box-shadow:none;margin-top:10px;font-size:17px}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tip{font-size:14px;color:var(--mute);margin-top:4px}.row{padding:14px 0 6px}.row+.row{border-top:1px solid var(--line)}.rt{display:flex;align-items:center;justify-content:space-between;gap:12px}.rt label{font-size:16px;font-weight:700}
+.box{display:flex;align-items:center;gap:6px;background:#F7F2E6;border:2px solid #F7F2E6;border-radius:12px;padding:0 12px;width:136px;flex:none}.box:focus-within{border-color:var(--gold)}.box.bad{border-color:#D8604F}.box input{width:100%;border:0;background:none;outline:none;color:#17120A;font:700 22px Montserrat,sans-serif;text-align:right;padding:8px 0}.box span{color:#5E5440;font-size:15px;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin-top:4px;touch-action:pan-y;--p:30%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold2) var(--p),#3A342A var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:5px solid var(--gold);margin-top:-12px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#3A342A}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--gold2)}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--gold)}
+@keyframes nud{0%,100%{transform:translateX(0)}30%{transform:translateX(9px)}65%{transform:translateX(-6px)}}#hr.nud{animation:nud 1s ease-in-out 1s 2}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}.seg button{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--mute);font-size:17px;font-weight:800}.seg button[aria-pressed=true]{border-color:var(--gold2);background:rgba(201,160,74,.18);color:var(--tx)}
+[hidden]{display:none!important}
+
+.intro{padding:16px 20px 12px}.who{display:flex;align-items:center;gap:14px}.who img{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;flex:none}
+.who b{display:block;font-size:18px;font-weight:900}.who span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.intro h1{font-size:26px;line-height:1.32;margin:12px 0 6px;letter-spacing:.01em}.intro h1 em{font-style:normal;color:var(--gold2)}.intro p{font-size:clamp(13.5px,3.85vw,15px);line-height:1.55;color:#D8CFBB}
+.pad{padding:0 12px 6px}.card{padding:14px 14px 12px;border-radius:18px}
+#f h2{font-size:19px;font-weight:900;margin-bottom:8px}.seg{gap:8px;margin:0}.seg button{min-height:44px;font-size:16px;border-radius:12px}
+.tip{font-size:13px;margin:8px 0 0}
+.row{padding:5px 0 0}.row+.row{border-top:0}.rt label{font-size:16px}
+.box{width:108px;height:34px;border-radius:9px;padding:0 9px;border-width:2px}.box input{font-size:18px;padding:0}.box span{font-size:14px}
+input[type=range]{height:30px;margin-top:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px}input[type=range]::-webkit-slider-thumb{width:26px;height:26px;border-width:4px;margin-top:-10px}
+.err{font-size:14px;margin-top:4px;min-height:0}.go{margin-top:8px;min-height:50px;font-size:18px;border-radius:13px}#f .hint{margin-top:7px}
+footer{padding:8px 20px 22px}
+
+/* 亮底 */
+:root{--bg:#F6F3EC;--card:#FFFFFF;--card2:#F4F1EA;--line:#E2DCCF;--gold:#17375E;--gold2:#96660F;--tx:#1B2533;--mute:#56606E;--dim:#6A727D;--red:#C0392B}
+body{background:#ECE8DF}.app{background:linear-gradient(180deg,#FFFDF8,#F6F3EC 340px);box-shadow:0 0 40px rgba(60,50,30,.12)}
+.intro p{color:#3D4756}.who img{border-color:#fff;box-shadow:0 0 0 2px #C9A04A}
+.card{box-shadow:0 6px 22px rgba(60,50,30,.07)}
+.seg button{background:#F4F1EA;color:#56606E}.seg button[aria-pressed=true]{background:#17375E;border-color:#17375E;color:#fff}
+.box{background:#fff;border-color:#CFC7B6}.box input{color:#1B2533}.box span{color:#56606E}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#17375E var(--p),#DDD6C8 var(--p))}
+input[type=range]::-webkit-slider-thumb{border-color:#17375E;box-shadow:0 2px 7px rgba(27,37,51,.28)}
+input[type=range]::-moz-range-track{background:#DDD6C8}input[type=range]::-moz-range-progress{background:#17375E}input[type=range]::-moz-range-thumb{border-color:#17375E}
+.go{background:#17375E;color:#fff}.err{color:#C0392B}
+.rep{background:linear-gradient(180deg,#FBF4E2,#fff 60%);border-color:#DCC58D;box-shadow:0 6px 22px rgba(60,50,30,.07)}.rep .k,.note{color:#3D4756}
+#line{background:#05813A;box-shadow:0 8px 20px rgba(5,129,58,.22)}.sec{background:#fff;border-color:#CFC7B6}
+</style></head><body><div class="app">
+<div class="pad" style="padding-top:22px">
+<form class="card" id="f" novalidate>
+<h2>每個月省一筆，放幾十年會變多少？</h2>
+<p class="tip">左右拉，或點數字自己打</p>
+<div class="row"><div class="rt"><label for="a">每個月省下</label><div class="box"><input id="a" inputmode="decimal" value="5000" autocomplete="off"><span>元</span></div></div><input type="range" id="ar" min="500" max="50000" step="500" value="5000" aria-label="每個月省下"></div>
+<div class="row"><div class="rt"><label for="y">放幾年</label><div class="box"><input id="y" inputmode="decimal" value="30" autocomplete="off"><span>年</span></div></div><input type="range" id="yr" min="1" max="50" step="1" value="30" aria-label="放幾年"></div>
+<div class="row"><div class="rt"><label for="p">假設每年多幾 %</label><div class="box"><input id="p" inputmode="decimal" value="5" autocomplete="off"><span>%</span></div></div><input type="range" id="pr" min="0" max="12" step="0.5" value="5" aria-label="假設每年多幾 %"></div>
+<div class="err" id="msg" role="alert"></div>
+<button class="btn go" type="submit">看會變多少</button>
+<p class="hint">試算時不會上傳</p>
+</form>
+<div id="out" tabindex="-1">
+<div class="rep" id="rep"></div>
+<a class="btn go" href="#cashflow">看我每月還能多多少</a>
+<div class="card" style="margin-top:22px"><div class="ch"><b>怎麼算的</b></div><p class="small" style="font-size:14px;color:var(--mute);margin:0">每個月月底存一筆，每年的 % 平均分到 12 個月，多出來的錢都放回去繼續滾。沒有扣稅、手續費，也沒有算物價上漲。<br><br>% 是你自己填的假設，實際每年會高會低，也可能是負的。可以填低一點再算一次，看差多少。</p></div>
+</div></div>
+<div style="padding:8px 0 0"><div id="cashflow"></div>
+<script src="cashflow-block.js?v=1"></script>
+</div>
+<footer>@vincent781022</footer></div>
+<script>
+const K=['a','y','p'],$=i=>document.getElementById(i),n=i=>{const v=parseFloat($(i).value.replace(/[^\d.]/g,''));return isNaN(v)?null:v};
+const w=x=>x>=1e8?(Math.round(x/1e6)/100).toLocaleString('zh-TW')+' 億':x>=1e4?Math.round(x/1e4).toLocaleString('zh-TW')+' 萬':Math.round(x).toLocaleString('zh-TW')+' 元';
+const fill=k=>{const s=$(k+'r');s.style.setProperty('--p',Math.min(100,Math.max(0,(s.value-s.min)/(s.max-s.min)*100))+'%')};
+const ok=()=>{if(K.some(k=>n(k)===null))return'3 格都要填';if(n('a')<=0||n('y')<=0)return'金額和年數要大於 0';if(n('y')>60)return'年數請填 60 以內';if(n('p')>20)return'% 請填 20 以內';return''};
+function calc(){const a=n('a'),m=Math.round(n('y')*12),i=n('p')/1200,b=a*m,t=i?a*(Math.pow(1+i,m)-1)/i:b;return{a,y:n('y'),p:n('p'),b,t,g:t-b}}
+const live=()=>{$('msg').textContent='';if($('out').classList.contains('on')){if(!ok())show(calc());else $('out').classList.remove('on')}};
+K.forEach(k=>{const a=$(k),s=$(k+'r');fill(k);s.oninput=()=>{a.value=s.value;fill(k);live()};a.oninput=()=>{const v=n(k);if(v!==null)s.value=v;fill(k);live()};a.onfocus=()=>a.select()});
+$('f').onsubmit=e=>{e.preventDefault();const m=ok();$('msg').textContent=m;if(m)return;show(calc());$('out').classList.add('on');$('out').scrollIntoView({behavior:'smooth'})};
+function show(r){$('rep').innerHTML=`<div class="k">蛋都拿去孵，放 ${r.y} 年</div><div class="big num" style="white-space:nowrap">${w(r.t).replace(/ (.*)$/,'<small>$1</small>')}</div><div class="lns"><div class="ln"><span>蛋都吃掉，只剩自己存的</span><b>${w(r.b)}</b></div><div class="ln sum"><span>孵出來多的</span><b>${w(r.g)}</b></div></div>`;
+const t=`我想預約免費諮詢\n每個月省：${r.a} 元\n放：${r.y} 年\n假設每年：${r.p}%\n試算結果：${w(r.t)}（自己存的 ${w(r.b)}）\n`;
+window.toolNote=()=>t.replace('我想預約免費諮詢\n','').trim()}
+</script></body></html>
